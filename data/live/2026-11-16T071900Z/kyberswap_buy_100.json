@@ -1,0 +1,92 @@
+{
+  "provider": "KyberSwap",
+  "input_usdc": 100,
+  "url": "https://aggregator-api.kyberswap.com/ethereum/api/v1/routes",
+  "params": {
+    "tokenIn": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+    "tokenOut": "0x99cd4ec3f88a45940936f469e4bb72a2a701eeb9",
+    "amountIn": "100000000"
+  },
+  "retrieved_at_utc": "2026-11-16T07:19:01.461803+00:00",
+  "http_status": 200,
+  "response": {
+    "code": 0,
+    "message": "successfully",
+    "data": {
+      "routeSummary": {
+        "tokenIn": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+        "amountIn": "100000000",
+        "amountInUsd": "100.01864981222329",
+        "tokenOut": "0x99cd4ec3f88a45940936f469e4bb72a2a701eeb9",
+        "amountOut": "92128399714716620287",
+        "amountOutUsd": "269.06080249272645",
+        "gas": "455506",
+        "gasPrice": "140953446",
+        "gasUsd": "0.11615495270117439",
+        "l1FeeUsd": "0",
+        "extraFee": {
+          "feeAmount": "",
+          "chargeFeeBy": "",
+          "isInBps": false,
+          "feeReceiver": ""
+        },
+        "route": [
+          [
+            {
+              "pool": "0xa188eec8f81263234da3622a406892f3d630f98c",
+              "tokenIn": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+              "tokenOut": "0xdc035d45d973e3ec169d2276ddab16f1e407384f",
+              "swapAmount": "100000000",
+              "amountOut": "100000000000000000000",
+              "exchange": "lite-psm",
+              "poolType": "lite-psm",
+              "poolExtra": {
+                "tDD": 12,
+                "pD": 18,
+                "approvalAddress": "0xa188eec8f81263234da3622a406892f3d630f98c",
+                "blockNumber": 26426042
+              },
+              "extra": {
+                "_cs": "14428934693344451764",
+                "_ts": "1794813542",
+                "ri": "cc85b263X4hJqYz_"
+              },
+              "gas": 81340
+            },
+            {
+              "pool": "0x2c7c98a3b1582d83c43987202aeff638312478ae",
+              "tokenIn": "0xdc035d45d973e3ec169d2276ddab16f1e407384f",
+              "tokenOut": "0x99cd4ec3f88a45940936f469e4bb72a2a701eeb9",
+              "swapAmount": "100000000000000000000",
+              "amountOut": "92128399714716620287",
+              "exchange": "curve-stable-ng",
+              "poolType": "curve-stable-ng",
+              "poolExtra": {
+                "tokenInIndex": 0,
+                "tokenOutIndex": 1,
+                "underlying": false,
+                "blockNumber": 26426044,
+                "TokenInIsNative": false,
+                "TokenOutIsNative": false
+              },
+              "extra": null,
+              "gas": 128000
+            }
+          ]
+        ],
+        "routerAddress": "0x6131B5fae19EA4f9D964eAc0408E4408b66337b5",
+        "routeID": "cc85b263X4hJqYz_",
+        "checksum": "14428934693344451764",
+        "timestamp": 1794813542
+      },
+      "routerAddress": "0x6131B5fae19EA4f9D964eAc0408E4408b66337b5"
+    },
+    "requestId": "cc85b263-5f88-49a9-8cff-1a1f20be1b0f"
+  },
+  "completed_at_utc": "2026-11-16T07:19:03.236375+00:00",
+  "stusds_hop_blocks": [
+    26426044
+  ],
+  "quote_aligned_nav_wei": "1085494739945702099",
+  "quote_aligned_block_hash": "0xf7752c5f60df70b5a9cad2760f943d70c7b4699aaa6aab665376d1399796973d"
+}

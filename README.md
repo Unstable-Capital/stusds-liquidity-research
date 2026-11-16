@@ -2,6 +2,8 @@
 
 **Read [REPORT.md](REPORT.md)** for the decision memo, one-year plots, longest withdrawal lockups, credit analysis, DEX execution sizes and leverage scenarios.
 
+**Latest live purchase check:** [16 November, 07:21–07:22 UTC quotes](reports/live_discount_2026-11-16T072136Z.md). The earlier discount has largely disappeared: about **0.23 USDS** of total NAV uplift around **9,500 USDC**, or approximately **0.12 USDS after estimated entry gas**. Large purchases mostly mint at NAV; this update preserves the original historical snapshot.
+
 **New: [episode-by-episode backtest](reports/episode_backtest.md)** covers all 107 periods below 100k of withdrawal capacity, optimized historical purchases, financing after market impact, first full-position redemption, profit attribution and APY. It includes four additional chart sets and complete per-period tables.
 
 Private research for Unstable Capital. The original annual study is anchored to Ethereum finalized block **26,424,638**, **2026-11-16 02:37:11 UTC**. Later follow-up snapshots and live API quotes carry separate timestamps. Annual coverage is **2025-11-16 through 2026-11-16**; a separate 30-day dataset preserves the recent liquidity-crunch detail. Markets and pools created later have explicit missing history before deployment.

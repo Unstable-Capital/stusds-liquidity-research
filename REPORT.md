@@ -2,6 +2,8 @@
 
 **Decision memo · 16 November 2026**
 
+**Later live update, 07:21–07:22 UTC:** the purchase discount has largely disappeared. The best small route offers only about **0.23 USDS of total NAV uplift around 9,500 USDC**, approximately **0.12 USDS after estimated entry gas**. The million-USDC Kyber quote mints entirely at NAV. [Live size ladder, route checks and evidence](reports/live_discount_2026-11-16T072136Z.md). The annual analysis below retains its original snapshot.
+
 **Research window:** 16 November 2025–16 November 2026, with hourly observations and additional block-by-block withdrawal checks.
 
 **Common finalized Ethereum snapshot:** block **26,424,638**, **2026-11-16 02:37:11 UTC**. Live aggregator quotes are separately timestamped.
