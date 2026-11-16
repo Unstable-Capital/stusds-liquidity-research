@@ -1,0 +1,40 @@
+{
+  "entry_tests": [
+    {
+      "name": "entry_24915124_USDT_65929207952",
+      "passed": true
+    },
+    {
+      "name": "entry_24915124_USDC_92055774380",
+      "passed": true
+    },
+    {
+      "name": "entry_26415209_USDC_577761875890",
+      "passed": true
+    },
+    {
+      "name": "entry_26415209_USDC_266681952472",
+      "passed": true
+    }
+  ],
+  "exit_tests": [
+    {
+      "name": "exit_route_24915543_USDT_65930604054",
+      "passed": false,
+      "expected_success": false
+    },
+    {
+      "name": "exit_route_24915544_USDT_65930604054",
+      "passed": true,
+      "expected_success": true
+    },
+    {
+      "name": "exit_route_24915544_USDT_65930604054_3pool",
+      "passed": true,
+      "expected_success": true
+    }
+  ],
+  "all_outcomes_match_expectation": true,
+  "additional_negative_control": "entry_april_usdt_unbuffered_failure",
+  "scope": "Protocol state, liquidity, oracle and rates untouched; only synthetic helper runtime and its prefunded wallet balance overridden."
+}

@@ -2,6 +2,8 @@
 
 **Read [REPORT.md](REPORT.md)** for the decision memo, one-year plots, longest withdrawal lockups, credit analysis, DEX execution sizes and leverage scenarios.
 
+**New: [episode-by-episode backtest](reports/episode_backtest.md)** covers all 107 periods below 100k of withdrawal capacity, optimized historical purchases, financing after market impact, first full-position redemption, profit attribution and APY. It includes four additional chart sets and complete per-period tables.
+
 Private research for Unstable Capital. The original annual study is anchored to Ethereum finalized block **26,424,638**, **2026-11-16 02:37:11 UTC**. Later follow-up snapshots and live API quotes carry separate timestamps. Annual coverage is **2025-11-16 through 2026-11-16**; a separate 30-day dataset preserves the recent liquidity-crunch detail. Markets and pools created later have explicit missing history before deployment.
 
 ## Contents
@@ -20,6 +22,9 @@ Private research for Unstable Capital. The original annual study is anchored to 
 | [SKY CEX depth](reports/sky_cex_depth.md) | Fourteen spot order books, CoinGecko venue discovery, bid-depth and conditional recovery calculations |
 | [Other lenders and chains](reports/lending_crosschain.md) | Primary registries and contract checks across major EVM and Solana lending protocols |
 | [Alternative stUSDS exits](reports/stusds_exit_venues.md) | Curve, Uniswap v4, limit orders and aggregator/solver quote status |
+| [Historical episode backtest](reports/episode_backtest.md) | Each episode's entry size, leverage, equity, holding period, net profit, APY and fee/interest attribution |
+| [Backtest execution audit](reports/backtest_execution_scope.md) | Historical callback entry/repayment simulations, one-unit conversion rounding and gas evidence |
+| `data/backtest/` | Full-year block capacity scan, historical entry quotes, exact interest replay, all financing combinations and result CSVs |
 | `data/processed/` | CSV time series, current snapshots, positions, episodes, quote ladders and scenarios |
 | `data/raw/` | RPC results, event logs, public API responses, source provenance and licenses |
 | `figures/` | Exportable PNG and SVG plots; the Markdown reports embed PNGs |
@@ -101,7 +106,23 @@ Run from the repository root with `PYTHONPATH` set as above. Existing `data/snap
 .venv/bin/python scripts/validate.py
 ```
 
-The exact withdrawal checks query every block in the hourly candidate episodes plus their boundaries. An unscanned episode is shorter than the hourly grid gap, which is below the reported maximum. This establishes the longest **end-of-block** capacity episode within the year; it does not reconstruct transient intrablock liquidity or a particular investor's ability to win competing withdrawals.
+The initial exact-duration checks refined hourly candidate episodes and bounded any unscanned episode by the hourly grid gap. The later backtest scans **every one of the 2,615,833 blocks** in the year, finding 107 under-100k episodes and 100 strict-zero intervals. It does not reconstruct transient intrablock liquidity or guarantee priority over competing withdrawals.
+
+The episode backtest reuses retained historical reads. To rebuild its derived results:
+
+```bash
+.venv/bin/python scripts/backtest_episodes.py --index-only
+.venv/bin/python scripts/backtest_entries.py --workers 4
+.venv/bin/python scripts/backtest_episodes.py --entry-exits-only
+.venv/bin/python scripts/backtest_financing.py --prepare --prepare-oracles --validate
+.venv/bin/python scripts/backtest_gas_calibration.py
+.venv/bin/python scripts/backtest_results.py --portfolio
+.venv/bin/python scripts/backtest_report.py
+.venv/bin/python scripts/validate_backtest.py
+.venv/bin/python scripts/validate.py
+```
+
+Omit `--index-only` to recollect missing annual capacity chunks. The derived 69MB state index under `data/backtest/episodes/cache/` is ignored by Git and reconstructs from committed gzip chunks. SciPy is optional for the allocation helper; this run used its disclosed ordered marginal allocation and exact integer verification. `backtest_results.py` enumerates funded-market subsets before comparing leverage after entry costs. The execution-probe source, compiled runtime and reproduction script are linked in the execution audit; their temporary state overrides do not submit a transaction.
 
 ## Refresh live discovery or start a new analysis
 
@@ -119,7 +140,7 @@ The following commands query current public APIs. Their responses are live evide
 
 To move the historical anchor, use `scripts/snapshot.py --refresh` and then regenerate the annual grid and dependent datasets. Preserve the existing snapshot before doing so if comparisons are needed. Source addresses, pool deployments and literal dates in some plot annotations are specific to this study and must be reviewed for a new run. The Markdown interpretation is an analyst-written artifact and does not update automatically when data changes. Re-running live SKY quotes overwrites the corresponding quote artifact; use `--skip-live` for historical reserve reproduction.
 
-No private keys, token approvals, signed transactions or fund transfers are part of this repository. Morpho accrual and synthetic-holder withdrawal reads use only temporary `eth_call` state. Full trade-bundle simulation is outside this study.
+No private keys, on-chain token approvals, signed transactions or fund transfers are part of this repository. Morpho accrual, synthetic-holder withdrawals and selected complete historical callback probes use only temporary `eth_call` state. The probes cover specified single-market entry/exit routes; every cross-market historical portfolio and a current production execution bundle are not EVM-simulated.
 
 ## Methods and licensing
 

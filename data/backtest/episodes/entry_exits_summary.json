@@ -1,0 +1,51 @@
+{
+  "snapshot": {
+    "chain_id": 1,
+    "block": 26424638,
+    "block_hash": "0x67f595668ccfecc712b545e5e62b06ecb2c8b4664a0ace86d8d927e9af11949f",
+    "timestamp": 1794796631,
+    "as_of_utc": "2026-11-16T02:37:11+00:00",
+    "start_timestamp": 1763260631,
+    "sampling_interval_seconds": 3600,
+    "provider": "local_private_ethereum_archive",
+    "retrieved_at_utc": "2026-11-16T02:52:01.729259+00:00",
+    "window_days": 365
+  },
+  "entry_files": [
+    {
+      "path": "data/backtest/entries/entries_best_1.csv",
+      "sha256": "9d69d08cf673b0a3c8368fefcaa712730a3f9065b7540cd33656165308bc30eb"
+    },
+    {
+      "path": "data/backtest/entries/entries_best_1000.csv",
+      "sha256": "c493a801990bd8e4e50187481b7de06da981e311443dfde166f40737aa329fa8"
+    },
+    {
+      "path": "data/backtest/entries/entries_best_dollar.csv",
+      "sha256": "30610033982661c47ab7ad1ec8f1f4b54504c1322ec0666eff44d617ea3ca9a9"
+    }
+  ],
+  "objectives": {
+    "1": {
+      "fully_redeemable": 50,
+      "right_censored": 1,
+      "no_entry": 56,
+      "same_state_capacity_entries": 23
+    },
+    "1000": {
+      "fully_redeemable": 25,
+      "right_censored": 1,
+      "no_entry": 81,
+      "same_state_capacity_entries": 10
+    },
+    "dollar": {
+      "fully_redeemable": 58,
+      "right_censored": 1,
+      "no_entry": 48,
+      "same_state_capacity_entries": 30
+    }
+  },
+  "execution_convention": "Both conventions retained: next-state eligible exit, and same-state redemption when entry already has full capacity. Same-state holding time is zero; its annualized return is undefined.",
+  "scope": "Historical unfinanced gross-share redemption eligibility. Morpho repayment, liquidation survival and trade costs are separate financing analysis.",
+  "unique_direct_exit_queries": 105
+}

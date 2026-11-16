@@ -12,6 +12,8 @@
 
 **Token:** [stUSDS, `0x99CD4Ec3f88A45940936F469E4bB72A2A701EEB9`](https://etherscan.io/address/0x99CD4Ec3f88A45940936F469E4bB72A2A701EEB9).
 
+**Completed historical trade study:** [Episode-by-episode backtest](reports/episode_backtest.md), with all 107 under-100k periods, optimized entry sizes, financing, first full-position redemption, APY and a discount/yield/interest/fee profit breakdown. The study uses a complete 2,615,833-block capacity scan and includes separate entry-time and hindsight financing limits.
+
 ## 1. Decision at this snapshot
 
 **I would defer a leveraged, million-dollar discount trade.** The evidence supports a withdrawal-driven liquidity crunch in an operating lending system, but the exposure also carries substantial structural credit and liquidation risk. It is not a redeemable cash substitute or a mechanically guaranteed convergence trade.
@@ -80,11 +82,11 @@ The practical wait is longer for meaningful trade sizes:
 
 These size thresholds concern capacity for a single withdrawal, not whether an investor could have accumulated smaller withdrawals over time. Available capacity is shared competitively, not reserved for the holder. A positive balance may be too small, disappear before execution, or be consumed by another participant. Historical waits are not a ceiling on future lockups; the current large-size episodes have not ended.
 
-Hourly sampling alone would have reported a **68-hour continuous zero streak**, which is wrong because it misses brief openings. The analysis therefore checked every block in all candidate zero episodes and their boundaries (**105,935 block states**), and separately all relevant below-1m candidate intervals (**168,787 states**). Any unscanned episode is bounded by the largest hourly grid gap, approximately 1.0033 hours, shorter than the identified maxima. The reads use a validated synthetic-holder balance in temporary `eth_call` state to expose the global limit without being capped by one real holder's shares. No on-chain state changed. Liquidity appearing and disappearing between transactions within a single block is outside this end-of-block measurement.
+Hourly sampling alone would have reported a **68-hour continuous zero streak**, which is wrong because it misses brief openings. The original analysis refined every block in candidate intervals and their boundaries. The completed backtest now checks **all 2,615,833 blocks in the year**, identifying **107 under-100k periods and 100 strict-zero intervals**, while confirming the longest durations above. This adds short episodes that the earlier hourly screening did not enumerate. The reads use a validated synthetic-holder balance in temporary `eth_call` state to expose the global limit without being capped by one real holder's shares. No on-chain state changed. Liquidity appearing and disappearing between transactions within a single block is outside this end-of-block measurement. [Full-year episode method](reports/backtest_episode_method.md)
 
 ![Longest verified zero-capacity periods](figures/sky_longest_zero_1y.png)
 
-[Exact zero-duration evidence](data/processed/sky_exact_zero_summary_1y.json) · [Exact size-duration evidence](data/processed/sky_exact_size_summary_1y.json) · [All zero episodes](data/processed/sky_exact_zero_runs_1y.csv)
+[Exact zero-duration evidence](data/processed/sky_exact_zero_summary_1y.json) · [Exact size-duration evidence](data/processed/sky_exact_size_summary_1y.json) · [Complete full-year zero episodes](data/backtest/episodes/episodes_zero.csv)
 
 ## 4. Relationship between stUSDS, SKY borrowing and the PSM
 
@@ -251,7 +253,7 @@ If proceeding after accepting the credit exposure:
 1. Set a **total gross acquisition budget**, a minimum NAV discount, and an equity/debt limit. Do not apply today's small-size discount to every loop.
 2. Refresh direct Curve and aggregator quotes, inspect any direct-mint portion, and compare net shares after all fees. At present, secondary-only discounted purchases are naturally in the tens-of-thousands to low-hundreds-of-thousands range.
 3. Check the chosen Morpho market's cash and **post-borrow** rate, plus a stressed rate and a lower stUSDS supply rate. A conservative LTV does not prevent funding costs from rising.
-4. Simulate the complete intended transaction or loop sequence before signing, with a minimum-share output tied to current NAV, fresh borrowing limits and gas. This research generated quotes and read-only state simulations; it did not validate a full execution bundle or trade funds.
+4. Simulate the complete intended transaction or loop sequence before signing, with a minimum-share output tied to current NAV, fresh borrowing limits and gas. Selected historical single-market callback entries and April repayment routes pass full read-only execution probes; a current production transaction and every historical cross-market portfolio remain outside those proofs. No funds were traded. [Execution evidence](reports/backtest_execution_scope.md)
 5. Define an exit funded by external stablecoins as well as collateral sales. Repayment liquidity matters because redeeming the collateral may be unavailable and a large DEX exit may destroy the trade's economics.
 
 For stablecoin input `Q`, NAV `N` and minimum discount `d`, a basic quote guard is `minimum stUSDS = Q / (N × (1 − d))`, adjusted for the actual stablecoin conversion and fees. At a 50,000-USDS buy, the current 21.70-bp discount leaves only about **1.70 bp** above a 20-bp minimum. Loose slippage tolerance can consume the intended edge.
@@ -274,4 +276,16 @@ The 10,000-USDS entry discount briefly reached approximately **2.18%** on Novemb
 
 See [README](README.md) for the run order and [validation results](data/validation.json). Detailed reports: [Sky credit](reports/sky_credit.md), [Morpho financing](reports/morpho_leverage.md), [DEX execution](reports/dex_execution.md), and [PSM plus SKY sale depth](reports/psm_and_collateral_depth.md).
 
-Additional studies: [SKY valuation and liquidations](reports/sky_market_value.md), [rate-setting mechanism](reports/sky_rate_mechanism.md), [redemption and finer sizing](reports/followup_sizing_and_redemption.md), [Curve fees](reports/curve_fees_and_spread.md), [SKY CEX depth](reports/sky_cex_depth.md), [other lending protocols and chains](reports/lending_crosschain.md), and [alternative stUSDS exits](reports/stusds_exit_venues.md).
+Additional studies: [SKY valuation and liquidations](reports/sky_market_value.md), [rate-setting mechanism](reports/sky_rate_mechanism.md), [redemption and finer sizing](reports/followup_sizing_and_redemption.md), [Curve fees](reports/curve_fees_and_spread.md), [SKY CEX depth](reports/sky_cex_depth.md), [other lending protocols and chains](reports/lending_crosschain.md), [alternative stUSDS exits](reports/stusds_exit_venues.md), and [the complete episode backtest](reports/episode_backtest.md).
+
+## 13. What did the historical liquidity-crunch trade actually offer?
+
+The [complete backtest](reports/episode_backtest.md) tests every under-100k period using historical on-chain quotes after Curve fees, the actual NAV path, borrowing with its effect on interest rates, stablecoin conversion costs and estimated gas. It chooses the first block with enough primary capacity to redeem the entire purchased position. All 107 periods are tabulated; 19 precede both covered Curve pools.
+
+Only three periods offered more than 100 USDS of entry NAV uplift: two overlapping April 19 entries and the still-open November episode. The largest April entry spent approximately **1.021m USDS**, with a qualifying exit about **84 minutes** later. Financing cash and intervening flows limited the viable replay to about **244k USDS of borrowing**, far below a theoretical seven-times loop. Exact net profit, equity, period return and mechanical APY are in the linked result table. The April entries overlap and cannot be added as independent sequential profits.
+
+The full-block November search found a brief **3.926% small-quote discount** at **2026-11-14 19:07:11 UTC**. At that state, the dollar-uplift-maximizing purchase was approximately **667,431 USDS**, with **4,294 USDS** of entry uplift after Curve fees and a sized average discount of **0.6393%**. Its entire position still could not be redeemed at the fixed cutoff. It therefore has **no realized return or APY** in this backtest. This is a past best-state opportunity, not the approximately 290-USDS advantage available at the later current snapshot.
+
+The report distinguishes the maximum loan available at entry from debt compatible with the historical cash-flow and liquidation path. A later external-flow failure does not force our borrower to repay, but it makes the unchanged historical rate path impossible; no fabricated realized APY is assigned after that divergence. Funding combinations are compared after entry gas, including an unleveraged alternative. At a fixed optimal gross purchase, borrowing usually lowers absolute dollar profit even when it raises the return on equity.
+
+![Historical episode profit attribution and leverage](figures/backtest_profit_and_leverage.png)
