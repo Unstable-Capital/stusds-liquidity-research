@@ -1,0 +1,1651 @@
+{
+  "post_stream": {
+    "posts": [
+      {
+        "id": 104264,
+        "name": "",
+        "username": "Dewiz",
+        "avatar_template": "/user_avatar/forum.skyeco.com/dewiz/{size}/25333_2.png",
+        "created_at": "2025-10-01T16:50:23.166Z",
+        "cooked": "<p>Dewiz EA has been asked to assess technical scope of the Lockstake Capped OSM Wrapper setup, planned for the 2025-10-02 spell.</p>\n<p>The Lockstake Capped OSM Wrapper wraps an OSM contract, and reports prices up to a pre set cap. In this case the contract will wrap PIP_SKY to be used on LOCKSTAKE_ENGINE. The cap aims to prevent SKY price spikes from allowing excessive USDS debt generation on the module.</p>\n<h2><a name=\"p-104264-audits-1\" class=\"anchor\" href=\"#p-104264-audits-1\" aria-label=\"Heading link\"></a>Audits</h2>\n<p>The document was prepared based on the following audit:</p>\n<ul>\n<li>Report from <a href=\"https://www.chainsecurity.com/security-audit/makerdao-lockstake-smart-contracts\">ChainSecurity</a></li>\n<li>Report from <a href=\"https://cantina.xyz/portfolio/35ee06af-bd53-4a6a-98f3-787a034ef6d7\">Cantina</a></li>\n</ul>\n<h2><a name=\"p-104264-pre-deployed-contracts-2\" class=\"anchor\" href=\"#p-104264-pre-deployed-contracts-2\" aria-label=\"Heading link\"></a>Pre-deployed contracts</h2>\n<p>Lockstake Capped OSM Wrapper deployed to the Ethereum mainnet</p>\n<ul>\n<li>Deployed address: <a href=\"https://etherscan.io/address/0x0C13fF3DC02E85aC169c4099C09c9B388f2943Fd#code\">0x0C13fF3DC02E85aC169c4099C09c9B388f2943Fd</a></li>\n<li>Performed checks\n<ul>\n<li><span class=\"chcklst-box checked fa fa-square-check-o\"></span> Verified code exactly matches audited source code at <a href=\"https://github.com/sky-ecosystem/lockstake/tree/7db951621c7ac49e6d459a91ffbc0a8a43a4b12f\">7db951621c7ac49e6d459a91ffbc0a8a43a4b12f</a> commit</li>\n<li><span class=\"chcklst-box checked fa fa-square-check-o\"></span> Deployed bytecode was verified using forge verify-bytecode</li>\n<li><span class=\"chcklst-box checked fa fa-square-check-o\"></span> Compilation optimizations match defined in the repo (Yes with 200 runs)</li>\n<li><span class=\"chcklst-box checked fa fa-square-check-o\"></span> Only MCD_PAUSE_PROXY is relied</li>\n<li>Constructor arguments\n<ul>\n<li><span class=\"chcklst-box checked fa fa-square-check-o\"></span> osm_ matches PIP_SKY from chainlog: <a href=\"https://etherscan.io/address/0x511485bbd96e7e3a056a8d1b84c5071071c52d6f#code\">0x511485bBd96e7e3a056a8D1b84C5071071C52D6F</a></li>\n</ul>\n</li>\n</ul>\n</li>\n</ul>\n<h2><a name=\"p-104264-proposed-spell-content-3\" class=\"anchor\" href=\"#p-104264-proposed-spell-content-3\" aria-label=\"Heading link\"></a>Proposed Spell Content</h2>\n<h4><a name=\"p-104264-h-1-update-to-lockstake-capped-osm-wrapper-by-calling-lockstakeinitupdateosmhttpsgithubcomsky-ecosystemlockstakeblob7db951621c7ac49e6d459a91ffbc0a8a43a4b12fdeploylockstakeinitsoll376-l407-with-the-following-parameters-4\" class=\"anchor\" href=\"#p-104264-h-1-update-to-lockstake-capped-osm-wrapper-by-calling-lockstakeinitupdateosmhttpsgithubcomsky-ecosystemlockstakeblob7db951621c7ac49e6d459a91ffbc0a8a43a4b12fdeploylockstakeinitsoll376-l407-with-the-following-parameters-4\" aria-label=\"Heading link\"></a>1. Update to Lockstake Capped OSM Wrapper by calling <a href=\"https://github.com/sky-ecosystem/lockstake/blob/7db951621c7ac49e6d459a91ffbc0a8a43a4b12f/deploy/LockstakeInit.sol#L376-L407\">LockstakeInit.updateOSM</a> with the following parameters:</h4>\n<ul>\n<li><code>dss</code>: A <code>DssInstance</code> (from dss-test/MCD.sol)</li>\n<li><code>cappedOsm</code>: <a href=\"https://etherscan.io/address/0x0C13fF3DC02E85aC169c4099C09c9B388f2943Fd#code\">0x0C13fF3DC02E85aC169c4099C09c9B388f2943Fd</a></li>\n<li><code>cap</code>: To be defined by <a class=\"mention\" href=\"/u/balabs\">@BALabs</a></li>\n</ul>\n<h4><a name=\"p-104264-h-2-bump-chainlog-patch-version-5\" class=\"anchor\" href=\"#p-104264-h-2-bump-chainlog-patch-version-5\" aria-label=\"Heading link\"></a>2. Bump chainlog PATCH version.</h4>",
+        "post_number": 1,
+        "post_type": 1,
+        "posts_count": 8,
+        "updated_at": "2025-10-11T16:55:03.106Z",
+        "reply_count": 0,
+        "reply_to_post_number": null,
+        "quote_count": 0,
+        "incoming_link_count": 25,
+        "reads": 41,
+        "readers_count": 40,
+        "score": 213.2,
+        "yours": false,
+        "topic_id": 27246,
+        "topic_slug": "technical-scope-of-the-lockstake-capped-osm-wrapper-launch",
+        "display_username": "",
+        "primary_group_name": "Dewiz-EcosystemActor",
+        "flair_name": "Dewiz-EcosystemActor",
+        "flair_url": "hat-wizard",
+        "flair_bg_color": "57B3A4",
+        "flair_color": "DDDDDD",
+        "flair_group_id": 75,
+        "badges_granted": [],
+        "version": 2,
+        "can_edit": false,
+        "can_delete": false,
+        "can_recover": false,
+        "can_see_hidden_post": false,
+        "can_wiki": false,
+        "link_counts": [
+          {
+            "url": "https://etherscan.io/address/0x0C13fF3DC02E85aC169c4099C09c9B388f2943Fd#code",
+            "internal": false,
+            "reflection": false,
+            "clicks": 9
+          },
+          {
+            "url": "https://www.chainsecurity.com/security-audit/makerdao-lockstake-smart-contracts",
+            "internal": false,
+            "reflection": false,
+            "title": "Smart contract audit - Lockstake Smart Contracts - ChainSecurity",
+            "clicks": 6
+          },
+          {
+            "url": "https://github.com/sky-ecosystem/lockstake/blob/7db951621c7ac49e6d459a91ffbc0a8a43a4b12f/deploy/LockstakeInit.sol#L376-L407",
+            "internal": false,
+            "reflection": false,
+            "title": "lockstake/deploy/LockstakeInit.sol at 7db951621c7ac49e6d459a91ffbc0a8a43a4b12f \u00b7 sky-ecosystem/lockstake \u00b7 GitHub",
+            "clicks": 4
+          },
+          {
+            "url": "https://cantina.xyz/portfolio/35ee06af-bd53-4a6a-98f3-787a034ef6d7",
+            "internal": false,
+            "reflection": false,
+            "title": "Lockstake: Sky Max Price Oracle | Cantina",
+            "clicks": 4
+          },
+          {
+            "url": "https://github.com/sky-ecosystem/lockstake/tree/7db951621c7ac49e6d459a91ffbc0a8a43a4b12f",
+            "internal": false,
+            "reflection": false,
+            "title": "GitHub - sky-ecosystem/lockstake at 7db951621c7ac49e6d459a91ffbc0a8a43a4b12f",
+            "clicks": 3
+          },
+          {
+            "url": "https://etherscan.io/address/0x511485bbd96e7e3a056a8d1b84c5071071c52d6f#code",
+            "internal": false,
+            "reflection": false,
+            "clicks": 0
+          },
+          {
+            "url": "https://forum-new.skyeco.com/t/delay-of-scheduled-october-2nd-executive-vote/27251",
+            "internal": true,
+            "reflection": true,
+            "title": "Delay of Scheduled October 2nd Executive Vote",
+            "clicks": 0
+          },
+          {
+            "url": "https://forum-new.skyeco.com/t/atlas-edit-weekly-cycle-proposal-week-of-2025-10-06/27272/6",
+            "internal": true,
+            "reflection": true,
+            "title": "Atlas Edit Weekly Cycle Proposal - Week of 2025-10-06",
+            "clicks": 0
+          }
+        ],
+        "read": true,
+        "user_title": "Dewiz Ecosystem Actor",
+        "title_is_group": true,
+        "bookmarked": false,
+        "actions_summary": [
+          {
+            "id": 2,
+            "count": 4
+          }
+        ],
+        "moderator": false,
+        "admin": false,
+        "staff": false,
+        "user_id": 7040,
+        "hidden": false,
+        "trust_level": 3,
+        "deleted_at": null,
+        "user_deleted": false,
+        "edit_reason": "checklist change",
+        "can_view_edit_history": true,
+        "wiki": false,
+        "post_url": "/t/technical-scope-of-the-lockstake-capped-osm-wrapper-launch/27246/1",
+        "reactions": [
+          {
+            "id": "heart",
+            "type": "emoji",
+            "count": 4
+          }
+        ],
+        "current_user_reaction": null,
+        "reaction_users_count": 4,
+        "current_user_used_main_reaction": false,
+        "can_accept_answer": false,
+        "can_unaccept_answer": false,
+        "accepted_answer": false,
+        "topic_accepted_answer": null,
+        "can_vote": false
+      },
+      {
+        "id": 104273,
+        "name": "",
+        "username": "Sidestream",
+        "avatar_template": "/user_avatar/forum.skyeco.com/sidestream/{size}/31271_2.png",
+        "created_at": "2025-10-02T10:50:00.207Z",
+        "cooked": "<p>Sidestream confirms that the above-mentioned contract deployment have been verified and appear correct, based on the linked audits and the relevant source code.</p>\n<p>The proposed initialization process (instructions and ordering, code snippets and addresses used) has also been checked and appears correct.</p>\n<p>The exact numerical parameters (such as cap) are exempt from our checks.</p>",
+        "post_number": 2,
+        "post_type": 1,
+        "posts_count": 8,
+        "updated_at": "2025-10-02T10:50:00.207Z",
+        "reply_count": 0,
+        "reply_to_post_number": null,
+        "quote_count": 0,
+        "incoming_link_count": 1,
+        "reads": 30,
+        "readers_count": 29,
+        "score": 56.0,
+        "yours": false,
+        "topic_id": 27246,
+        "topic_slug": "technical-scope-of-the-lockstake-capped-osm-wrapper-launch",
+        "display_username": "",
+        "primary_group_name": "sidestream-eco-actor",
+        "flair_name": "sidestream-eco-actor",
+        "flair_url": "gavel",
+        "flair_bg_color": "57B3A4",
+        "flair_color": "DDDDDD",
+        "flair_group_id": 68,
+        "badges_granted": [],
+        "version": 1,
+        "can_edit": false,
+        "can_delete": false,
+        "can_recover": false,
+        "can_see_hidden_post": false,
+        "can_wiki": false,
+        "read": true,
+        "user_title": "Sidestream Ecosystem Actor",
+        "title_is_group": true,
+        "bookmarked": false,
+        "actions_summary": [
+          {
+            "id": 2,
+            "count": 1
+          }
+        ],
+        "moderator": false,
+        "admin": false,
+        "staff": false,
+        "user_id": 8259,
+        "hidden": false,
+        "trust_level": 3,
+        "deleted_at": null,
+        "user_deleted": false,
+        "edit_reason": null,
+        "can_view_edit_history": true,
+        "wiki": false,
+        "post_url": "/t/technical-scope-of-the-lockstake-capped-osm-wrapper-launch/27246/2",
+        "reactions": [
+          {
+            "id": "heart",
+            "type": "emoji",
+            "count": 1
+          }
+        ],
+        "current_user_reaction": null,
+        "reaction_users_count": 1,
+        "current_user_used_main_reaction": false,
+        "can_accept_answer": false,
+        "can_unaccept_answer": false,
+        "accepted_answer": false,
+        "topic_accepted_answer": null
+      },
+      {
+        "id": 104274,
+        "name": "",
+        "username": "0xmmj",
+        "avatar_template": "/user_avatar/forum.skyeco.com/0xmmj/{size}/28329_2.png",
+        "created_at": "2025-10-02T11:28:37.587Z",
+        "cooked": "<h2><a name=\"p-104274-sticky-oracle-cap-for-sky-collateral-1\" class=\"anchor\" href=\"#p-104274-sticky-oracle-cap-for-sky-collateral-1\" aria-label=\"Heading link\"></a>Sticky Oracle Cap for SKY collateral</h2>\n<h3><a name=\"p-104274-summary-2\" class=\"anchor\" href=\"#p-104274-summary-2\" aria-label=\"Heading link\"></a>Summary</h3>\n<p><a class=\"mention\" href=\"/u/balabs\">@BALabs</a> recommends a <code>cap</code> value of 0.083.</p>\n<h3><a name=\"p-104274-objective-3\" class=\"anchor\" href=\"#p-104274-objective-3\" aria-label=\"Heading link\"></a>Objective</h3>\n<p>To limit the SKY valuation used by Spotter to a governance ceiling that ignores transient spikes, protects against oracle mishaps, and keeps borrowing expansion controlled during soft launch.</p>\n<h3><a name=\"p-104274-mechanism-4\" class=\"anchor\" href=\"#p-104274-mechanism-4\" aria-label=\"Heading link\"></a>Mechanism</h3>\n<p>The smart contract states that the wrapper returns min(OSM_price, cap). Only the cap is governed and sets an upper price ceiling. The OSM remains the source of truth.</p>\n<h3><a name=\"p-104274-cap-calculation-5\" class=\"anchor\" href=\"#p-104274-cap-calculation-5\" aria-label=\"Heading link\"></a>Cap calculation</h3>\n<p>We use a 30 day window, since spells occur roughly every one to two weeks, allowing a few updates within that window if needed.</p>\n<h3><a name=\"p-104274-twap-based-cap-primary-constraint-6\" class=\"anchor\" href=\"#p-104274-twap-based-cap-primary-constraint-6\" aria-label=\"Heading link\"></a>TWAP-based cap (primary constraint):</h3>\n<ol>\n<li>\n<p>Baseline B = 30 day (Time Weighted Average Price) TWAP of SKY from oracle quotes resampled hourly.</p>\n</li>\n<li>\n<p>Build robustness with log drawups rt = log(highest_price_1h / B).</p>\n</li>\n<li>\n<p>Compute Q1 (25th percentile), Q3 (75th percentile), IQR of rt over 30 days, where IQR is the Interquartile Range.</p>\n</li>\n<li>\n<p>Multiplier m = exp(Q3 + k\u00b7IQR) with k = 1.5.</p>\n</li>\n<li>\n<p>Liquidity ceiling L = executable price for target unwind size at given percent slippage, when enabled. This is ignored for now since liquidations are shut down.</p>\n</li>\n<li>\n<p>capT = min(B\u00b7m, L).</p>\n</li>\n</ol>\n<h3><a name=\"p-104274-reversion-safety-cap-secondary-constraint-7\" class=\"anchor\" href=\"#p-104274-reversion-safety-cap-secondary-constraint-7\" aria-label=\"Heading link\"></a>Reversion-safety cap (secondary constraint):</h3>\n<ol>\n<li>\n<p>For a given additional target borrow amount \u0394D, we compute the maximum safe spike price S such that if price fully reverts to current spot P after new debt \u0394D is minted at the spiked price, the vault-wide Collateral Ratio CR remains \u2265 liquidation ratio (LR).</p>\n</li>\n<li>\n<p>Let \u03b8 = D * (WCR - LR)/(LR * \u0394D), where D = current debt, WCR = weighted CR.</p>\n</li>\n<li>\n<p>capR = P/(1 - \u03b8). If \u03b8 &gt;= 1, then the capR is unbounded.</p>\n</li>\n</ol>\n<h3><a name=\"p-104274-final-cap-8\" class=\"anchor\" href=\"#p-104274-final-cap-8\" aria-label=\"Heading link\"></a>Final cap:</h3>\n<ol>\n<li>cap = min(capT, capR).</li>\n</ol>\n<p>This ensures the cap respects both historical price behavior and current system health for planned debt expansion.</p>\n<p>Using actual SKY prices, the <strong>capT</strong> is <strong>0.083</strong>, which is <strong>16.54%</strong> above the spot price of <strong>0.071</strong> on 2025-10-01. Based on current usage, i.e. LR = 1.45, WCR = 4.48, D = 50M and  \u0394D = 200M - D, where 200M states the current line, we get <strong>capR = 0.22</strong>, which implies that <strong>cap = 0.083</strong>.</p>\n<h3><a name=\"p-104274-results-and-discussions-9\" class=\"anchor\" href=\"#p-104274-results-and-discussions-9\" aria-label=\"Heading link\"></a>Results and Discussions</h3>\n<p><div class=\"lightbox-wrapper\"><a class=\"lightbox\" href=\"https://forum-uploads.skyeco.com/original/3X/d/8/d8447e246f6ad32e3c2e9255b6ad8565080dd7c9.png\" data-download-href=\"/uploads/short-url/uRbStvffWNjH6iFSVTyQlwpaqIV.png?dl=1\" title=\"plot_sky_price\"><img src=\"https://forum-uploads.skyeco.com/optimized/3X/d/8/d8447e246f6ad32e3c2e9255b6ad8565080dd7c9_2_690x313.png\" alt=\"plot_sky_price\" data-base62-sha1=\"uRbStvffWNjH6iFSVTyQlwpaqIV\" width=\"690\" height=\"313\" srcset=\"https://forum-uploads.skyeco.com/optimized/3X/d/8/d8447e246f6ad32e3c2e9255b6ad8565080dd7c9_2_690x313.png, https://forum-uploads.skyeco.com/optimized/3X/d/8/d8447e246f6ad32e3c2e9255b6ad8565080dd7c9_2_1035x469.png 1.5x, https://forum-uploads.skyeco.com/original/3X/d/8/d8447e246f6ad32e3c2e9255b6ad8565080dd7c9.png 2x\" data-dominant-color=\"F4F7F9\"><div class=\"meta\"><svg class=\"fa d-icon d-icon-far-image svg-icon\" aria-hidden=\"true\"><use href=\"#far-image\"></use></svg><span class=\"filename\">plot_sky_price</span><span class=\"informations\">1100\u00d7500 55.3 KB</span><svg class=\"fa d-icon d-icon-discourse-expand svg-icon\" aria-hidden=\"true\"><use href=\"#discourse-expand\"></use></svg></div></a></div></p>\n<p><strong>Fig. 1.</strong> SKY price over the last month with the TWAP and the cap.</p>\n<p>This dual-cap approach addresses the following problems:</p>\n<ol>\n<li>\n<p><strong>Spike and oracle error clamp:</strong> cap sits above a robust baseline using IQR on log drawups, so transient highs are trimmed.</p>\n</li>\n<li>\n<p><strong>Borrow throttling:</strong> when the market exceeds cap, Spotter values SKY at cap, limiting new debt.</p>\n</li>\n<li>\n<p><strong>Mean reversion safety</strong>: borrowers cannot size on pumped quotes, and the reversion cap ensures system solvency if price drops back to spot after new debt is minted, reducing jump to liquidation once liquidations are on.</p>\n</li>\n<li>\n<p><strong>Simple governance knob:</strong> one on chain number to file, reproducible from the public script that computes min(TWAP cap, reversion cap).</p>\n</li>\n<li>\n<p><strong>Predictable during soft launch:</strong> hourly resample, 30 day lookback, and optional liquidity ceiling avoid sudden jumps in TWAP component.</p>\n</li>\n<li>\n<p><strong>Liquidations ready:</strong> min(OSM, cap) also limits auction start price and health checks to non inflated values.</p>\n</li>\n</ol>",
+        "post_number": 3,
+        "post_type": 1,
+        "posts_count": 8,
+        "updated_at": "2025-10-02T11:28:37.587Z",
+        "reply_count": 1,
+        "reply_to_post_number": null,
+        "quote_count": 0,
+        "incoming_link_count": 18,
+        "reads": 33,
+        "readers_count": 32,
+        "score": 191.6,
+        "yours": false,
+        "topic_id": 27246,
+        "topic_slug": "technical-scope-of-the-lockstake-capped-osm-wrapper-launch",
+        "display_username": "",
+        "primary_group_name": "BA-Labs",
+        "flair_name": "BA-Labs",
+        "flair_url": "chart-bar",
+        "flair_bg_color": "57B3A4",
+        "flair_color": "DDDDDD",
+        "flair_group_id": 79,
+        "badges_granted": [],
+        "version": 1,
+        "can_edit": false,
+        "can_delete": false,
+        "can_recover": false,
+        "can_see_hidden_post": false,
+        "can_wiki": false,
+        "link_counts": [
+          {
+            "url": "https://forum-new.skyeco.com/t/risk-month-in-review-october-2025/27388",
+            "internal": true,
+            "reflection": true,
+            "title": "Risk Month in Review: October 2025",
+            "clicks": 0
+          }
+        ],
+        "read": true,
+        "user_title": "BA Labs Team",
+        "title_is_group": true,
+        "bookmarked": false,
+        "actions_summary": [
+          {
+            "id": 2,
+            "count": 4
+          }
+        ],
+        "moderator": false,
+        "admin": false,
+        "staff": false,
+        "user_id": 8989,
+        "hidden": false,
+        "trust_level": 3,
+        "deleted_at": null,
+        "user_deleted": false,
+        "edit_reason": null,
+        "can_view_edit_history": true,
+        "wiki": false,
+        "post_url": "/t/technical-scope-of-the-lockstake-capped-osm-wrapper-launch/27246/3",
+        "reactions": [
+          {
+            "id": "heart",
+            "type": "emoji",
+            "count": 4
+          }
+        ],
+        "current_user_reaction": null,
+        "reaction_users_count": 4,
+        "current_user_used_main_reaction": false,
+        "can_accept_answer": false,
+        "can_unaccept_answer": false,
+        "accepted_answer": false,
+        "topic_accepted_answer": null
+      },
+      {
+        "id": 104275,
+        "name": "",
+        "username": "ldr",
+        "avatar_template": "/letter_avatar_proxy/v4/letter/l/a3d4f5/{size}.png",
+        "created_at": "2025-10-02T12:31:53.360Z",
+        "cooked": "<p>On behalf of the Core Facilitator team we are approving this item for inclusion in the upcoming executive vote.</p>\n<p>This is a necessary technical milestone to activate stUSDS staking and borrowing safely and it therefore comes under <a href=\"https://sky-atlas.powerhouse.io/A.0.1.2.1_Facilitators%E2%80%99_Broad_Discretionary_Capacity/9baf179a-ac10-4ed1-b4f2-1cb2cbb7daf1%7C693d9aad475a\">Facilitators\u2019 Broad Discretionary Capacity</a> powers.</p>\n<p>We will work with key Atlas stakeholders to formalize the Lockstake Capped OSM Wrapper and future updates to the <code>cap</code> parameter within the relevant Atlas documents.</p>",
+        "post_number": 4,
+        "post_type": 1,
+        "posts_count": 8,
+        "updated_at": "2025-10-02T12:31:53.360Z",
+        "reply_count": 0,
+        "reply_to_post_number": null,
+        "quote_count": 0,
+        "incoming_link_count": 7,
+        "reads": 33,
+        "readers_count": 32,
+        "score": 81.6,
+        "yours": false,
+        "topic_id": 27246,
+        "topic_slug": "technical-scope-of-the-lockstake-capped-osm-wrapper-launch",
+        "display_username": "",
+        "primary_group_name": "JanSky-Team",
+        "flair_name": "JanSky-Team",
+        "flair_url": "user-shield",
+        "flair_bg_color": "000080",
+        "flair_color": "D3D3D3",
+        "flair_group_id": 82,
+        "badges_granted": [],
+        "version": 1,
+        "can_edit": false,
+        "can_delete": false,
+        "can_recover": false,
+        "can_see_hidden_post": false,
+        "can_wiki": false,
+        "link_counts": [
+          {
+            "url": "https://sky-atlas.powerhouse.io/A.0.1.2.1_Facilitators%E2%80%99_Broad_Discretionary_Capacity/9baf179a-ac10-4ed1-b4f2-1cb2cbb7daf1%7C693d9aad475a",
+            "internal": false,
+            "reflection": false,
+            "clicks": 4
+          }
+        ],
+        "read": true,
+        "user_title": "JanSky | Core Facilitator Team",
+        "title_is_group": true,
+        "bookmarked": false,
+        "actions_summary": [
+          {
+            "id": 2,
+            "count": 3
+          }
+        ],
+        "moderator": true,
+        "admin": true,
+        "staff": true,
+        "user_id": 6962,
+        "hidden": false,
+        "trust_level": 4,
+        "deleted_at": null,
+        "user_deleted": false,
+        "edit_reason": null,
+        "can_view_edit_history": true,
+        "wiki": false,
+        "post_url": "/t/technical-scope-of-the-lockstake-capped-osm-wrapper-launch/27246/4",
+        "reactions": [
+          {
+            "id": "heart",
+            "type": "emoji",
+            "count": 3
+          }
+        ],
+        "current_user_reaction": null,
+        "reaction_users_count": 3,
+        "current_user_used_main_reaction": false,
+        "can_accept_answer": false,
+        "can_unaccept_answer": false,
+        "accepted_answer": false,
+        "topic_accepted_answer": null
+      },
+      {
+        "id": 104294,
+        "name": "",
+        "username": "BALabs",
+        "avatar_template": "/user_avatar/forum.skyeco.com/balabs/{size}/32018_2.png",
+        "created_at": "2025-10-03T12:35:31.919Z",
+        "cooked": "<p>BA Labs, in consultation with the Sky Core Council, recommends revising the cap parameter from <code>$0.083</code> to a temporary value equal to <code>$0.04</code>.</p>\n<p>This revision accommodates current SKY liquidity conditions, the <a href=\"https://info.sky.money/collateral/staking-engine\">145%</a> liquidation ratio, and uncertainty around initial user behaviour, while aiming to scale stUSDS safely without enabling unsustainable minting at price peaks.</p>\n<p>Note that the temporary <code>cap</code> constrains the effective oracle price used to value SKY collateral. This lowers collateralisation ratios and may place some positions in breach of the 145% Liquidation Ratio. However, liquidations are currently disabled, so there is no immediate effect. Sky Governance should consider raising the <code>cap</code> to an appropriate level before re-enabling liquidations.</p>\n<p>The <code>cap</code> can be adjusted through the regular biweekly spell cadence. BA Labs will monitor user behaviour and market conditions and provide updated proposal as needed, with the intention of reverting to a methodology more aligned with what is set out in the <a href=\"https://forum-new.skyeco.com/t/technical-scope-of-the-lockstake-capped-osm-wrapper-launch/27246/3\">Sticky Oracle Cap for SKY collateral</a> post above.</p>",
+        "post_number": 5,
+        "post_type": 1,
+        "posts_count": 8,
+        "updated_at": "2025-10-03T12:35:31.919Z",
+        "reply_count": 2,
+        "reply_to_post_number": 3,
+        "quote_count": 0,
+        "incoming_link_count": 20,
+        "reads": 32,
+        "readers_count": 31,
+        "score": 161.4,
+        "yours": false,
+        "topic_id": 27246,
+        "topic_slug": "technical-scope-of-the-lockstake-capped-osm-wrapper-launch",
+        "display_username": "",
+        "primary_group_name": "BA-Labs",
+        "flair_name": "BA-Labs",
+        "flair_url": "chart-bar",
+        "flair_bg_color": "57B3A4",
+        "flair_color": "DDDDDD",
+        "flair_group_id": 79,
+        "badges_granted": [],
+        "version": 1,
+        "can_edit": false,
+        "can_delete": false,
+        "can_recover": false,
+        "can_see_hidden_post": false,
+        "can_wiki": false,
+        "link_counts": [
+          {
+            "url": "https://info.sky.money/collateral/staking-engine",
+            "internal": false,
+            "reflection": false,
+            "clicks": 6
+          },
+          {
+            "url": "https://forum-new.skyeco.com/t/risk-month-in-review-october-2025/27388",
+            "internal": true,
+            "reflection": true,
+            "title": "Risk Month in Review: October 2025",
+            "clicks": 0
+          }
+        ],
+        "read": true,
+        "user_title": "BA Labs Team",
+        "title_is_group": true,
+        "reply_to_user": {
+          "id": 8989,
+          "username": "0xmmj",
+          "name": "",
+          "avatar_template": "/user_avatar/forum.skyeco.com/0xmmj/{size}/28329_2.png"
+        },
+        "bookmarked": false,
+        "actions_summary": [
+          {
+            "id": 2,
+            "count": 3
+          }
+        ],
+        "moderator": false,
+        "admin": false,
+        "staff": false,
+        "user_id": 9803,
+        "hidden": false,
+        "trust_level": 3,
+        "deleted_at": null,
+        "user_deleted": false,
+        "edit_reason": null,
+        "can_view_edit_history": true,
+        "wiki": false,
+        "post_url": "/t/technical-scope-of-the-lockstake-capped-osm-wrapper-launch/27246/5",
+        "reactions": [
+          {
+            "id": "heart",
+            "type": "emoji",
+            "count": 3
+          }
+        ],
+        "current_user_reaction": null,
+        "reaction_users_count": 3,
+        "current_user_used_main_reaction": false,
+        "can_accept_answer": false,
+        "can_unaccept_answer": false,
+        "accepted_answer": false,
+        "topic_accepted_answer": null
+      },
+      {
+        "id": 104295,
+        "name": "",
+        "username": "ldr",
+        "avatar_template": "/letter_avatar_proxy/v4/letter/l/a3d4f5/{size}.png",
+        "created_at": "2025-10-03T12:51:46.461Z",
+        "cooked": "<p>On behalf of the Core Facilitator we approve this update to the proposed <code>cap</code> parameter for inclusion in the forthcoming spell.</p>",
+        "post_number": 6,
+        "post_type": 1,
+        "posts_count": 8,
+        "updated_at": "2025-10-03T12:51:46.461Z",
+        "reply_count": 0,
+        "reply_to_post_number": 5,
+        "quote_count": 0,
+        "incoming_link_count": 3,
+        "reads": 30,
+        "readers_count": 29,
+        "score": 36.0,
+        "yours": false,
+        "topic_id": 27246,
+        "topic_slug": "technical-scope-of-the-lockstake-capped-osm-wrapper-launch",
+        "display_username": "",
+        "primary_group_name": "JanSky-Team",
+        "flair_name": "JanSky-Team",
+        "flair_url": "user-shield",
+        "flair_bg_color": "000080",
+        "flair_color": "D3D3D3",
+        "flair_group_id": 82,
+        "badges_granted": [],
+        "version": 1,
+        "can_edit": false,
+        "can_delete": false,
+        "can_recover": false,
+        "can_see_hidden_post": false,
+        "can_wiki": false,
+        "read": true,
+        "user_title": "JanSky | Core Facilitator Team",
+        "title_is_group": true,
+        "reply_to_user": {
+          "id": 9803,
+          "username": "BALabs",
+          "name": "",
+          "avatar_template": "/user_avatar/forum.skyeco.com/balabs/{size}/32018_2.png"
+        },
+        "bookmarked": false,
+        "actions_summary": [
+          {
+            "id": 2,
+            "count": 1
+          }
+        ],
+        "moderator": true,
+        "admin": true,
+        "staff": true,
+        "user_id": 6962,
+        "hidden": false,
+        "trust_level": 4,
+        "deleted_at": null,
+        "user_deleted": false,
+        "edit_reason": null,
+        "can_view_edit_history": true,
+        "wiki": false,
+        "post_url": "/t/technical-scope-of-the-lockstake-capped-osm-wrapper-launch/27246/6",
+        "reactions": [
+          {
+            "id": "heart",
+            "type": "emoji",
+            "count": 1
+          }
+        ],
+        "current_user_reaction": null,
+        "reaction_users_count": 1,
+        "current_user_used_main_reaction": false,
+        "can_accept_answer": false,
+        "can_unaccept_answer": false,
+        "accepted_answer": false,
+        "topic_accepted_answer": null
+      },
+      {
+        "id": 104298,
+        "name": null,
+        "username": "Bonapublica",
+        "avatar_template": "/letter_avatar_proxy/v4/letter/b/77aa72/{size}.png",
+        "created_at": "2025-10-03T15:37:18.847Z",
+        "cooked": "<p>good move, some thoughts.</p>\n<p>since the minimum <code>dust</code> will remain at 30,000 USDS, LR at 145%, and the <code>cap</code> will be <code>0.04</code> is it possible to add an interactive data dashboard to info.sky.money for users who want to visualize if the total amount of <code>SKY</code> tokens they hold will allow then to borrow <code>USDS</code>? with <code>SKY</code> at <code>0.069</code> one will need at least 1m <code>SKY</code> to borrow 30,000 <code>USDS</code>, and this basic \u201ccalculator\u201d could be of some help to the end-user.</p>\n<p>this simple web calculator can include basic inputs such as <code>SKY</code> tokens own, current <code>cap</code>, <code>LR</code> and <code>dust</code> minimum to help the end user visualize their borrowing power.</p>\n<p>another lingering thought, will BA Labs independently be able to mock a <code>cap</code> behaviour smoke test? if you mock or can influence <code>PIP_SKY</code> in tests</p>\n<ul>\n<li>when OSM price &lt; 0.083 then wrapper should <code>peek/read</code> and return osm price,</li>\n<li>and when OSM price &gt; 0.083 then wrapper should return 0.083</li>\n</ul>\n<p>good sanity checks to test if spotter <code>IlkRegistry</code> point to the <code>cap</code> OSM, + if <code>cap</code> storage reads back as 0.083e18, etc.</p>",
+        "post_number": 7,
+        "post_type": 1,
+        "posts_count": 8,
+        "updated_at": "2025-10-03T15:37:18.847Z",
+        "reply_count": 1,
+        "reply_to_post_number": 5,
+        "quote_count": 0,
+        "incoming_link_count": 3,
+        "reads": 24,
+        "readers_count": 23,
+        "score": 39.8,
+        "yours": false,
+        "topic_id": 27246,
+        "topic_slug": "technical-scope-of-the-lockstake-capped-osm-wrapper-launch",
+        "display_username": null,
+        "primary_group_name": null,
+        "flair_name": null,
+        "flair_url": null,
+        "flair_bg_color": null,
+        "flair_color": null,
+        "flair_group_id": null,
+        "badges_granted": [],
+        "version": 1,
+        "can_edit": false,
+        "can_delete": false,
+        "can_recover": false,
+        "can_see_hidden_post": false,
+        "can_wiki": false,
+        "read": true,
+        "user_title": "Aligned Delegate (AD)",
+        "title_is_group": false,
+        "reply_to_user": {
+          "id": 9803,
+          "username": "BALabs",
+          "name": "",
+          "avatar_template": "/user_avatar/forum.skyeco.com/balabs/{size}/32018_2.png"
+        },
+        "bookmarked": false,
+        "actions_summary": [
+          {
+            "id": 2,
+            "count": 1
+          }
+        ],
+        "moderator": false,
+        "admin": false,
+        "staff": false,
+        "user_id": 7019,
+        "hidden": false,
+        "trust_level": 3,
+        "deleted_at": null,
+        "user_deleted": false,
+        "edit_reason": null,
+        "can_view_edit_history": true,
+        "wiki": false,
+        "post_url": "/t/technical-scope-of-the-lockstake-capped-osm-wrapper-launch/27246/7",
+        "reactions": [
+          {
+            "id": "heart",
+            "type": "emoji",
+            "count": 1
+          }
+        ],
+        "current_user_reaction": null,
+        "reaction_users_count": 1,
+        "current_user_used_main_reaction": false,
+        "can_accept_answer": false,
+        "can_unaccept_answer": false,
+        "accepted_answer": false,
+        "topic_accepted_answer": null
+      },
+      {
+        "id": 104301,
+        "name": "Chris",
+        "username": "misher",
+        "avatar_template": "/letter_avatar_proxy/v4/letter/m/ce7236/{size}.png",
+        "created_at": "2025-10-03T16:44:16.591Z",
+        "cooked": "<p>Speaking of adding new products and how things will be displayed, any chance we could get access to the preview frontend before production to give feedback/comments on design? Definitely for staking I feel like the frontend could be improved and I think it would help if customers could give feedback before we launch to improve ease of use once launched.</p>\n<p>At a minimum perhaps we could go over the design at a community call before launch and collect feedback/questions.</p>",
+        "post_number": 8,
+        "post_type": 1,
+        "posts_count": 8,
+        "updated_at": "2025-10-03T17:00:14.725Z",
+        "reply_count": 0,
+        "reply_to_post_number": 7,
+        "quote_count": 0,
+        "incoming_link_count": 3,
+        "reads": 21,
+        "readers_count": 20,
+        "score": 19.2,
+        "yours": false,
+        "topic_id": 27246,
+        "topic_slug": "technical-scope-of-the-lockstake-capped-osm-wrapper-launch",
+        "display_username": "Chris",
+        "primary_group_name": null,
+        "flair_name": null,
+        "flair_url": null,
+        "flair_bg_color": null,
+        "flair_color": null,
+        "flair_group_id": null,
+        "badges_granted": [],
+        "version": 2,
+        "can_edit": false,
+        "can_delete": false,
+        "can_recover": false,
+        "can_see_hidden_post": false,
+        "can_wiki": false,
+        "read": true,
+        "user_title": null,
+        "reply_to_user": {
+          "id": 7019,
+          "username": "Bonapublica",
+          "name": null,
+          "avatar_template": "/letter_avatar_proxy/v4/letter/b/77aa72/{size}.png"
+        },
+        "bookmarked": false,
+        "actions_summary": [],
+        "moderator": false,
+        "admin": false,
+        "staff": false,
+        "user_id": 9238,
+        "hidden": false,
+        "trust_level": 2,
+        "deleted_at": null,
+        "user_deleted": false,
+        "edit_reason": null,
+        "can_view_edit_history": true,
+        "wiki": false,
+        "post_url": "/t/technical-scope-of-the-lockstake-capped-osm-wrapper-launch/27246/8",
+        "reactions": [],
+        "current_user_reaction": null,
+        "reaction_users_count": 0,
+        "current_user_used_main_reaction": false,
+        "can_accept_answer": false,
+        "can_unaccept_answer": false,
+        "accepted_answer": false,
+        "topic_accepted_answer": null
+      }
+    ],
+    "stream": [
+      104264,
+      104273,
+      104274,
+      104275,
+      104294,
+      104295,
+      104298,
+      104301
+    ]
+  },
+  "timeline_lookup": [
+    [
+      1,
+      410
+    ],
+    [
+      5,
+      409
+    ],
+    [
+      7,
+      408
+    ]
+  ],
+  "user_badges": {
+    "users": {},
+    "badges": {
+      "122": {
+        "id": 122,
+        "name": "First Executive Voter",
+        "slug": "first-executive-voter",
+        "description": "Be one of the first voters on a new Executive Proposal",
+        "icon": "",
+        "image_url": "https://forum-uploads.skyeco.com/original/2X/c/c60c69576dc41886dd6005ac7f21663264c12344.png",
+        "badge_grouping_id": 6,
+        "badge_type_id": 3
+      },
+      "103": {
+        "id": 103,
+        "name": "Accrue 1 Dai from DSR",
+        "slug": "accrue-1-dai-from-dsr",
+        "description": "Accrue 1 Dai from the Dai Savings Rate",
+        "icon": "",
+        "image_url": "https://forum-uploads.skyeco.com/original/2X/5/5d26cfa2b973104403736f782625281086046369.png",
+        "badge_grouping_id": 6,
+        "badge_type_id": 3
+      },
+      "131": {
+        "id": 131,
+        "name": "Bid on 25 Collateral Auctions",
+        "slug": "bid-on-25-collateral-auctions",
+        "description": "Bid on 25 Collateral Auctions",
+        "icon": "",
+        "image_url": "https://forum-uploads.skyeco.com/original/2X/4/4d8b71de4e4ba1b0e59e2eb11de6985eb4b98952.png",
+        "badge_grouping_id": 6,
+        "badge_type_id": 1
+      },
+      "113": {
+        "id": 113,
+        "name": "Vote on 100 Governance Polls",
+        "slug": "vote-on-100-governance-polls",
+        "description": "Vote on at least 100 Governance Polls",
+        "icon": "",
+        "image_url": "https://forum-uploads.skyeco.com/original/2X/d/d94174702d59497eb4a0c5fb76f79326e36ee5ff.png",
+        "badge_grouping_id": 6,
+        "badge_type_id": 1
+      },
+      "109": {
+        "id": 109,
+        "name": "Vote on 5 Governance Polls",
+        "slug": "vote-on-5-governance-polls",
+        "description": "Vote on at least 5 Governance Polls",
+        "icon": "",
+        "image_url": "https://forum-uploads.skyeco.com/original/2X/9/90b552a89abf24b61aacc14044476a4e5275b206.png",
+        "badge_grouping_id": 6,
+        "badge_type_id": 2
+      },
+      "108": {
+        "id": 108,
+        "name": "Vote on a Governance Poll",
+        "slug": "vote-on-a-governance-poll",
+        "description": "Vote on one Governance Poll",
+        "icon": "",
+        "image_url": "https://forum-uploads.skyeco.com/original/2X/a/a209fb213b5711926b46fb6ba792e6b674040b40.png",
+        "badge_grouping_id": 6,
+        "badge_type_id": 3
+      },
+      "125": {
+        "id": 125,
+        "name": "Bite 10 unsafe Vaults",
+        "slug": "bite-10-unsafe-vaults",
+        "description": "Bite at least 10 unsafe Vaults",
+        "icon": "",
+        "image_url": "https://forum-uploads.skyeco.com/original/2X/b/b66b0aa6d219b3fab8a3763641bfcdb92a1a73d6.png",
+        "badge_grouping_id": 6,
+        "badge_type_id": 3
+      },
+      "127": {
+        "id": 127,
+        "name": "Bite 100 unsafe Vaults",
+        "slug": "bite-100-unsafe-vaults",
+        "description": "Bite at least 100 unsafe Vaults",
+        "icon": "",
+        "image_url": "https://forum-uploads.skyeco.com/original/2X/5/50eb1773652476de27c7e8893d4e437b6ad5b77c.png",
+        "badge_grouping_id": 6,
+        "badge_type_id": 1
+      },
+      "132": {
+        "id": 132,
+        "name": "Won a Collateral Auction",
+        "slug": "won-a-collateral-auction",
+        "description": "Won a Collateral Auction",
+        "icon": "",
+        "image_url": "https://forum-uploads.skyeco.com/original/2X/f/f3840c81ccef68d9f6fa4e6f4b13965994d06088.png",
+        "badge_grouping_id": 6,
+        "badge_type_id": 3
+      },
+      "123": {
+        "id": 123,
+        "name": "First Governance Poller",
+        "slug": "first-governance-poller",
+        "description": "Be one of the first voters on a new Governance Poll",
+        "icon": "",
+        "image_url": "https://forum-uploads.skyeco.com/original/2X/4/404c53763ed793cd1d8fd4f4408af4e2c23d503f.png",
+        "badge_grouping_id": 6,
+        "badge_type_id": 3
+      },
+      "114": {
+        "id": 114,
+        "name": "Vote on 2 consecutive Governance Polls",
+        "slug": "vote-on-2-consecutive-governance-polls",
+        "description": "Vote on at least 2 consecutive Governance Polls",
+        "icon": "",
+        "image_url": "https://forum-uploads.skyeco.com/original/2X/e/ef7b3cfd403cd4fcfd4255a2008cac1b33b5e5c8.png",
+        "badge_grouping_id": 6,
+        "badge_type_id": 3
+      },
+      "128": {
+        "id": 128,
+        "name": "Bid on a Collateral Auction",
+        "slug": "bid-on-a-collateral-auction",
+        "description": "Bid on a Collateral Auction",
+        "icon": "",
+        "image_url": "https://forum-uploads.skyeco.com/original/2X/7/7cf5e4a68659d1b43e0bf96b9bfda32a6e9a26d8.png",
+        "badge_grouping_id": 6,
+        "badge_type_id": 3
+      },
+      "124": {
+        "id": 124,
+        "name": "Bite an unsafe Vault",
+        "slug": "bite-an-unsafe-vault",
+        "description": "Bite an unsafe Vault",
+        "icon": "",
+        "image_url": "https://forum-uploads.skyeco.com/original/2X/a/afe5ae41cc68a9bbd122edfe6318261284257537.png",
+        "badge_grouping_id": 6,
+        "badge_type_id": 3
+      },
+      "110": {
+        "id": 110,
+        "name": "Vote on 10 Governance Polls",
+        "slug": "vote-on-10-governance-polls",
+        "description": "Vote on at least 10 Governance Polls",
+        "icon": "",
+        "image_url": "https://forum-uploads.skyeco.com/original/2X/0/09a9ef197ea1e99cf4aff221d8d53d40c07510f3.png",
+        "badge_grouping_id": 6,
+        "badge_type_id": 2
+      },
+      "133": {
+        "id": 133,
+        "name": "Won 5 Collateral Auctions",
+        "slug": "won-5-collateral-auctions",
+        "description": "Won 5 Collateral Auctions",
+        "icon": "",
+        "image_url": "https://forum-uploads.skyeco.com/original/2X/c/c432e76369602b5da62296770a3bfd9cdb9a1aab.png",
+        "badge_grouping_id": 6,
+        "badge_type_id": 3
+      },
+      "105": {
+        "id": 105,
+        "name": "Earn in DSR for 6 months",
+        "slug": "earn-in-dsr-for-6-months",
+        "description": "Earn on 10 locked Dai in DSR for 6 months",
+        "icon": "",
+        "image_url": "https://forum-uploads.skyeco.com/original/2X/5/57f2d8b8f6a193e06576121f782499ae6078874a.png",
+        "badge_grouping_id": 6,
+        "badge_type_id": 1
+      },
+      "121": {
+        "id": 121,
+        "name": "Vote on 50 Executive Proposals",
+        "slug": "vote-on-50-executive-proposals",
+        "description": "Vote on fifty Executive Votes to upgrade the Maker System",
+        "icon": "",
+        "image_url": "https://forum-uploads.skyeco.com/original/2X/2/2cde94ac73c6f4014e6be336768669cfbed78c03.png",
+        "badge_grouping_id": 6,
+        "badge_type_id": 1
+      },
+      "129": {
+        "id": 129,
+        "name": "Bid on 5 Collateral Auctions",
+        "slug": "bid-on-5-collateral-auctions",
+        "description": "Bid on 5 Collateral Auctions",
+        "icon": "",
+        "image_url": "https://forum-uploads.skyeco.com/original/2X/0/0df89ca952f077726aef5d68c340dd6a9bceb684.png",
+        "badge_grouping_id": 6,
+        "badge_type_id": 3
+      },
+      "116": {
+        "id": 116,
+        "name": "Vote on 10 consecutive Governance Polls",
+        "slug": "vote-on-10-consecutive-governance-polls",
+        "description": "Vote on at least 10 consecutive Governance Polls",
+        "icon": "",
+        "image_url": "https://forum-uploads.skyeco.com/original/2X/c/c16293621b341ad8ecb743a17579d1b6bb68ed02.png",
+        "badge_grouping_id": 6,
+        "badge_type_id": 1
+      },
+      "135": {
+        "id": 135,
+        "name": "Won 25 Collateral Auctions",
+        "slug": "won-25-collateral-auctions",
+        "description": "Won 25 Collateral Auctions",
+        "icon": "",
+        "image_url": "https://forum-uploads.skyeco.com/original/2X/1/1e640d4e84414dd17314b7fed02e9732df7d6085.png",
+        "badge_grouping_id": 6,
+        "badge_type_id": 1
+      },
+      "118": {
+        "id": 118,
+        "name": "Vote on 5 Executive Proposals",
+        "slug": "vote-on-5-executive-proposals",
+        "description": "Vote on five Executive Votes to upgrade the Maker System",
+        "icon": "",
+        "image_url": "https://forum-uploads.skyeco.com/original/2X/2/28d88e295d22c9ae1971f0b2b68984caccaefb67.png",
+        "badge_grouping_id": 6,
+        "badge_type_id": 3
+      },
+      "117": {
+        "id": 117,
+        "name": "Vote on an Executive Proposal",
+        "slug": "vote-on-an-executive-proposal",
+        "description": "Vote on one Executive Vote to enact a new Proposal",
+        "icon": "",
+        "image_url": "https://forum-uploads.skyeco.com/original/2X/1/171c22fc9af886197d31f494014d147878d07fe3.png",
+        "badge_grouping_id": 6,
+        "badge_type_id": 3
+      },
+      "107": {
+        "id": 107,
+        "name": "Send 20 Dai",
+        "slug": "send-20-dai",
+        "description": "Send 20 Dai",
+        "icon": "",
+        "image_url": "https://forum-uploads.skyeco.com/original/2X/5/5632cb67ce8fc755cb80589c9c56e244545ec51d.png",
+        "badge_grouping_id": 6,
+        "badge_type_id": 2
+      },
+      "111": {
+        "id": 111,
+        "name": "Vote on 20 Governance Polls",
+        "slug": "vote-on-20-governance-polls",
+        "description": "Vote on at least 20 Governance Polls",
+        "icon": "",
+        "image_url": "https://forum-uploads.skyeco.com/original/2X/f/f0460b0c4ad1892827f22afd3386527ae94a2c2e.png",
+        "badge_grouping_id": 6,
+        "badge_type_id": 2
+      },
+      "119": {
+        "id": 119,
+        "name": "Vote on 10 Executive Proposals",
+        "slug": "vote-on-10-executive-proposals",
+        "description": "Vote on ten Executive Votes to upgrade the Maker System",
+        "icon": "",
+        "image_url": "https://forum-uploads.skyeco.com/original/2X/4/47490a73610d444d4dac2fc932146a9a338a5cff.png",
+        "badge_grouping_id": 6,
+        "badge_type_id": 3
+      }
+    }
+  },
+  "suggested_topics": [
+    {
+      "fancy_title": "Technical scope of the new allocator instance for Grove",
+      "id": 27966,
+      "title": "Technical scope of the new allocator instance for Grove",
+      "slug": "technical-scope-of-the-new-allocator-instance-for-grove",
+      "posts_count": 4,
+      "reply_count": 0,
+      "highest_post_number": 4,
+      "image_url": null,
+      "created_at": "2026-06-15T12:13:16.934Z",
+      "last_posted_at": "2026-06-18T01:17:57.436Z",
+      "bumped": true,
+      "bumped_at": "2026-06-18T01:17:57.436Z",
+      "archetype": "regular",
+      "unseen": false,
+      "pinned": false,
+      "unpinned": null,
+      "visible": true,
+      "closed": false,
+      "archived": false,
+      "bookmarked": null,
+      "liked": null,
+      "tags": [
+        {
+          "id": 1444,
+          "name": "technical-scope",
+          "slug": "technical-scope"
+        },
+        {
+          "id": 1474,
+          "name": "grove",
+          "slug": "grove"
+        },
+        {
+          "id": 1530,
+          "name": "allocator-module",
+          "slug": "allocator-module"
+        }
+      ],
+      "tags_descriptions": {},
+      "like_count": 8,
+      "views": 221,
+      "category_id": 92,
+      "featured_link": null,
+      "op_like_count": 3,
+      "has_accepted_answer": false,
+      "posters": [
+        {
+          "extras": null,
+          "description": "Original Poster",
+          "user": {
+            "id": 8259,
+            "username": "Sidestream",
+            "name": "",
+            "avatar_template": "/user_avatar/forum.skyeco.com/sidestream/{size}/31271_2.png",
+            "flair_name": "sidestream-eco-actor",
+            "flair_url": "gavel",
+            "flair_bg_color": "57B3A4",
+            "flair_color": "DDDDDD",
+            "flair_group_id": 68,
+            "primary_group_name": "sidestream-eco-actor",
+            "trust_level": 3
+          }
+        },
+        {
+          "extras": null,
+          "description": "Frequent Poster",
+          "user": {
+            "id": 7040,
+            "username": "Dewiz",
+            "name": "",
+            "avatar_template": "/user_avatar/forum.skyeco.com/dewiz/{size}/25333_2.png",
+            "flair_name": "Dewiz-EcosystemActor",
+            "flair_url": "hat-wizard",
+            "flair_bg_color": "57B3A4",
+            "flair_color": "DDDDDD",
+            "flair_group_id": 75,
+            "primary_group_name": "Dewiz-EcosystemActor",
+            "trust_level": 3
+          }
+        },
+        {
+          "extras": null,
+          "description": "Recent Poster",
+          "user": {
+            "id": 9803,
+            "username": "BALabs",
+            "name": "",
+            "avatar_template": "/user_avatar/forum.skyeco.com/balabs/{size}/32018_2.png",
+            "flair_name": "BA-Labs",
+            "flair_url": "chart-bar",
+            "flair_bg_color": "57B3A4",
+            "flair_color": "DDDDDD",
+            "flair_group_id": 79,
+            "primary_group_name": "BA-Labs",
+            "trust_level": 3
+          }
+        },
+        {
+          "extras": "latest",
+          "description": "Most Recent Poster",
+          "user": {
+            "id": 7019,
+            "username": "Bonapublica",
+            "name": null,
+            "avatar_template": "/letter_avatar_proxy/v4/letter/b/77aa72/{size}.png",
+            "trust_level": 3
+          }
+        }
+      ]
+    },
+    {
+      "fancy_title": "Delayed Migration Penalty Update [December 11th Spell]",
+      "id": 27520,
+      "title": "Delayed Migration Penalty Update [December 11th Spell]",
+      "slug": "delayed-migration-penalty-update-december-11th-spell",
+      "posts_count": 2,
+      "reply_count": 0,
+      "highest_post_number": 2,
+      "image_url": null,
+      "created_at": "2025-12-05T15:24:33.590Z",
+      "last_posted_at": "2025-12-05T15:28:59.575Z",
+      "bumped": true,
+      "bumped_at": "2025-12-05T15:28:59.575Z",
+      "archetype": "regular",
+      "unseen": false,
+      "pinned": false,
+      "unpinned": null,
+      "visible": true,
+      "closed": false,
+      "archived": false,
+      "bookmarked": null,
+      "liked": null,
+      "tags": [
+        {
+          "id": 1325,
+          "name": "notice",
+          "slug": "notice"
+        },
+        {
+          "id": 654,
+          "name": "token-migration",
+          "slug": "token-migration"
+        }
+      ],
+      "tags_descriptions": {},
+      "like_count": 3,
+      "views": 112,
+      "category_id": 92,
+      "featured_link": null,
+      "op_like_count": 1,
+      "has_accepted_answer": false,
+      "posters": [
+        {
+          "extras": null,
+          "description": "Original Poster",
+          "user": {
+            "id": 6963,
+            "username": "JanSky",
+            "name": "JanSky",
+            "avatar_template": "/user_avatar/forum.skyeco.com/jansky/{size}/25420_2.png",
+            "flair_name": "JanSky-Team",
+            "flair_url": "user-shield",
+            "flair_bg_color": "000080",
+            "flair_color": "D3D3D3",
+            "flair_group_id": 82,
+            "primary_group_name": "JanSky-Team",
+            "admin": true,
+            "moderator": true,
+            "trust_level": 4
+          }
+        },
+        {
+          "extras": "latest",
+          "description": "Most Recent Poster",
+          "user": {
+            "id": 9238,
+            "username": "misher",
+            "name": "Chris",
+            "avatar_template": "/letter_avatar_proxy/v4/letter/m/ce7236/{size}.png",
+            "trust_level": 2
+          }
+        }
+      ]
+    },
+    {
+      "fancy_title": "Atlas Edit Weekly Cycle Proposal - Week Of 2026-03-30",
+      "id": 27810,
+      "title": "Atlas Edit Weekly Cycle Proposal - Week Of 2026-03-30",
+      "slug": "atlas-edit-weekly-cycle-proposal-week-of-2026-03-30",
+      "posts_count": 2,
+      "reply_count": 0,
+      "highest_post_number": 2,
+      "image_url": null,
+      "created_at": "2026-03-30T03:57:08.728Z",
+      "last_posted_at": "2026-03-30T14:03:47.261Z",
+      "bumped": true,
+      "bumped_at": "2026-03-30T14:03:47.261Z",
+      "archetype": "regular",
+      "unseen": false,
+      "pinned": false,
+      "unpinned": null,
+      "visible": true,
+      "closed": false,
+      "archived": false,
+      "bookmarked": null,
+      "liked": null,
+      "tags": [
+        {
+          "id": 1469,
+          "name": "atlas-edit-weekly-proposal",
+          "slug": "atlas-edit-weekly-proposal"
+        }
+      ],
+      "tags_descriptions": {},
+      "like_count": 2,
+      "views": 140,
+      "category_id": 92,
+      "featured_link": null,
+      "op_like_count": 2,
+      "has_accepted_answer": false,
+      "posters": [
+        {
+          "extras": null,
+          "description": "Original Poster",
+          "user": {
+            "id": 8796,
+            "username": "adamfraser",
+            "name": "Adam Fraser",
+            "avatar_template": "/user_avatar/forum.skyeco.com/adamfraser/{size}/32859_2.png",
+            "flair_name": "soter-labs",
+            "flair_url": "https://forum-uploads.skyeco.com/original/3X/5/9/5914cbe1dd84919cc8c75a27d665c0e1b372ca3b.png",
+            "flair_group_id": 83,
+            "primary_group_name": "soter-labs",
+            "trust_level": 2
+          }
+        },
+        {
+          "extras": "latest",
+          "description": "Most Recent Poster",
+          "user": {
+            "id": 7177,
+            "username": "cloaky",
+            "name": "",
+            "avatar_template": "/user_avatar/forum.skyeco.com/cloaky/{size}/32526_2.png",
+            "trust_level": 3
+          }
+        }
+      ]
+    },
+    {
+      "fancy_title": "Atlas Edit Weekly Cycle Proposal - Week Of 2025-12-15",
+      "id": 27546,
+      "title": "Atlas Edit Weekly Cycle Proposal - Week Of 2025-12-15",
+      "slug": "atlas-edit-weekly-cycle-proposal-week-of-2025-12-15",
+      "posts_count": 4,
+      "reply_count": 0,
+      "highest_post_number": 4,
+      "image_url": null,
+      "created_at": "2025-12-12T20:42:17.620Z",
+      "last_posted_at": "2025-12-15T21:27:20.121Z",
+      "bumped": true,
+      "bumped_at": "2025-12-15T21:32:39.287Z",
+      "archetype": "regular",
+      "unseen": false,
+      "pinned": false,
+      "unpinned": null,
+      "visible": true,
+      "closed": false,
+      "archived": false,
+      "bookmarked": null,
+      "liked": null,
+      "tags": [
+        {
+          "id": 1469,
+          "name": "atlas-edit-weekly-proposal",
+          "slug": "atlas-edit-weekly-proposal"
+        }
+      ],
+      "tags_descriptions": {},
+      "like_count": 7,
+      "views": 283,
+      "category_id": 92,
+      "featured_link": null,
+      "op_like_count": 3,
+      "has_accepted_answer": false,
+      "posters": [
+        {
+          "extras": null,
+          "description": "Original Poster",
+          "user": {
+            "id": 8796,
+            "username": "adamfraser",
+            "name": "Adam Fraser",
+            "avatar_template": "/user_avatar/forum.skyeco.com/adamfraser/{size}/32859_2.png",
+            "flair_name": "soter-labs",
+            "flair_url": "https://forum-uploads.skyeco.com/original/3X/5/9/5914cbe1dd84919cc8c75a27d665c0e1b372ca3b.png",
+            "flair_group_id": 83,
+            "primary_group_name": "soter-labs",
+            "trust_level": 2
+          }
+        },
+        {
+          "extras": null,
+          "description": "Frequent Poster",
+          "user": {
+            "id": 9238,
+            "username": "misher",
+            "name": "Chris",
+            "avatar_template": "/letter_avatar_proxy/v4/letter/m/ce7236/{size}.png",
+            "trust_level": 2
+          }
+        },
+        {
+          "extras": null,
+          "description": "Recent Poster",
+          "user": {
+            "id": 7177,
+            "username": "cloaky",
+            "name": "",
+            "avatar_template": "/user_avatar/forum.skyeco.com/cloaky/{size}/32526_2.png",
+            "trust_level": 3
+          }
+        },
+        {
+          "extras": "latest",
+          "description": "Most Recent Poster",
+          "user": {
+            "id": 9484,
+            "username": "skystaking",
+            "name": "More Sky Staking",
+            "avatar_template": "/letter_avatar_proxy/v4/letter/s/b487fb/{size}.png",
+            "trust_level": 2
+          }
+        }
+      ]
+    },
+    {
+      "fancy_title": "Atlas Edit Weekly Cycle Proposal - Week Of 2026-07-27",
+      "id": 28115,
+      "title": "Atlas Edit Weekly Cycle Proposal - Week Of 2026-07-27",
+      "slug": "atlas-edit-weekly-cycle-proposal-week-of-2026-07-27",
+      "posts_count": 2,
+      "reply_count": 0,
+      "highest_post_number": 2,
+      "image_url": null,
+      "created_at": "2026-07-24T21:48:37.667Z",
+      "last_posted_at": "2026-07-26T14:11:08.567Z",
+      "bumped": true,
+      "bumped_at": "2026-07-26T14:11:08.567Z",
+      "archetype": "regular",
+      "unseen": false,
+      "pinned": false,
+      "unpinned": null,
+      "visible": true,
+      "closed": false,
+      "archived": false,
+      "bookmarked": null,
+      "liked": null,
+      "tags": [
+        {
+          "id": 1469,
+          "name": "atlas-edit-weekly-proposal",
+          "slug": "atlas-edit-weekly-proposal"
+        }
+      ],
+      "tags_descriptions": {},
+      "like_count": 2,
+      "views": 157,
+      "category_id": 92,
+      "featured_link": null,
+      "op_like_count": 1,
+      "has_accepted_answer": false,
+      "posters": [
+        {
+          "extras": null,
+          "description": "Original Poster",
+          "user": {
+            "id": 8796,
+            "username": "adamfraser",
+            "name": "Adam Fraser",
+            "avatar_template": "/user_avatar/forum.skyeco.com/adamfraser/{size}/32859_2.png",
+            "flair_name": "soter-labs",
+            "flair_url": "https://forum-uploads.skyeco.com/original/3X/5/9/5914cbe1dd84919cc8c75a27d665c0e1b372ca3b.png",
+            "flair_group_id": 83,
+            "primary_group_name": "soter-labs",
+            "trust_level": 2
+          }
+        },
+        {
+          "extras": "latest",
+          "description": "Most Recent Poster",
+          "user": {
+            "id": 7154,
+            "username": "BLUE",
+            "name": "BLUE",
+            "avatar_template": "/user_avatar/forum.skyeco.com/blue/{size}/25528_2.png",
+            "trust_level": 3
+          }
+        }
+      ]
+    }
+  ],
+  "tags": [],
+  "tags_descriptions": {},
+  "fancy_title": "Technical scope of the Lockstake Capped OSM Wrapper launch",
+  "id": 27246,
+  "title": "Technical scope of the Lockstake Capped OSM Wrapper launch",
+  "posts_count": 8,
+  "created_at": "2025-10-01T16:50:23.082Z",
+  "views": 387,
+  "reply_count": 4,
+  "like_count": 17,
+  "last_posted_at": "2025-10-03T16:44:16.591Z",
+  "visible": true,
+  "closed": false,
+  "archived": false,
+  "has_summary": false,
+  "archetype": "regular",
+  "slug": "technical-scope-of-the-lockstake-capped-osm-wrapper-launch",
+  "category_id": 92,
+  "word_count": 1386,
+  "deleted_at": null,
+  "user_id": 7040,
+  "featured_link": null,
+  "pinned_globally": false,
+  "pinned_at": null,
+  "pinned_until": null,
+  "image_url": null,
+  "slow_mode_seconds": 0,
+  "draft": null,
+  "draft_key": "topic_27246",
+  "draft_sequence": null,
+  "unpinned": null,
+  "pinned": false,
+  "current_post_number": 1,
+  "highest_post_number": 8,
+  "deleted_by": null,
+  "actions_summary": [
+    {
+      "id": 4,
+      "count": 0,
+      "hidden": false,
+      "can_act": false
+    },
+    {
+      "id": 8,
+      "count": 0,
+      "hidden": false,
+      "can_act": false
+    },
+    {
+      "id": 10,
+      "count": 0,
+      "hidden": false,
+      "can_act": false
+    },
+    {
+      "id": 7,
+      "count": 0,
+      "hidden": false,
+      "can_act": false
+    }
+  ],
+  "chunk_size": 20,
+  "bookmarked": false,
+  "topic_timer": null,
+  "message_bus_last_id": 0,
+  "participant_count": 7,
+  "show_read_indicator": false,
+  "thumbnails": null,
+  "slow_mode_enabled_until": null,
+  "board_memberships": [],
+  "valid_reactions": [
+    "heart",
+    "+1",
+    "laughing",
+    "open_mouth",
+    "clap",
+    "confetti_ball",
+    "hugs"
+  ],
+  "has_accepted_answer": false,
+  "can_create_shared_issue": false,
+  "shared_issue_visible": false,
+  "can_vote": false,
+  "vote_count": 0,
+  "user_voted": false,
+  "discourse_zendesk_plugin_zendesk_id": null,
+  "discourse_zendesk_plugin_zendesk_url": "https://your-url.zendesk.com/agent/tickets/",
+  "details": {
+    "can_edit": false,
+    "notification_level": 1,
+    "participants": [
+      {
+        "id": 6962,
+        "username": "ldr",
+        "name": "",
+        "avatar_template": "/letter_avatar_proxy/v4/letter/l/a3d4f5/{size}.png",
+        "post_count": 2,
+        "primary_group_name": "JanSky-Team",
+        "flair_name": "JanSky-Team",
+        "flair_url": "user-shield",
+        "flair_color": "D3D3D3",
+        "flair_bg_color": "000080",
+        "flair_group_id": 82,
+        "admin": true,
+        "moderator": true,
+        "trust_level": 4
+      },
+      {
+        "id": 7019,
+        "username": "Bonapublica",
+        "name": null,
+        "avatar_template": "/letter_avatar_proxy/v4/letter/b/77aa72/{size}.png",
+        "post_count": 1,
+        "primary_group_name": null,
+        "flair_name": null,
+        "flair_url": null,
+        "flair_color": null,
+        "flair_bg_color": null,
+        "flair_group_id": null,
+        "trust_level": 3
+      },
+      {
+        "id": 7040,
+        "username": "Dewiz",
+        "name": "",
+        "avatar_template": "/user_avatar/forum.skyeco.com/dewiz/{size}/25333_2.png",
+        "post_count": 1,
+        "primary_group_name": "Dewiz-EcosystemActor",
+        "flair_name": "Dewiz-EcosystemActor",
+        "flair_url": "hat-wizard",
+        "flair_color": "DDDDDD",
+        "flair_bg_color": "57B3A4",
+        "flair_group_id": 75,
+        "trust_level": 3
+      },
+      {
+        "id": 8259,
+        "username": "Sidestream",
+        "name": "",
+        "avatar_template": "/user_avatar/forum.skyeco.com/sidestream/{size}/31271_2.png",
+        "post_count": 1,
+        "primary_group_name": "sidestream-eco-actor",
+        "flair_name": "sidestream-eco-actor",
+        "flair_url": "gavel",
+        "flair_color": "DDDDDD",
+        "flair_bg_color": "57B3A4",
+        "flair_group_id": 68,
+        "trust_level": 3
+      },
+      {
+        "id": 8989,
+        "username": "0xmmj",
+        "name": "",
+        "avatar_template": "/user_avatar/forum.skyeco.com/0xmmj/{size}/28329_2.png",
+        "post_count": 1,
+        "primary_group_name": "BA-Labs",
+        "flair_name": "BA-Labs",
+        "flair_url": "chart-bar",
+        "flair_color": "DDDDDD",
+        "flair_bg_color": "57B3A4",
+        "flair_group_id": 79,
+        "trust_level": 3
+      },
+      {
+        "id": 9238,
+        "username": "misher",
+        "name": "Chris",
+        "avatar_template": "/letter_avatar_proxy/v4/letter/m/ce7236/{size}.png",
+        "post_count": 1,
+        "primary_group_name": null,
+        "flair_name": null,
+        "flair_url": null,
+        "flair_color": null,
+        "flair_bg_color": null,
+        "flair_group_id": null,
+        "trust_level": 2
+      },
+      {
+        "id": 9803,
+        "username": "BALabs",
+        "name": "",
+        "avatar_template": "/user_avatar/forum.skyeco.com/balabs/{size}/32018_2.png",
+        "post_count": 1,
+        "primary_group_name": "BA-Labs",
+        "flair_name": "BA-Labs",
+        "flair_url": "chart-bar",
+        "flair_color": "DDDDDD",
+        "flair_bg_color": "57B3A4",
+        "flair_group_id": 79,
+        "trust_level": 3
+      }
+    ],
+    "created_by": {
+      "id": 7040,
+      "username": "Dewiz",
+      "name": "",
+      "avatar_template": "/user_avatar/forum.skyeco.com/dewiz/{size}/25333_2.png"
+    },
+    "last_poster": {
+      "id": 9238,
+      "username": "misher",
+      "name": "Chris",
+      "avatar_template": "/letter_avatar_proxy/v4/letter/m/ce7236/{size}.png"
+    },
+    "links": [
+      {
+        "url": "https://etherscan.io/address/0x0C13fF3DC02E85aC169c4099C09c9B388f2943Fd#code",
+        "title": null,
+        "internal": false,
+        "attachment": false,
+        "reflection": false,
+        "clicks": 9,
+        "user_id": 7040,
+        "domain": "etherscan.io",
+        "root_domain": "etherscan.io"
+      },
+      {
+        "url": "https://www.chainsecurity.com/security-audit/makerdao-lockstake-smart-contracts",
+        "title": "Smart contract audit - Lockstake Smart Contracts - ChainSecurity",
+        "internal": false,
+        "attachment": false,
+        "reflection": false,
+        "clicks": 6,
+        "user_id": 7040,
+        "domain": "www.chainsecurity.com",
+        "root_domain": "chainsecurity.com"
+      },
+      {
+        "url": "https://info.sky.money/collateral/staking-engine",
+        "title": null,
+        "internal": false,
+        "attachment": false,
+        "reflection": false,
+        "clicks": 6,
+        "user_id": 9803,
+        "domain": "info.sky.money",
+        "root_domain": "sky.money"
+      },
+      {
+        "url": "https://github.com/sky-ecosystem/lockstake/blob/7db951621c7ac49e6d459a91ffbc0a8a43a4b12f/deploy/LockstakeInit.sol#L376-L407",
+        "title": "lockstake/deploy/LockstakeInit.sol at 7db951621c7ac49e6d459a91ffbc0a8a43a4b12f \u00b7 sky-ecosystem/lockstake \u00b7 GitHub",
+        "internal": false,
+        "attachment": false,
+        "reflection": false,
+        "clicks": 4,
+        "user_id": 7040,
+        "domain": "github.com",
+        "root_domain": "github.com"
+      },
+      {
+        "url": "https://cantina.xyz/portfolio/35ee06af-bd53-4a6a-98f3-787a034ef6d7",
+        "title": "Lockstake: Sky Max Price Oracle | Cantina",
+        "internal": false,
+        "attachment": false,
+        "reflection": false,
+        "clicks": 4,
+        "user_id": 7040,
+        "domain": "cantina.xyz",
+        "root_domain": "cantina.xyz"
+      },
+      {
+        "url": "https://sky-atlas.powerhouse.io/A.0.1.2.1_Facilitators%E2%80%99_Broad_Discretionary_Capacity/9baf179a-ac10-4ed1-b4f2-1cb2cbb7daf1%7C693d9aad475a",
+        "title": null,
+        "internal": false,
+        "attachment": false,
+        "reflection": false,
+        "clicks": 4,
+        "user_id": 6962,
+        "domain": "sky-atlas.powerhouse.io",
+        "root_domain": "powerhouse.io"
+      },
+      {
+        "url": "https://github.com/sky-ecosystem/lockstake/tree/7db951621c7ac49e6d459a91ffbc0a8a43a4b12f",
+        "title": "GitHub - sky-ecosystem/lockstake at 7db951621c7ac49e6d459a91ffbc0a8a43a4b12f",
+        "internal": false,
+        "attachment": false,
+        "reflection": false,
+        "clicks": 3,
+        "user_id": 7040,
+        "domain": "github.com",
+        "root_domain": "github.com"
+      }
+    ]
+  },
+  "bookmarks": []
+}

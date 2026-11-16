@@ -1,0 +1,793 @@
+{
+  "post_stream": {
+    "posts": [
+      {
+        "id": 104971,
+        "name": "rune",
+        "username": "rune",
+        "avatar_template": "/user_avatar/forum.skyeco.com/rune/{size}/21854_2.png",
+        "created_at": "2025-11-26T21:45:16.980Z",
+        "cooked": "<p>This document outlines a series of proposed initiatives and proposed updates to the Atlas intended to improve <strong>stUSDS and SKY liquidity</strong> and <strong>stake borrow liquidity</strong>. These proposed initiatives are a direct response to learnings gathered from recent spikes in the stUSDS rate and utilization.</p>\n<blockquote>\n<p>Note: Some of these initiatives are already being executed by the Core Council and Ecosystem Actors based on their existing authorizations by the Atlas. The Atlas Edit Proposals will govern their long-term parameters. Since the stUSDS liquidity issue is ongoing, some of the plans described in this post may change due to more information as the teams carry them out, in which case there will be a new post to outline the practical actions.</p>\n</blockquote>\n<hr>\n<h2><a name=\"p-104971-h-1-algorithmic-improvements-1\" class=\"anchor\" href=\"#p-104971-h-1-algorithmic-improvements-1\" aria-label=\"Heading link\"></a>1. Algorithmic Improvements</h2>\n<h3><a name=\"p-104971-improve-the-stusds-rate-adjustment-system-2\" class=\"anchor\" href=\"#p-104971-improve-the-stusds-rate-adjustment-system-2\" aria-label=\"Heading link\"></a>Improve the stUSDS Rate Adjustment System</h3>\n<p><strong>Objective:</strong> Improve the stUSDS rate adjustment system to be more responsive to market conditions.</p>\n<ul>\n<li><strong>Action:</strong> A new rate adjustment logic has been implemented. The algorithm that determines what rate adjustments to make is fully automated, but the execution of the adjustment remains manual and performed roughly every 24 hours.</li>\n<li><strong>Next Steps:</strong> The specific algorithms and logic will be published soon, followed by a tool that will allow anyone to see the algorithm and the upcoming rate changes before they happen.</li>\n<li><strong>Medium-term Goal:</strong> Transition the system to <strong>autonomous execution</strong> with rate adjustment changes happening every few hours with tighter adjustment intervals, instead of one larger adjustment every 24 hours.</li>\n</ul>\n<hr>\n<h2><a name=\"p-104971-h-2-liquidity-and-exit-mechanisms-3\" class=\"anchor\" href=\"#p-104971-h-2-liquidity-and-exit-mechanisms-3\" aria-label=\"Heading link\"></a>2. Liquidity and Exit Mechanisms</h2>\n<h3><a name=\"p-104971-bootstrap-stusds-liquidity-on-curve-4\" class=\"anchor\" href=\"#p-104971-bootstrap-stusds-liquidity-on-curve-4\" aria-label=\"Heading link\"></a>Bootstrap stUSDS Liquidity on Curve</h3>\n<p><strong>Objective:</strong> Allow stUSDS holders to exit positions rapidly\u2014by selling their stUSDS tokens at a discount\u2014during periods of high withdrawals.</p>\n<ul>\n<li><strong>Strategy:</strong> Authorize the Core Council to engage an Ecosystem Actor to bootstrap an <strong>sUSDS/stUSDS market on Curve</strong>.</li>\n<li><strong>Mechanism:</strong> By establishing stUSDS liquidity, a discount market can temporarily form if there is significant exit demand. This attracts new holders willing to buy at a discount, ensuring users are never \u201cstuck\u201d without an exit route if they are in critical need of short term liquidity.</li>\n<li><strong>Future State:</strong> The Core Council or other actors may eventually take a permanent liquidity position to reduce reliance on continuous incentive payments.</li>\n</ul>\n<p><strong>Incentive details</strong></p>\n<ul>\n<li><strong>Target:</strong> Curve sUSDS/stUSDS</li>\n<li><strong>UX:</strong> Deposit on Curve, get LP rewards via Curve Gauge</li>\n<li><strong>Amount:</strong> 500k USDS</li>\n<li><strong>Duration:</strong> Per 3 months (initially)</li>\n<li><strong>Note:</strong> Incentives can be lowered at a later point as the market matures.</li>\n</ul>\n<hr>\n<h2><a name=\"p-104971-h-3-lending-market-expansion-5\" class=\"anchor\" href=\"#p-104971-h-3-lending-market-expansion-5\" aria-label=\"Heading link\"></a>3. Lending Market Expansion</h2>\n<h3><a name=\"p-104971-incentivize-morpho-markets-usdcusdt-6\" class=\"anchor\" href=\"#p-104971-incentivize-morpho-markets-usdcusdt-6\" aria-label=\"Heading link\"></a>Incentivize Morpho Markets (USDC/USDT)</h3>\n<p><strong>Objective:</strong> Access a broader user base of users interested in higher risk, higher reward stUSDS exposure and utilize the Curve market for liquidations.</p>\n<ul>\n<li><strong>Context:</strong> Once the Curve market is active (providing price discovery during withdrawal blocks to handle potential Morpho liquidations), new Morpho markets can be established.</li>\n<li><strong>Safety Mechanism:</strong> stUSDS collateral should use a <strong>Fixed Price Oracle</strong>.\n<ul>\n<li>Liquidations will only occur if market rates spike to extreme levels, pushing stUSDS loopers into liquidation.</li>\n<li>This prevents market manipulation from artificially triggering liquidations.</li>\n</ul>\n</li>\n<li><strong>Expansion:</strong>\n<ol>\n<li><strong>USDC Market:</strong> Initial focus.</li>\n<li><strong>USDT Market:</strong> Can be created later to access more liquidity.</li>\n<li><strong>sUSDS Market:</strong> Can be created to provide a more efficient yield.</li>\n</ol>\n</li>\n</ul>\n<p><strong>Incentive Details</strong></p>\n<ul>\n<li><strong>Target:</strong> USDC deposits in Morpho market</li>\n<li><strong>UX:</strong> Deposit on morpho, get LP rewards on Merkl</li>\n<li><strong>Amount:</strong> 500k USDS</li>\n<li><strong>Duration:</strong> For the next 3 months</li>\n</ul>\n<hr>\n<h2><a name=\"p-104971-h-4-risk-parameter-adjustments-7\" class=\"anchor\" href=\"#p-104971-h-4-risk-parameter-adjustments-7\" aria-label=\"Heading link\"></a>4. Risk Parameter Adjustments</h2>\n<h3><a name=\"p-104971-modify-sky-stake-borrow-parameters-8\" class=\"anchor\" href=\"#p-104971-modify-sky-stake-borrow-parameters-8\" aria-label=\"Heading link\"></a>Modify Sky Stake Borrow Parameters</h3>\n<p><strong>Objective:</strong> Minimize the risk that manual liquidations have to be performed on the few small positions that are currently close to liquidation while the other stabilization initiatives outlined in this proposal take effect and borrowers have more time to pay down debt.</p>\n<ul>\n<li><strong>Liquidation Ratio:</strong> Reduce to <strong>120%</strong>.</li>\n<li><strong>Sticky Oracle Max Price:</strong> Reduce to <strong>2.5 cents</strong>.</li>\n</ul>\n<p><strong>Impact</strong><br>\nThese changes ensure that liquidations of the 5 smaller positions close to liquidation are only triggered if SKY falls below <strong>3 cents</strong>. This provides a safety buffer while the liquidity and algorithmic updates listed above are implemented.</p>\n<p><strong>Long Term</strong></p>\n<p>The Liquidation Ratio must be increased back to 145% before the Sticky Oracle Max Price can be increased above 2.5 cents.</p>",
+        "post_number": 1,
+        "post_type": 1,
+        "posts_count": 2,
+        "updated_at": "2025-11-28T21:13:52.038Z",
+        "reply_count": 1,
+        "reply_to_post_number": null,
+        "quote_count": 0,
+        "incoming_link_count": 489,
+        "reads": 36,
+        "readers_count": 35,
+        "score": 2472.2,
+        "yours": false,
+        "topic_id": 27465,
+        "topic_slug": "stusds-and-sky-stake-borrow-liquidity-initiatives",
+        "display_username": "rune",
+        "primary_group_name": null,
+        "flair_name": null,
+        "flair_url": null,
+        "flair_bg_color": null,
+        "flair_color": null,
+        "flair_group_id": null,
+        "badges_granted": [],
+        "version": 2,
+        "can_edit": false,
+        "can_delete": false,
+        "can_recover": false,
+        "can_see_hidden_post": false,
+        "can_wiki": false,
+        "read": true,
+        "user_title": null,
+        "bookmarked": false,
+        "actions_summary": [
+          {
+            "id": 2,
+            "count": 1
+          }
+        ],
+        "moderator": false,
+        "admin": false,
+        "staff": false,
+        "user_id": 28,
+        "hidden": false,
+        "trust_level": 3,
+        "deleted_at": null,
+        "user_deleted": false,
+        "edit_reason": null,
+        "can_view_edit_history": true,
+        "wiki": false,
+        "post_url": "/t/stusds-and-sky-stake-borrow-liquidity-initiatives/27465/1",
+        "reactions": [
+          {
+            "id": "heart",
+            "type": "emoji",
+            "count": 1
+          }
+        ],
+        "current_user_reaction": null,
+        "reaction_users_count": 1,
+        "current_user_used_main_reaction": false,
+        "can_accept_answer": false,
+        "can_unaccept_answer": false,
+        "accepted_answer": false,
+        "topic_accepted_answer": null,
+        "can_vote": false
+      },
+      {
+        "id": 104972,
+        "name": "Chris",
+        "username": "misher",
+        "avatar_template": "/letter_avatar_proxy/v4/letter/m/ce7236/{size}.png",
+        "created_at": "2025-11-26T22:32:30.867Z",
+        "cooked": "<aside class=\"quote no-group\" data-username=\"rune\" data-post=\"1\" data-topic=\"27465\">\n<div class=\"title\">\n<div class=\"quote-controls\"></div>\n<img alt=\"\" width=\"24\" height=\"24\" src=\"https://forum-new.skyeco.com/user_avatar/forum.skyeco.com/rune/48/21854_2.png\" class=\"avatar\"> rune:</div>\n<blockquote>\n<ul>\n<li><strong>Liquidation Ratio:</strong> Reduce to <strong>120%</strong>.</li>\n<li><strong>Sticky Oracle Max Price:</strong> Reduce to <strong>2.5 cents</strong>.</li>\n</ul>\n</blockquote>\n</aside>\n<p>Thank you these changes are logical.</p>\n<p>I\u2019d also suggest the max APR of stusds be changed to staking APR+10% or a flat 30% (AAVE maxes out at 18% for 100% USDC borrow) and that raising stusds rates during periods of 90%+ be delayed if withdrawals are greater than 1% in a 24 hour period (note that withdrawals have been ~20% in the past 24 hours as the whale acts to ensure that utilization stays at 100%).</p>\n<p>Perhaps if utilization is at 100% or APR goes beyond 20% we should also consider directing 10% of Sky buyback funds ($30,000) to daily deposits into stUSDS, a position we can exit at profit once we return to 90%.</p>",
+        "post_number": 2,
+        "post_type": 1,
+        "posts_count": 2,
+        "updated_at": "2025-11-26T22:35:30.513Z",
+        "reply_count": 0,
+        "reply_to_post_number": null,
+        "quote_count": 1,
+        "incoming_link_count": 4,
+        "reads": 31,
+        "readers_count": 30,
+        "score": 21.2,
+        "yours": false,
+        "topic_id": 27465,
+        "topic_slug": "stusds-and-sky-stake-borrow-liquidity-initiatives",
+        "display_username": "Chris",
+        "primary_group_name": null,
+        "flair_name": null,
+        "flair_url": null,
+        "flair_bg_color": null,
+        "flair_color": null,
+        "flair_group_id": null,
+        "badges_granted": [],
+        "version": 1,
+        "can_edit": false,
+        "can_delete": false,
+        "can_recover": false,
+        "can_see_hidden_post": false,
+        "can_wiki": false,
+        "read": true,
+        "user_title": null,
+        "bookmarked": false,
+        "actions_summary": [],
+        "moderator": false,
+        "admin": false,
+        "staff": false,
+        "user_id": 9238,
+        "hidden": false,
+        "trust_level": 2,
+        "deleted_at": null,
+        "user_deleted": false,
+        "edit_reason": null,
+        "can_view_edit_history": true,
+        "wiki": false,
+        "post_url": "/t/stusds-and-sky-stake-borrow-liquidity-initiatives/27465/2",
+        "reactions": [],
+        "current_user_reaction": null,
+        "reaction_users_count": 0,
+        "current_user_used_main_reaction": false,
+        "can_accept_answer": false,
+        "can_unaccept_answer": false,
+        "accepted_answer": false,
+        "topic_accepted_answer": null
+      }
+    ],
+    "stream": [
+      104971,
+      104972
+    ]
+  },
+  "timeline_lookup": [
+    [
+      1,
+      354
+    ]
+  ],
+  "user_badges": {
+    "users": {},
+    "badges": {
+      "122": {
+        "id": 122,
+        "name": "First Executive Voter",
+        "slug": "first-executive-voter",
+        "description": "Be one of the first voters on a new Executive Proposal",
+        "icon": "",
+        "image_url": "https://forum-uploads.skyeco.com/original/2X/c/c60c69576dc41886dd6005ac7f21663264c12344.png",
+        "badge_grouping_id": 6,
+        "badge_type_id": 3
+      },
+      "103": {
+        "id": 103,
+        "name": "Accrue 1 Dai from DSR",
+        "slug": "accrue-1-dai-from-dsr",
+        "description": "Accrue 1 Dai from the Dai Savings Rate",
+        "icon": "",
+        "image_url": "https://forum-uploads.skyeco.com/original/2X/5/5d26cfa2b973104403736f782625281086046369.png",
+        "badge_grouping_id": 6,
+        "badge_type_id": 3
+      },
+      "131": {
+        "id": 131,
+        "name": "Bid on 25 Collateral Auctions",
+        "slug": "bid-on-25-collateral-auctions",
+        "description": "Bid on 25 Collateral Auctions",
+        "icon": "",
+        "image_url": "https://forum-uploads.skyeco.com/original/2X/4/4d8b71de4e4ba1b0e59e2eb11de6985eb4b98952.png",
+        "badge_grouping_id": 6,
+        "badge_type_id": 1
+      },
+      "113": {
+        "id": 113,
+        "name": "Vote on 100 Governance Polls",
+        "slug": "vote-on-100-governance-polls",
+        "description": "Vote on at least 100 Governance Polls",
+        "icon": "",
+        "image_url": "https://forum-uploads.skyeco.com/original/2X/d/d94174702d59497eb4a0c5fb76f79326e36ee5ff.png",
+        "badge_grouping_id": 6,
+        "badge_type_id": 1
+      },
+      "109": {
+        "id": 109,
+        "name": "Vote on 5 Governance Polls",
+        "slug": "vote-on-5-governance-polls",
+        "description": "Vote on at least 5 Governance Polls",
+        "icon": "",
+        "image_url": "https://forum-uploads.skyeco.com/original/2X/9/90b552a89abf24b61aacc14044476a4e5275b206.png",
+        "badge_grouping_id": 6,
+        "badge_type_id": 2
+      },
+      "108": {
+        "id": 108,
+        "name": "Vote on a Governance Poll",
+        "slug": "vote-on-a-governance-poll",
+        "description": "Vote on one Governance Poll",
+        "icon": "",
+        "image_url": "https://forum-uploads.skyeco.com/original/2X/a/a209fb213b5711926b46fb6ba792e6b674040b40.png",
+        "badge_grouping_id": 6,
+        "badge_type_id": 3
+      },
+      "125": {
+        "id": 125,
+        "name": "Bite 10 unsafe Vaults",
+        "slug": "bite-10-unsafe-vaults",
+        "description": "Bite at least 10 unsafe Vaults",
+        "icon": "",
+        "image_url": "https://forum-uploads.skyeco.com/original/2X/b/b66b0aa6d219b3fab8a3763641bfcdb92a1a73d6.png",
+        "badge_grouping_id": 6,
+        "badge_type_id": 3
+      },
+      "127": {
+        "id": 127,
+        "name": "Bite 100 unsafe Vaults",
+        "slug": "bite-100-unsafe-vaults",
+        "description": "Bite at least 100 unsafe Vaults",
+        "icon": "",
+        "image_url": "https://forum-uploads.skyeco.com/original/2X/5/50eb1773652476de27c7e8893d4e437b6ad5b77c.png",
+        "badge_grouping_id": 6,
+        "badge_type_id": 1
+      },
+      "132": {
+        "id": 132,
+        "name": "Won a Collateral Auction",
+        "slug": "won-a-collateral-auction",
+        "description": "Won a Collateral Auction",
+        "icon": "",
+        "image_url": "https://forum-uploads.skyeco.com/original/2X/f/f3840c81ccef68d9f6fa4e6f4b13965994d06088.png",
+        "badge_grouping_id": 6,
+        "badge_type_id": 3
+      },
+      "123": {
+        "id": 123,
+        "name": "First Governance Poller",
+        "slug": "first-governance-poller",
+        "description": "Be one of the first voters on a new Governance Poll",
+        "icon": "",
+        "image_url": "https://forum-uploads.skyeco.com/original/2X/4/404c53763ed793cd1d8fd4f4408af4e2c23d503f.png",
+        "badge_grouping_id": 6,
+        "badge_type_id": 3
+      },
+      "114": {
+        "id": 114,
+        "name": "Vote on 2 consecutive Governance Polls",
+        "slug": "vote-on-2-consecutive-governance-polls",
+        "description": "Vote on at least 2 consecutive Governance Polls",
+        "icon": "",
+        "image_url": "https://forum-uploads.skyeco.com/original/2X/e/ef7b3cfd403cd4fcfd4255a2008cac1b33b5e5c8.png",
+        "badge_grouping_id": 6,
+        "badge_type_id": 3
+      },
+      "128": {
+        "id": 128,
+        "name": "Bid on a Collateral Auction",
+        "slug": "bid-on-a-collateral-auction",
+        "description": "Bid on a Collateral Auction",
+        "icon": "",
+        "image_url": "https://forum-uploads.skyeco.com/original/2X/7/7cf5e4a68659d1b43e0bf96b9bfda32a6e9a26d8.png",
+        "badge_grouping_id": 6,
+        "badge_type_id": 3
+      },
+      "124": {
+        "id": 124,
+        "name": "Bite an unsafe Vault",
+        "slug": "bite-an-unsafe-vault",
+        "description": "Bite an unsafe Vault",
+        "icon": "",
+        "image_url": "https://forum-uploads.skyeco.com/original/2X/a/afe5ae41cc68a9bbd122edfe6318261284257537.png",
+        "badge_grouping_id": 6,
+        "badge_type_id": 3
+      },
+      "110": {
+        "id": 110,
+        "name": "Vote on 10 Governance Polls",
+        "slug": "vote-on-10-governance-polls",
+        "description": "Vote on at least 10 Governance Polls",
+        "icon": "",
+        "image_url": "https://forum-uploads.skyeco.com/original/2X/0/09a9ef197ea1e99cf4aff221d8d53d40c07510f3.png",
+        "badge_grouping_id": 6,
+        "badge_type_id": 2
+      },
+      "133": {
+        "id": 133,
+        "name": "Won 5 Collateral Auctions",
+        "slug": "won-5-collateral-auctions",
+        "description": "Won 5 Collateral Auctions",
+        "icon": "",
+        "image_url": "https://forum-uploads.skyeco.com/original/2X/c/c432e76369602b5da62296770a3bfd9cdb9a1aab.png",
+        "badge_grouping_id": 6,
+        "badge_type_id": 3
+      },
+      "105": {
+        "id": 105,
+        "name": "Earn in DSR for 6 months",
+        "slug": "earn-in-dsr-for-6-months",
+        "description": "Earn on 10 locked Dai in DSR for 6 months",
+        "icon": "",
+        "image_url": "https://forum-uploads.skyeco.com/original/2X/5/57f2d8b8f6a193e06576121f782499ae6078874a.png",
+        "badge_grouping_id": 6,
+        "badge_type_id": 1
+      },
+      "121": {
+        "id": 121,
+        "name": "Vote on 50 Executive Proposals",
+        "slug": "vote-on-50-executive-proposals",
+        "description": "Vote on fifty Executive Votes to upgrade the Maker System",
+        "icon": "",
+        "image_url": "https://forum-uploads.skyeco.com/original/2X/2/2cde94ac73c6f4014e6be336768669cfbed78c03.png",
+        "badge_grouping_id": 6,
+        "badge_type_id": 1
+      },
+      "129": {
+        "id": 129,
+        "name": "Bid on 5 Collateral Auctions",
+        "slug": "bid-on-5-collateral-auctions",
+        "description": "Bid on 5 Collateral Auctions",
+        "icon": "",
+        "image_url": "https://forum-uploads.skyeco.com/original/2X/0/0df89ca952f077726aef5d68c340dd6a9bceb684.png",
+        "badge_grouping_id": 6,
+        "badge_type_id": 3
+      },
+      "116": {
+        "id": 116,
+        "name": "Vote on 10 consecutive Governance Polls",
+        "slug": "vote-on-10-consecutive-governance-polls",
+        "description": "Vote on at least 10 consecutive Governance Polls",
+        "icon": "",
+        "image_url": "https://forum-uploads.skyeco.com/original/2X/c/c16293621b341ad8ecb743a17579d1b6bb68ed02.png",
+        "badge_grouping_id": 6,
+        "badge_type_id": 1
+      },
+      "135": {
+        "id": 135,
+        "name": "Won 25 Collateral Auctions",
+        "slug": "won-25-collateral-auctions",
+        "description": "Won 25 Collateral Auctions",
+        "icon": "",
+        "image_url": "https://forum-uploads.skyeco.com/original/2X/1/1e640d4e84414dd17314b7fed02e9732df7d6085.png",
+        "badge_grouping_id": 6,
+        "badge_type_id": 1
+      },
+      "118": {
+        "id": 118,
+        "name": "Vote on 5 Executive Proposals",
+        "slug": "vote-on-5-executive-proposals",
+        "description": "Vote on five Executive Votes to upgrade the Maker System",
+        "icon": "",
+        "image_url": "https://forum-uploads.skyeco.com/original/2X/2/28d88e295d22c9ae1971f0b2b68984caccaefb67.png",
+        "badge_grouping_id": 6,
+        "badge_type_id": 3
+      },
+      "117": {
+        "id": 117,
+        "name": "Vote on an Executive Proposal",
+        "slug": "vote-on-an-executive-proposal",
+        "description": "Vote on one Executive Vote to enact a new Proposal",
+        "icon": "",
+        "image_url": "https://forum-uploads.skyeco.com/original/2X/1/171c22fc9af886197d31f494014d147878d07fe3.png",
+        "badge_grouping_id": 6,
+        "badge_type_id": 3
+      },
+      "107": {
+        "id": 107,
+        "name": "Send 20 Dai",
+        "slug": "send-20-dai",
+        "description": "Send 20 Dai",
+        "icon": "",
+        "image_url": "https://forum-uploads.skyeco.com/original/2X/5/5632cb67ce8fc755cb80589c9c56e244545ec51d.png",
+        "badge_grouping_id": 6,
+        "badge_type_id": 2
+      },
+      "111": {
+        "id": 111,
+        "name": "Vote on 20 Governance Polls",
+        "slug": "vote-on-20-governance-polls",
+        "description": "Vote on at least 20 Governance Polls",
+        "icon": "",
+        "image_url": "https://forum-uploads.skyeco.com/original/2X/f/f0460b0c4ad1892827f22afd3386527ae94a2c2e.png",
+        "badge_grouping_id": 6,
+        "badge_type_id": 2
+      },
+      "119": {
+        "id": 119,
+        "name": "Vote on 10 Executive Proposals",
+        "slug": "vote-on-10-executive-proposals",
+        "description": "Vote on ten Executive Votes to upgrade the Maker System",
+        "icon": "",
+        "image_url": "https://forum-uploads.skyeco.com/original/2X/4/47490a73610d444d4dac2fc932146a9a338a5cff.png",
+        "badge_grouping_id": 6,
+        "badge_type_id": 3
+      }
+    }
+  },
+  "suggested_topics": [
+    {
+      "fancy_title": "Allocated Genesis Capital and Aggregate Backstop Capital",
+      "id": 27482,
+      "title": "Allocated Genesis Capital and Aggregate Backstop Capital",
+      "slug": "allocated-genesis-capital-and-aggregate-backstop-capital",
+      "posts_count": 1,
+      "reply_count": 0,
+      "highest_post_number": 1,
+      "image_url": null,
+      "created_at": "2025-11-28T21:10:49.473Z",
+      "last_posted_at": "2025-11-28T21:10:49.565Z",
+      "bumped": true,
+      "bumped_at": "2025-11-30T14:08:28.427Z",
+      "archetype": "regular",
+      "unseen": false,
+      "pinned": false,
+      "unpinned": null,
+      "visible": true,
+      "closed": false,
+      "archived": false,
+      "bookmarked": null,
+      "liked": null,
+      "tags": [],
+      "tags_descriptions": {},
+      "like_count": 1,
+      "views": 248,
+      "category_id": 89,
+      "featured_link": null,
+      "op_like_count": 1,
+      "has_accepted_answer": false,
+      "posters": [
+        {
+          "extras": "latest single",
+          "description": "Original Poster, Most Recent Poster",
+          "user": {
+            "id": 28,
+            "username": "rune",
+            "name": "rune",
+            "avatar_template": "/user_avatar/forum.skyeco.com/rune/{size}/21854_2.png",
+            "trust_level": 3
+          }
+        }
+      ]
+    },
+    {
+      "fancy_title": "Informal list of Sky products and services for new customers Dai, USDS, sUSDS, stUSDS, Sky token &amp; Staking, srUSDS",
+      "id": 27492,
+      "title": "Informal list of Sky products and services for new customers Dai, USDS, sUSDS, stUSDS, Sky token & Staking, srUSDS",
+      "slug": "informal-list-of-sky-products-and-services-for-new-customers-dai-usds-susds-stusds-sky-token-staking-srusds",
+      "posts_count": 1,
+      "reply_count": 0,
+      "highest_post_number": 1,
+      "image_url": null,
+      "created_at": "2025-12-01T18:00:41.747Z",
+      "last_posted_at": "2025-12-01T18:00:41.839Z",
+      "bumped": true,
+      "bumped_at": "2025-12-02T14:39:03.285Z",
+      "archetype": "regular",
+      "unseen": false,
+      "pinned": false,
+      "unpinned": null,
+      "visible": true,
+      "closed": false,
+      "archived": false,
+      "bookmarked": null,
+      "liked": null,
+      "tags": [],
+      "tags_descriptions": {},
+      "like_count": 3,
+      "views": 277,
+      "category_id": 89,
+      "featured_link": null,
+      "op_like_count": 3,
+      "has_accepted_answer": false,
+      "posters": [
+        {
+          "extras": "latest single",
+          "description": "Original Poster, Most Recent Poster",
+          "user": {
+            "id": 9238,
+            "username": "misher",
+            "name": "Chris",
+            "avatar_template": "/letter_avatar_proxy/v4/letter/m/ce7236/{size}.png",
+            "trust_level": 2
+          }
+        }
+      ]
+    },
+    {
+      "fancy_title": "Sky Agent SKY accumulation rewards",
+      "id": 27484,
+      "title": "Sky Agent SKY accumulation rewards",
+      "slug": "sky-agent-sky-accumulation-rewards",
+      "posts_count": 2,
+      "reply_count": 0,
+      "highest_post_number": 2,
+      "image_url": null,
+      "created_at": "2025-11-28T22:16:47.832Z",
+      "last_posted_at": "2025-11-28T22:40:17.424Z",
+      "bumped": true,
+      "bumped_at": "2025-11-28T22:40:17.424Z",
+      "archetype": "regular",
+      "unseen": false,
+      "pinned": false,
+      "unpinned": null,
+      "visible": true,
+      "closed": false,
+      "archived": false,
+      "bookmarked": null,
+      "liked": null,
+      "tags": [],
+      "tags_descriptions": {},
+      "like_count": 0,
+      "views": 122,
+      "category_id": 89,
+      "featured_link": null,
+      "op_like_count": 0,
+      "has_accepted_answer": false,
+      "posters": [
+        {
+          "extras": null,
+          "description": "Original Poster",
+          "user": {
+            "id": 28,
+            "username": "rune",
+            "name": "rune",
+            "avatar_template": "/user_avatar/forum.skyeco.com/rune/{size}/21854_2.png",
+            "trust_level": 3
+          }
+        },
+        {
+          "extras": "latest",
+          "description": "Most Recent Poster",
+          "user": {
+            "id": 9238,
+            "username": "misher",
+            "name": "Chris",
+            "avatar_template": "/letter_avatar_proxy/v4/letter/m/ce7236/{size}.png",
+            "trust_level": 2
+          }
+        }
+      ]
+    },
+    {
+      "fancy_title": "Risk Month in Review: January 2026",
+      "id": 27682,
+      "title": "Risk Month in Review: January 2026",
+      "slug": "risk-month-in-review-january-2026",
+      "posts_count": 1,
+      "reply_count": 0,
+      "highest_post_number": 1,
+      "image_url": null,
+      "created_at": "2026-02-02T16:50:12.067Z",
+      "last_posted_at": "2026-02-02T16:50:12.195Z",
+      "bumped": true,
+      "bumped_at": "2026-02-02T16:50:12.195Z",
+      "archetype": "regular",
+      "unseen": false,
+      "pinned": false,
+      "unpinned": null,
+      "visible": true,
+      "closed": false,
+      "archived": false,
+      "bookmarked": null,
+      "liked": null,
+      "tags": [
+        {
+          "id": 1409,
+          "name": "ba-labs",
+          "slug": "ba-labs"
+        }
+      ],
+      "tags_descriptions": {},
+      "like_count": 2,
+      "views": 106,
+      "category_id": 89,
+      "featured_link": null,
+      "op_like_count": 2,
+      "has_accepted_answer": false,
+      "posters": [
+        {
+          "extras": "latest single",
+          "description": "Original Poster, Most Recent Poster",
+          "user": {
+            "id": 9803,
+            "username": "BALabs",
+            "name": "",
+            "avatar_template": "/user_avatar/forum.skyeco.com/balabs/{size}/32018_2.png",
+            "flair_name": "BA-Labs",
+            "flair_url": "chart-bar",
+            "flair_bg_color": "57B3A4",
+            "flair_color": "DDDDDD",
+            "flair_group_id": 79,
+            "primary_group_name": "BA-Labs",
+            "trust_level": 3
+          }
+        }
+      ]
+    },
+    {
+      "fancy_title": "Sky Expenses and the Treasury Management Function: Current Framework and Proposed Updates",
+      "id": 27863,
+      "title": "Sky Expenses and the Treasury Management Function: Current Framework and Proposed Updates",
+      "slug": "sky-expenses-and-the-treasury-management-function-current-framework-and-proposed-updates",
+      "posts_count": 2,
+      "reply_count": 0,
+      "highest_post_number": 3,
+      "image_url": null,
+      "created_at": "2026-04-24T21:21:46.228Z",
+      "last_posted_at": "2026-06-06T16:00:27.798Z",
+      "bumped": true,
+      "bumped_at": "2026-06-06T16:00:27.798Z",
+      "archetype": "regular",
+      "unseen": false,
+      "pinned": false,
+      "unpinned": null,
+      "visible": true,
+      "closed": false,
+      "archived": false,
+      "bookmarked": null,
+      "liked": null,
+      "tags": [],
+      "tags_descriptions": {},
+      "like_count": 3,
+      "views": 882,
+      "category_id": 89,
+      "featured_link": null,
+      "op_like_count": 3,
+      "has_accepted_answer": false,
+      "posters": [
+        {
+          "extras": null,
+          "description": "Original Poster",
+          "user": {
+            "id": 28,
+            "username": "rune",
+            "name": "rune",
+            "avatar_template": "/user_avatar/forum.skyeco.com/rune/{size}/21854_2.png",
+            "trust_level": 3
+          }
+        },
+        {
+          "extras": "latest",
+          "description": "Most Recent Poster",
+          "user": {
+            "id": 9238,
+            "username": "misher",
+            "name": "Chris",
+            "avatar_template": "/letter_avatar_proxy/v4/letter/m/ce7236/{size}.png",
+            "trust_level": 2
+          }
+        }
+      ]
+    }
+  ],
+  "tags": [],
+  "tags_descriptions": {},
+  "fancy_title": "stUSDS and SKY Stake Borrow liquidity initiatives",
+  "id": 27465,
+  "title": "stUSDS and SKY Stake Borrow liquidity initiatives",
+  "posts_count": 2,
+  "created_at": "2025-11-26T21:45:16.892Z",
+  "views": 396,
+  "reply_count": 0,
+  "like_count": 1,
+  "last_posted_at": "2025-11-26T22:32:30.867Z",
+  "visible": true,
+  "closed": false,
+  "archived": false,
+  "has_summary": false,
+  "archetype": "regular",
+  "slug": "stusds-and-sky-stake-borrow-liquidity-initiatives",
+  "category_id": 89,
+  "word_count": 802,
+  "deleted_at": null,
+  "user_id": 28,
+  "featured_link": null,
+  "pinned_globally": false,
+  "pinned_at": null,
+  "pinned_until": null,
+  "image_url": null,
+  "slow_mode_seconds": 0,
+  "draft": null,
+  "draft_key": "topic_27465",
+  "draft_sequence": null,
+  "unpinned": null,
+  "pinned": false,
+  "current_post_number": 1,
+  "highest_post_number": 2,
+  "deleted_by": null,
+  "actions_summary": [
+    {
+      "id": 4,
+      "count": 0,
+      "hidden": false,
+      "can_act": false
+    },
+    {
+      "id": 8,
+      "count": 0,
+      "hidden": false,
+      "can_act": false
+    },
+    {
+      "id": 10,
+      "count": 0,
+      "hidden": false,
+      "can_act": false
+    },
+    {
+      "id": 7,
+      "count": 0,
+      "hidden": false,
+      "can_act": false
+    }
+  ],
+  "chunk_size": 20,
+  "bookmarked": false,
+  "topic_timer": null,
+  "message_bus_last_id": 0,
+  "participant_count": 2,
+  "show_read_indicator": false,
+  "thumbnails": null,
+  "slow_mode_enabled_until": null,
+  "board_memberships": [],
+  "valid_reactions": [
+    "heart",
+    "+1",
+    "laughing",
+    "open_mouth",
+    "clap",
+    "confetti_ball",
+    "hugs"
+  ],
+  "has_accepted_answer": false,
+  "can_create_shared_issue": false,
+  "shared_issue_visible": false,
+  "can_vote": false,
+  "vote_count": 0,
+  "user_voted": false,
+  "discourse_zendesk_plugin_zendesk_id": null,
+  "discourse_zendesk_plugin_zendesk_url": "https://your-url.zendesk.com/agent/tickets/",
+  "details": {
+    "can_edit": false,
+    "notification_level": 1,
+    "participants": [
+      {
+        "id": 28,
+        "username": "rune",
+        "name": "rune",
+        "avatar_template": "/user_avatar/forum.skyeco.com/rune/{size}/21854_2.png",
+        "post_count": 1,
+        "primary_group_name": null,
+        "flair_name": null,
+        "flair_url": null,
+        "flair_color": null,
+        "flair_bg_color": null,
+        "flair_group_id": null,
+        "trust_level": 3
+      },
+      {
+        "id": 9238,
+        "username": "misher",
+        "name": "Chris",
+        "avatar_template": "/letter_avatar_proxy/v4/letter/m/ce7236/{size}.png",
+        "post_count": 1,
+        "primary_group_name": null,
+        "flair_name": null,
+        "flair_url": null,
+        "flair_color": null,
+        "flair_bg_color": null,
+        "flair_group_id": null,
+        "trust_level": 2
+      }
+    ],
+    "created_by": {
+      "id": 28,
+      "username": "rune",
+      "name": "rune",
+      "avatar_template": "/user_avatar/forum.skyeco.com/rune/{size}/21854_2.png"
+    },
+    "last_poster": {
+      "id": 9238,
+      "username": "misher",
+      "name": "Chris",
+      "avatar_template": "/letter_avatar_proxy/v4/letter/m/ce7236/{size}.png"
+    }
+  },
+  "bookmarks": []
+}
