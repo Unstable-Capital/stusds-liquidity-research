@@ -1,8 +1,11 @@
 # stUSDS liquidity and leveraged discount strategy
 
-**Decision memo · 16 November 2026**  
-**Research window:** 16 November 2025–16 November 2026, with hourly observations and additional block-by-block withdrawal checks.  
-**Common finalized Ethereum snapshot:** block **26,424,638**, **2026-11-16 02:37:11 UTC**. Live aggregator quotes are separately timestamped.  
+**Decision memo · 16 November 2026**
+
+**Research window:** 16 November 2025–16 November 2026, with hourly observations and additional block-by-block withdrawal checks.
+
+**Common finalized Ethereum snapshot:** block **26,424,638**, **2026-11-16 02:37:11 UTC**. Live aggregator quotes are separately timestamped.
+
 **Token:** [stUSDS, `0x99CD4Ec3f88A45940936F469E4bB72A2A701EEB9`](https://etherscan.io/address/0x99CD4Ec3f88A45940936F469E4bB72A2A701EEB9).
 
 ## 1. Decision at this snapshot
