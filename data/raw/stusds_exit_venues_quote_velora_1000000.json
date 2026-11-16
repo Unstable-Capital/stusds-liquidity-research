@@ -1,0 +1,130 @@
+{
+  "label": "Velora",
+  "url": "https://api.paraswap.io/prices",
+  "params": {
+    "srcToken": "0x99cd4ec3f88a45940936f469e4bb72a2a701eeb9",
+    "destToken": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+    "srcDecimals": 18,
+    "destDecimals": 6,
+    "amount": "921284177836574863272843",
+    "side": "SELL",
+    "network": 1,
+    "version": "6.2"
+  },
+  "body": null,
+  "retrieved_at_utc": "2026-11-16T03:59:55.923353+00:00",
+  "prior_attempts": [],
+  "http_status": 400,
+  "response_sha256": "707cb719423eeda0d66bd5844578dc9c294cd36a56e85655d8222e3352007d1f",
+  "response": {
+    "error": "ESTIMATED_LOSS_GREATER_THAN_MAX_IMPACT",
+    "value": "51.83%",
+    "priceRoute": {
+      "blockNumber": 26425051,
+      "network": 1,
+      "srcToken": "0x99cd4ec3f88a45940936f469e4bb72a2a701eeb9",
+      "srcDecimals": 18,
+      "srcAmount": "921284177836574863272843",
+      "destToken": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+      "destDecimals": 6,
+      "destAmount": "478248310617",
+      "bestRoute": [
+        {
+          "percent": 100,
+          "swaps": [
+            {
+              "srcToken": "0x99cd4ec3f88a45940936f469e4bb72a2a701eeb9",
+              "srcDecimals": 18,
+              "destToken": "0xdc035d45d973e3ec169d2276ddab16f1e407384f",
+              "destDecimals": 18,
+              "swapExchanges": [
+                {
+                  "exchange": "curvev1stableng",
+                  "srcAmount": "921284177836574863272843",
+                  "destAmount": "478248310617565827020779",
+                  "percent": 100,
+                  "poolAddresses": [
+                    "0x2c7c98a3b1582d83c43987202aeff638312478ae"
+                  ],
+                  "poolIdentifiers": [
+                    "curvev1stableng_0x2c7c98a3b1582d83c43987202aeff638312478ae"
+                  ],
+                  "data": {
+                    "apiGo": true,
+                    "blockNumber": 26425051,
+                    "source": "L1",
+                    "coins": "0xdc035d45d973e3ec169d2276ddab16f1e407384f,0x99cd4ec3f88a45940936f469e4bb72a2a701eeb9",
+                    "exchange": "0x2c7c98a3b1582d83c43987202aeff638312478ae",
+                    "i": "1",
+                    "j": "0",
+                    "path": [
+                      {
+                        "exchange": "0x2c7c98a3b1582d83c43987202aeff638312478ae",
+                        "i": 1,
+                        "j": 0,
+                        "n_coins": 2,
+                        "tokenIn": "0x99cd4ec3f88a45940936f469e4bb72a2a701eeb9",
+                        "tokenOut": "0xdc035d45d973e3ec169d2276ddab16f1e407384f",
+                        "underlyingSwap": false
+                      }
+                    ],
+                    "gasUSD": "0.042495"
+                  }
+                }
+              ]
+            },
+            {
+              "srcToken": "0xdc035d45d973e3ec169d2276ddab16f1e407384f",
+              "srcDecimals": 18,
+              "destToken": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+              "destDecimals": 6,
+              "swapExchanges": [
+                {
+                  "exchange": "litepsm",
+                  "srcAmount": "478248310617565827020779",
+                  "destAmount": "478248310617",
+                  "percent": 100,
+                  "poolAddresses": [
+                    "0xa188eec8f81263234da3622a406892f3d630f98c"
+                  ],
+                  "poolIdentifiers": [
+                    "litepsm_0xa188eec8f81263234da3622a406892f3d630f98c"
+                  ],
+                  "targetExchange": "0xa188eec8f81263234da3622a406892f3d630f98c",
+                  "data": {
+                    "apiGo": true,
+                    "blockNumber": 26425051,
+                    "source": "L1",
+                    "toll": "0",
+                    "psmAddress": "0xa188eec8f81263234da3622a406892f3d630f98c",
+                    "gemDecimals": 6,
+                    "gasUSD": "0.033872"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "gasCostUSD": "0.091683",
+      "gasCost": "297740",
+      "side": "SELL",
+      "version": "6.2",
+      "contractAddress": "0x6a000f20005980200259b80c5102003040001068",
+      "tokenTransferProxy": "0x6a000f20005980200259b80c5102003040001068",
+      "contractMethod": "swapExactAmountIn",
+      "partnerFee": 0.01,
+      "srcUSD": "992494.2970566087",
+      "destUSD": "478116.7923315803",
+      "destAmountAfterFee": "478200485786",
+      "partner": "anon",
+      "maxImpactReached": true,
+      "hmac": "3cef89ccfdc1748f7abb5798d3fdcca559851ff5"
+    }
+  },
+  "provider": "Velora",
+  "notional_usds": 1000000,
+  "nav_block": 26425051,
+  "nav_raw": "1085441413254563036",
+  "input_stusds_raw": "921284177836574863272843"
+}

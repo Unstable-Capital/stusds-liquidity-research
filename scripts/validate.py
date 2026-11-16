@@ -36,6 +36,29 @@ def main():
     check('Daily borrower inventories reconcile throughout the year',len(health)==366 and bool(health.inventory_debt_reconciliation_passed.all()))
     joined=health.merge(sky[['block','debt_usds']],on='block',suffixes=('_inventory','_aggregate'))
     check('Daily borrower debt equals independent aggregate reads',len(joined)==366 and np.allclose(joined.debt_usds_inventory,joined.debt_usds_aggregate,rtol=0,atol=1e-5))
+    valuation=pd.read_csv(ROOT/'data/processed/sky_market_value_daily_1y.csv')
+    positions=pd.read_csv(ROOT/'data/processed/sky_market_value_positions_daily_1y.csv')
+    check('Expanded SKY valuation covers the same 366 daily borrower blocks',valuation.block.equals(health.block))
+    check('SKY token value and pledged collateral use supply/quantity times contemporaneous pool price',
+          np.allclose(valuation.sky_outstanding_market_value_usds,valuation.sky_total_supply*valuation.sky_pool_spot_usds,rtol=0,atol=1e-5)
+          and np.allclose(valuation.debt_bearing_market_value_usds,valuation.debt_bearing_sky*valuation.sky_pool_spot_usds,rtol=0,atol=1e-5))
+    aggregates=positions.groupby('block').agg(debt=('debt_usds','sum'),collateral=('sky_collateral','sum'),minimum_cr=('cr_at_pool_spot','min')).reset_index()
+    check('Per-position debt, collateral and weakest CR reproduce every expanded daily aggregate',
+          np.allclose(aggregates.debt,valuation.sky_debt_usds,rtol=0,atol=1e-5)
+          and np.allclose(aggregates.collateral,valuation.debt_bearing_sky,rtol=0,atol=1e-4)
+          and np.allclose(aggregates.minimum_cr,valuation.weakest_cr_market,rtol=0,atol=1e-12))
+    check('Historical liquidation cushions use each date\'s required ratio',
+          np.allclose(valuation.weakest_market_decline_to_required_pct,
+                      100*(1-valuation.required_collateral_ratio/valuation.weakest_cr_market),rtol=0,atol=1e-10))
+    fees=pd.read_csv(ROOT/'data/processed/curve_fee_analysis.csv')
+    fee_summary=json.loads((ROOT/'data/processed/curve_fee_summary.json').read_text())
+    check('Forty Curve fee decompositions reproduce deployed net quotes',len(fees)==40 and bool(fees.exact_get_dy_match.all()) and fee_summary['exact_quote_matches']==40)
+    check('Directional Curve dynamic fees remain within configured base and maximum',
+          bool(fees.effective_fee_pct.between(fee_summary['base_fee_pct'],fee_summary['maximum_fee_under_current_configuration_pct']).all()))
+    f=fees.effective_fee_pct/100;before=fees.discount_before_fee_pct/100
+    predicted=np.where(fees.side=='buy',1-(1-before)/(1-f),1-(1-before)*(1-f))
+    check('NAV discount decomposition respects gross-output fee denominators in both directions',
+          np.allclose(predicted,fees.discount_after_fee_pct/100,rtol=0,atol=1e-12))
     check('Five Morpho observations at every annual block',len(m)==5*len(y) and bool((m.groupby('block').size()==5).all()))
     check('Precreation Morpho financial data remains missing',bool(m.loc[~m.market_exists,['supply','borrow','borrow_apy']].isna().all().all()))
     exists=m[m.market_exists]

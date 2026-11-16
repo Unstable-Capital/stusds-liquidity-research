@@ -1,0 +1,1236 @@
+{
+  "data": {
+    "__schema": {
+      "types": [
+        {
+          "name": "PageInfo",
+          "kind": "OBJECT"
+        },
+        {
+          "name": "AddressMetadata",
+          "kind": "OBJECT"
+        },
+        {
+          "name": "AddressMetadataType",
+          "kind": "ENUM"
+        },
+        {
+          "name": "Metadata",
+          "kind": "UNION"
+        },
+        {
+          "name": "SafeAddressMetadata",
+          "kind": "OBJECT"
+        },
+        {
+          "name": "AragonAddressMetadata",
+          "kind": "OBJECT"
+        },
+        {
+          "name": "PaginatedAddressMetadata",
+          "kind": "OBJECT"
+        },
+        {
+          "name": "Account",
+          "kind": "OBJECT"
+        },
+        {
+          "name": "Address",
+          "kind": "SCALAR"
+        },
+        {
+          "name": "BigIntDataPoint",
+          "kind": "OBJECT"
+        },
+        {
+          "name": "Float",
+          "kind": "SCALAR"
+        },
+        {
+          "name": "BigInt",
+          "kind": "SCALAR"
+        },
+        {
+          "name": "FloatDataPoint",
+          "kind": "OBJECT"
+        },
+        {
+          "name": "IntDataPoint",
+          "kind": "OBJECT"
+        },
+        {
+          "name": "AssetYield",
+          "kind": "OBJECT"
+        },
+        {
+          "name": "AssetPrice",
+          "kind": "OBJECT"
+        },
+        {
+          "name": "Asset",
+          "kind": "OBJECT"
+        },
+        {
+          "name": "ID",
+          "kind": "SCALAR"
+        },
+        {
+          "name": "ChainReference",
+          "kind": "INTERFACE"
+        },
+        {
+          "name": "TimeseriesOptions",
+          "kind": "INPUT_OBJECT"
+        },
+        {
+          "name": "TimeseriesInterval",
+          "kind": "ENUM"
+        },
+        {
+          "name": "VaultLiquidity",
+          "kind": "OBJECT"
+        },
+        {
+          "name": "VaultAllocator",
+          "kind": "OBJECT"
+        },
+        {
+          "name": "VaultMetadata",
+          "kind": "OBJECT"
+        },
+        {
+          "name": "Vault",
+          "kind": "OBJECT"
+        },
+        {
+          "name": "AssetReference",
+          "kind": "INTERFACE"
+        },
+        {
+          "name": "VaultAdminEventsFilters",
+          "kind": "INPUT_OBJECT"
+        },
+        {
+          "name": "PaginatedAssets",
+          "kind": "OBJECT"
+        },
+        {
+          "name": "Block",
+          "kind": "OBJECT"
+        },
+        {
+          "name": "Chain",
+          "kind": "OBJECT"
+        },
+        {
+          "name": "CuratorState",
+          "kind": "OBJECT"
+        },
+        {
+          "name": "CuratorAddress",
+          "kind": "OBJECT"
+        },
+        {
+          "name": "Curator",
+          "kind": "OBJECT"
+        },
+        {
+          "name": "CuratorSocial",
+          "kind": "OBJECT"
+        },
+        {
+          "name": "PaginatedCurators",
+          "kind": "OBJECT"
+        },
+        {
+          "name": "MarketHistory",
+          "kind": "OBJECT"
+        },
+        {
+          "name": "MarketState",
+          "kind": "OBJECT"
+        },
+        {
+          "name": "MorphoBlueStateHistory",
+          "kind": "OBJECT"
+        },
+        {
+          "name": "MorphoBlueState",
+          "kind": "OBJECT"
+        },
+        {
+          "name": "MorphoBlue",
+          "kind": "OBJECT"
+        },
+        {
+          "name": "ChainlinkOracleV2Event",
+          "kind": "OBJECT"
+        },
+        {
+          "name": "HexString",
+          "kind": "SCALAR"
+        },
+        {
+          "name": "OracleFeed",
+          "kind": "OBJECT"
+        },
+        {
+          "name": "OracleVault",
+          "kind": "OBJECT"
+        },
+        {
+          "name": "Oracle",
+          "kind": "OBJECT"
+        },
+        {
+          "name": "OracleType",
+          "kind": "ENUM"
+        },
+        {
+          "name": "OracleData",
+          "kind": "UNION"
+        },
+        {
+          "name": "MorphoChainlinkOracleData",
+          "kind": "OBJECT"
+        },
+        {
+          "name": "MorphoChainlinkOracleV2Data",
+          "kind": "OBJECT"
+        },
+        {
+          "name": "PublicAllocatorSharedLiquidity",
+          "kind": "OBJECT"
+        },
+        {
+          "name": "VaultStateReward",
+          "kind": "OBJECT"
+        },
+        {
+          "name": "MarketPosition",
+          "kind": "OBJECT"
+        },
+        {
+          "name": "PaginatedMarketPositions",
+          "kind": "OBJECT"
+        },
+        {
+          "name": "VaultPosition",
+          "kind": "OBJECT"
+        },
+        {
+          "name": "MetaMorphoAdapterFactory",
+          "kind": "OBJECT"
+        },
+        {
+          "name": "VaultV2AdapterFactory",
+          "kind": "INTERFACE"
+        },
+        {
+          "name": "MetaMorphoAdapter",
+          "kind": "OBJECT"
+        },
+        {
+          "name": "VaultV2Adapter",
+          "kind": "INTERFACE"
+        },
+        {
+          "name": "VaultV2AdapterType",
+          "kind": "ENUM"
+        },
+        {
+          "name": "MorphoVaultV2Adapter",
+          "kind": "OBJECT"
+        },
+        {
+          "name": "MorphoMarketV1Adapter",
+          "kind": "OBJECT"
+        },
+        {
+          "name": "PaginatedVaultV2Adapters",
+          "kind": "OBJECT"
+        },
+        {
+          "name": "MarketParams",
+          "kind": "OBJECT"
+        },
+        {
+          "name": "VaultV2CapConfig",
+          "kind": "OBJECT"
+        },
+        {
+          "name": "VaultV2CapType",
+          "kind": "ENUM"
+        },
+        {
+          "name": "VaultV2CapData",
+          "kind": "UNION"
+        },
+        {
+          "name": "AdapterCapData",
+          "kind": "OBJECT"
+        },
+        {
+          "name": "ActiveAdapterData",
+          "kind": "INTERFACE"
+        },
+        {
+          "name": "CollateralCapData",
+          "kind": "OBJECT"
+        },
+        {
+          "name": "MarketV1CapData",
+          "kind": "OBJECT"
+        },
+        {
+          "name": "VaultV2Caps",
+          "kind": "OBJECT"
+        },
+        {
+          "name": "PaginatedVaultV2Caps",
+          "kind": "OBJECT"
+        },
+        {
+          "name": "UserHistory",
+          "kind": "OBJECT"
+        },
+        {
+          "name": "UserState",
+          "kind": "OBJECT"
+        },
+        {
+          "name": "User",
+          "kind": "OBJECT"
+        },
+        {
+          "name": "VaultV2PositionHistory",
+          "kind": "OBJECT"
+        },
+        {
+          "name": "VaultV2Position",
+          "kind": "OBJECT"
+        },
+        {
+          "name": "PaginatedVaultV2Positions",
+          "kind": "OBJECT"
+        },
+        {
+          "name": "VaultV2HistoricalCaps",
+          "kind": "OBJECT"
+        },
+        {
+          "name": "PaginatedVaultV2HistoricalCaps",
+          "kind": "OBJECT"
+        },
+        {
+          "name": "VaultV2History",
+          "kind": "OBJECT"
+        },
+        {
+          "name": "TimelockFailedCheckVaultV2WarningMetadata",
+          "kind": "OBJECT"
+        },
+        {
+          "name": "VaultV2ListingMetadataHistoryChange",
+          "kind": "OBJECT"
+        },
+        {
+          "name": "VaultV2MarketAdapterReference",
+          "kind": "OBJECT"
+        },
+        {
+          "name": "VaultV2VaultAdapterReference",
+          "kind": "OBJECT"
+        },
+        {
+          "name": "BadDebtUnrealizedVaultV2MarketExposure",
+          "kind": "OBJECT"
+        },
+        {
+          "name": "MarketId",
+          "kind": "SCALAR"
+        },
+        {
+          "name": "OracleUnusableVaultV2MarketExposure",
+          "kind": "OBJECT"
+        },
+        {
+          "name": "OraclePriceDerivationVaultV2MarketExposure",
+          "kind": "OBJECT"
+        },
+        {
+          "name": "VaultV2Warning",
+          "kind": "OBJECT"
+        },
+        {
+          "name": "VaultV2WarningLevel",
+          "kind": "ENUM"
+        },
+        {
+          "name": "VaultV2WarningMetadata",
+          "kind": "UNION"
+        },
+        {
+          "name": "UnrecognizedAssetVaultWarningMetadata",
+          "kind": "OBJECT"
+        },
+        {
+          "name": "TimelockVaultV2WarningMetadata",
+          "kind": "OBJECT"
+        },
+        {
+          "name": "NotWhitelistedVaultV2WarningMetadata",
+          "kind": "OBJECT"
+        },
+        {
+          "name": "MultipleMarketV1AdaptersVaultV2WarningMetadata",
+          "kind": "OBJECT"
+        },
+        {
+          "name": "MultipleVaultAdaptersVaultV2WarningMetadata",
+          "kind": "OBJECT"
+        },
+        {
+          "name": "LowLiquidityVaultV2WarningMetadata",
+          "kind": "OBJECT"
+        },
+        {
+          "name": "BadDebtUnrealizedVaultV2WarningMetadata",
+          "kind": "OBJECT"
+        },
+        {
+          "name": "OracleUnusableVaultV2WarningMetadata",
+          "kind": "OBJECT"
+        },
+        {
+          "name": "OraclePriceDerivationVaultV2WarningMetadata",
+          "kind": "OBJECT"
+        },
+        {
+          "name": "CustomMetadata",
+          "kind": "OBJECT"
+        },
+        {
+          "name": "VaultV2Allocator",
+          "kind": "OBJECT"
+        },
+        {
+          "name": "VaultV2PendingConfig",
+          "kind": "OBJECT"
+        },
+        {
+          "name": "VaultV2TimelockedFunctionName",
+          "kind": "ENUM"
+        },
+        {
+          "name": "VaultV2PendingConfigDecodedData",
+          "kind": "UNION"
+        },
+        {
+          "name": "VaultV2SetIsAllocatorPendingData",
+          "kind": "OBJECT"
+        },
+        {
+          "name": "VaultV2SetReceiveSharesGatePendingData",
+          "kind": "OBJECT"
+        },
+        {
+          "name": "VaultV2SetSendSharesGatePendingData",
+          "kind": "OBJECT"
+        },
+        {
+          "name": "VaultV2SetReceiveAssetsGatePendingData",
+          "kind": "OBJECT"
+        },
+        {
+          "name": "VaultV2SetSendAssetsGatePendingData",
+          "kind": "OBJECT"
+        },
+        {
+          "name": "VaultV2SetAdapterRegistryPendingData",
+          "kind": "OBJECT"
+        },
+        {
+          "name": "VaultV2AdapterPendingData",
+          "kind": "OBJECT"
+        },
+        {
+          "name": "VaultV2TimelockPendingData",
+          "kind": "OBJECT"
+        },
+        {
+          "name": "VaultV2SetPerformanceFeePendingData",
+          "kind": "OBJECT"
+        },
+        {
+          "name": "VaultV2SetManagementFeePendingData",
+          "kind": "OBJECT"
+        },
+        {
+          "name": "VaultV2SetPerformanceFeeRecipientPendingData",
+          "kind": "OBJECT"
+        },
+        {
+          "name": "VaultV2SetManagementFeeRecipientPendingData",
+          "kind": "OBJECT"
+        },
+        {
+          "name": "VaultV2IncreaseCapPendingData",
+          "kind": "OBJECT"
+        },
+        {
+          "name": "VaultV2SetForceDeallocatePenaltyPendingData",
+          "kind": "OBJECT"
+        },
+        {
+          "name": "VaultV2AbdicatePendingData",
+          "kind": "OBJECT"
+        },
+        {
+          "name": "PaginatedVaultV2PendingConfig",
+          "kind": "OBJECT"
+        },
+        {
+          "name": "VaultV2Sentinel",
+          "kind": "OBJECT"
+        },
+        {
+          "name": "VaultV2Timelock",
+          "kind": "OBJECT"
+        },
+        {
+          "name": "VaultV2",
+          "kind": "OBJECT"
+        },
+        {
+          "name": "VaultV2WarningsFilters",
+          "kind": "INPUT_OBJECT"
+        },
+        {
+          "name": "VaultV2PositionFilters",
+          "kind": "INPUT_OBJECT"
+        },
+        {
+          "name": "VaultV2Type",
+          "kind": "ENUM"
+        },
+        {
+          "name": "VaultV2LiquidityData",
+          "kind": "UNION"
+        },
+        {
+          "name": "MarketV1LiquidityData",
+          "kind": "OBJECT"
+        },
+        {
+          "name": "MetaMorphoLiquidityData",
+          "kind": "OBJECT"
+        },
+        {
+          "name": "VaultV2LookbackPeriod",
+          "kind": "ENUM"
+        },
+        {
+          "name": "MarketWarning",
+          "kind": "OBJECT"
+        },
+        {
+          "name": "WarningLevel",
+          "kind": "ENUM"
+        },
+        {
+          "name": "MarketWarningMetadata",
+          "kind": "UNION"
+        },
+        {
+          "name": "BadDebtRealizedMarketWarningMetadata",
+          "kind": "OBJECT"
+        },
+        {
+          "name": "BadDebtUnrealizedMarketWarningMetadata",
+          "kind": "OBJECT"
+        },
+        {
+          "name": "IncorrectOracleConfigurationMarketWarningMetadata",
+          "kind": "OBJECT"
+        },
+        {
+          "name": "OraclePriceDerivationMarketWarningMetadata",
+          "kind": "OBJECT"
+        },
+        {
+          "name": "OracleUnusableMarketWarningMetadata",
+          "kind": "OBJECT"
+        },
+        {
+          "name": "UnrecognizedCollateralAssetMarketWarningMetadata",
+          "kind": "OBJECT"
+        },
+        {
+          "name": "UnrecognizedLoanAssetMarketWarningMetadata",
+          "kind": "OBJECT"
+        },
+        {
+          "name": "IRMCurveDataPoint",
+          "kind": "OBJECT"
+        },
+        {
+          "name": "MarketBadDebt",
+          "kind": "OBJECT"
+        },
+        {
+          "name": "Market",
+          "kind": "OBJECT"
+        },
+        {
+          "name": "PaginatedMarkets",
+          "kind": "OBJECT"
+        },
+        {
+          "name": "PreLiquidationModel",
+          "kind": "OBJECT"
+        },
+        {
+          "name": "PaginatedPreLiquidations",
+          "kind": "OBJECT"
+        },
+        {
+          "name": "CollateralAtRiskDataPoint",
+          "kind": "OBJECT"
+        },
+        {
+          "name": "MarketCollateralAtRisk",
+          "kind": "OBJECT"
+        },
+        {
+          "name": "MarketPositionHistory",
+          "kind": "OBJECT"
+        },
+        {
+          "name": "MarketPositionState",
+          "kind": "OBJECT"
+        },
+        {
+          "name": "MarketStateReward",
+          "kind": "OBJECT"
+        },
+        {
+          "name": "MarketTransaction",
+          "kind": "OBJECT"
+        },
+        {
+          "name": "MarketTransactionType",
+          "kind": "ENUM"
+        },
+        {
+          "name": "MarketTransactionData",
+          "kind": "UNION"
+        },
+        {
+          "name": "MarketTransactionTransferData",
+          "kind": "OBJECT"
+        },
+        {
+          "name": "MarketTransactionCollateralTransferData",
+          "kind": "OBJECT"
+        },
+        {
+          "name": "MarketTransactionLiquidationData",
+          "kind": "OBJECT"
+        },
+        {
+          "name": "PaginatedMarketTransactions",
+          "kind": "OBJECT"
+        },
+        {
+          "name": "PaginatedMetaMorphoAdapterFactories",
+          "kind": "OBJECT"
+        },
+        {
+          "name": "PaginatedMorphoBlue",
+          "kind": "OBJECT"
+        },
+        {
+          "name": "PaginatedOracles",
+          "kind": "OBJECT"
+        },
+        {
+          "name": "PaginatedOracleFeeds",
+          "kind": "OBJECT"
+        },
+        {
+          "name": "PaginatedOracleVaults",
+          "kind": "OBJECT"
+        },
+        {
+          "name": "PublicAllocatorFlowCaps",
+          "kind": "OBJECT"
+        },
+        {
+          "name": "PublicAllocatorConfig",
+          "kind": "OBJECT"
+        },
+        {
+          "name": "PublicAllocator",
+          "kind": "OBJECT"
+        },
+        {
+          "name": "PaginatedPublicAllocator",
+          "kind": "OBJECT"
+        },
+        {
+          "name": "PublicAllocatorReallocate",
+          "kind": "OBJECT"
+        },
+        {
+          "name": "PublicAllocatorReallocateType",
+          "kind": "ENUM"
+        },
+        {
+          "name": "PaginatedPublicAllocatorReallocates",
+          "kind": "OBJECT"
+        },
+        {
+          "name": "VaultAdminEvent",
+          "kind": "OBJECT"
+        },
+        {
+          "name": "VaultAdminEventData",
+          "kind": "UNION"
+        },
+        {
+          "name": "SetCuratorEventData",
+          "kind": "OBJECT"
+        },
+        {
+          "name": "SetFeeEventData",
+          "kind": "OBJECT"
+        },
+        {
+          "name": "SetFeeRecipientEventData",
+          "kind": "OBJECT"
+        },
+        {
+          "name": "SetGuardianEventData",
+          "kind": "OBJECT"
+        },
+        {
+          "name": "SetIsAllocatorEventData",
+          "kind": "OBJECT"
+        },
+        {
+          "name": "SetSkimRecipientEventData",
+          "kind": "OBJECT"
+        },
+        {
+          "name": "SetSupplyQueueEventData",
+          "kind": "OBJECT"
+        },
+        {
+          "name": "SetWithdrawQueueEventData",
+          "kind": "OBJECT"
+        },
+        {
+          "name": "SkimEventData",
+          "kind": "OBJECT"
+        },
+        {
+          "name": "CapEventData",
+          "kind": "OBJECT"
+        },
+        {
+          "name": "TimelockEventData",
+          "kind": "OBJECT"
+        },
+        {
+          "name": "ReallocateSupplyEventData",
+          "kind": "OBJECT"
+        },
+        {
+          "name": "ReallocateWithdrawEventData",
+          "kind": "OBJECT"
+        },
+        {
+          "name": "OwnershipEventData",
+          "kind": "OBJECT"
+        },
+        {
+          "name": "RevokeCapEventData",
+          "kind": "OBJECT"
+        },
+        {
+          "name": "RevokePendingMarketRemovalEventData",
+          "kind": "OBJECT"
+        },
+        {
+          "name": "PaginatedVaultAdminEvent",
+          "kind": "OBJECT"
+        },
+        {
+          "name": "VaultFactory",
+          "kind": "OBJECT"
+        },
+        {
+          "name": "VaultListingHistoryEvent",
+          "kind": "OBJECT"
+        },
+        {
+          "name": "VaultListingAction",
+          "kind": "ENUM"
+        },
+        {
+          "name": "VaultState",
+          "kind": "OBJECT"
+        },
+        {
+          "name": "VaultV1LookbackPeriod",
+          "kind": "ENUM"
+        },
+        {
+          "name": "VaultTimelockedFunctionName",
+          "kind": "ENUM"
+        },
+        {
+          "name": "VaultHistory",
+          "kind": "OBJECT"
+        },
+        {
+          "name": "VaultListingMetadataHistoryChange",
+          "kind": "OBJECT"
+        },
+        {
+          "name": "OracleUnusableVaultMarketExposure",
+          "kind": "OBJECT"
+        },
+        {
+          "name": "OraclePriceDerivationVaultMarketExposure",
+          "kind": "OBJECT"
+        },
+        {
+          "name": "VaultWarning",
+          "kind": "OBJECT"
+        },
+        {
+          "name": "VaultWarningMetadata",
+          "kind": "UNION"
+        },
+        {
+          "name": "InvalidNameVaultWarningMetadata",
+          "kind": "OBJECT"
+        },
+        {
+          "name": "InvalidSymbolVaultWarningMetadata",
+          "kind": "OBJECT"
+        },
+        {
+          "name": "ShortTimelockVaultWarningMetadata",
+          "kind": "OBJECT"
+        },
+        {
+          "name": "UnrecognizedDepositAssetVaultWarningMetadata",
+          "kind": "OBJECT"
+        },
+        {
+          "name": "NotWhitelistedVaultWarningMetadata",
+          "kind": "OBJECT"
+        },
+        {
+          "name": "LowLiquidityVaultWarningMetadata",
+          "kind": "OBJECT"
+        },
+        {
+          "name": "OracleUnusableVaultWarningMetadata",
+          "kind": "OBJECT"
+        },
+        {
+          "name": "OraclePriceDerivationVaultWarningMetadata",
+          "kind": "OBJECT"
+        },
+        {
+          "name": "PaginatedMetaMorphos",
+          "kind": "OBJECT"
+        },
+        {
+          "name": "VaultAllocation",
+          "kind": "OBJECT"
+        },
+        {
+          "name": "VaultAllocationHistory",
+          "kind": "OBJECT"
+        },
+        {
+          "name": "PaginatedMetaMorphoFactories",
+          "kind": "OBJECT"
+        },
+        {
+          "name": "VaultPositionHistory",
+          "kind": "OBJECT"
+        },
+        {
+          "name": "VaultPositionState",
+          "kind": "OBJECT"
+        },
+        {
+          "name": "PaginatedMetaMorphoPositions",
+          "kind": "OBJECT"
+        },
+        {
+          "name": "VaultReallocate",
+          "kind": "OBJECT"
+        },
+        {
+          "name": "VaultReallocateType",
+          "kind": "ENUM"
+        },
+        {
+          "name": "PaginatedVaultReallocates",
+          "kind": "OBJECT"
+        },
+        {
+          "name": "VaultPendingConfig",
+          "kind": "OBJECT"
+        },
+        {
+          "name": "VaultPendingConfigDecodedData",
+          "kind": "UNION"
+        },
+        {
+          "name": "VaultSetCapPendingData",
+          "kind": "OBJECT"
+        },
+        {
+          "name": "VaultSetTimelockPendingData",
+          "kind": "OBJECT"
+        },
+        {
+          "name": "VaultSetGuardianPendingData",
+          "kind": "OBJECT"
+        },
+        {
+          "name": "VaultRemoveMarketPendingData",
+          "kind": "OBJECT"
+        },
+        {
+          "name": "PaginatedVaultPendingConfig",
+          "kind": "OBJECT"
+        },
+        {
+          "name": "VaultV1Transaction",
+          "kind": "OBJECT"
+        },
+        {
+          "name": "VaultV1TransactionType",
+          "kind": "ENUM"
+        },
+        {
+          "name": "VaultV1TransactionData",
+          "kind": "UNION"
+        },
+        {
+          "name": "VaultV1DepositData",
+          "kind": "OBJECT"
+        },
+        {
+          "name": "VaultV1WithdrawData",
+          "kind": "OBJECT"
+        },
+        {
+          "name": "VaultV1TransferData",
+          "kind": "OBJECT"
+        },
+        {
+          "name": "VaultV1TransactionCursor",
+          "kind": "OBJECT"
+        },
+        {
+          "name": "VaultV1TransactionsPageInfo",
+          "kind": "OBJECT"
+        },
+        {
+          "name": "PaginatedVaultV1Transactions",
+          "kind": "OBJECT"
+        },
+        {
+          "name": "VaultV2Factory",
+          "kind": "OBJECT"
+        },
+        {
+          "name": "PaginatedVaultV2s",
+          "kind": "OBJECT"
+        },
+        {
+          "name": "VaultV2SelectorAddressConfig",
+          "kind": "OBJECT"
+        },
+        {
+          "name": "VaultV2SelectorValueConfig",
+          "kind": "OBJECT"
+        },
+        {
+          "name": "VaultV2GatesConfig",
+          "kind": "OBJECT"
+        },
+        {
+          "name": "VaultV2Metadata",
+          "kind": "OBJECT"
+        },
+        {
+          "name": "VaultV2AllocationTransaction",
+          "kind": "OBJECT"
+        },
+        {
+          "name": "VaultV2AllocationEventType",
+          "kind": "ENUM"
+        },
+        {
+          "name": "PaginatedVaultV2AllocationTransactions",
+          "kind": "OBJECT"
+        },
+        {
+          "name": "PaginatedVaultV2Factories",
+          "kind": "OBJECT"
+        },
+        {
+          "name": "VaultV2Transaction",
+          "kind": "OBJECT"
+        },
+        {
+          "name": "VaultV2TransactionType",
+          "kind": "ENUM"
+        },
+        {
+          "name": "VaultV2TransactionData",
+          "kind": "UNION"
+        },
+        {
+          "name": "VaultV2DepositData",
+          "kind": "OBJECT"
+        },
+        {
+          "name": "VaultV2WithdrawData",
+          "kind": "OBJECT"
+        },
+        {
+          "name": "VaultV2TransferData",
+          "kind": "OBJECT"
+        },
+        {
+          "name": "PaginatedVaultV2Transactions",
+          "kind": "OBJECT"
+        },
+        {
+          "name": "Query",
+          "kind": "OBJECT"
+        },
+        {
+          "name": "AssetsFilters",
+          "kind": "INPUT_OBJECT"
+        },
+        {
+          "name": "AssetOrderBy",
+          "kind": "ENUM"
+        },
+        {
+          "name": "OrderDirection",
+          "kind": "ENUM"
+        },
+        {
+          "name": "MarketOrderBy",
+          "kind": "ENUM"
+        },
+        {
+          "name": "MarketFilters",
+          "kind": "INPUT_OBJECT"
+        },
+        {
+          "name": "MarketSelectorInput",
+          "kind": "INPUT_OBJECT"
+        },
+        {
+          "name": "AssetSelectorInput",
+          "kind": "INPUT_OBJECT"
+        },
+        {
+          "name": "CuratorFilters",
+          "kind": "INPUT_OBJECT"
+        },
+        {
+          "name": "MorphoBlueOrderBy",
+          "kind": "ENUM"
+        },
+        {
+          "name": "MorphoBlueFilters",
+          "kind": "INPUT_OBJECT"
+        },
+        {
+          "name": "MarketPositionOrderBy",
+          "kind": "ENUM"
+        },
+        {
+          "name": "MarketPositionFilters",
+          "kind": "INPUT_OBJECT"
+        },
+        {
+          "name": "OracleFeedsFilters",
+          "kind": "INPUT_OBJECT"
+        },
+        {
+          "name": "OracleVaultsFilters",
+          "kind": "INPUT_OBJECT"
+        },
+        {
+          "name": "OraclesFilters",
+          "kind": "INPUT_OBJECT"
+        },
+        {
+          "name": "PublicAllocatorOrderBy",
+          "kind": "ENUM"
+        },
+        {
+          "name": "PublicAllocatorFilters",
+          "kind": "INPUT_OBJECT"
+        },
+        {
+          "name": "PublicAllocatorReallocateOrderBy",
+          "kind": "ENUM"
+        },
+        {
+          "name": "PublicallocatorReallocateFilters",
+          "kind": "INPUT_OBJECT"
+        },
+        {
+          "name": "VaultSelectorInput",
+          "kind": "INPUT_OBJECT"
+        },
+        {
+          "name": "VaultOrderBy",
+          "kind": "ENUM"
+        },
+        {
+          "name": "VaultFilters",
+          "kind": "INPUT_OBJECT"
+        },
+        {
+          "name": "VaultPositionOrderBy",
+          "kind": "ENUM"
+        },
+        {
+          "name": "VaultPositionFilters",
+          "kind": "INPUT_OBJECT"
+        },
+        {
+          "name": "VaultReallocateOrderBy",
+          "kind": "ENUM"
+        },
+        {
+          "name": "VaultReallocateFilters",
+          "kind": "INPUT_OBJECT"
+        },
+        {
+          "name": "VaultV1TransactionOrderBy",
+          "kind": "ENUM"
+        },
+        {
+          "name": "VaultV1TransactionFilters",
+          "kind": "INPUT_OBJECT"
+        },
+        {
+          "name": "VaultV1TransactionCursorInput",
+          "kind": "INPUT_OBJECT"
+        },
+        {
+          "name": "MarketTransactionOrderBy",
+          "kind": "ENUM"
+        },
+        {
+          "name": "MarketTransactionFilters",
+          "kind": "INPUT_OBJECT"
+        },
+        {
+          "name": "MarketTransactionCursorInput",
+          "kind": "INPUT_OBJECT"
+        },
+        {
+          "name": "VaultV2sFilters",
+          "kind": "INPUT_OBJECT"
+        },
+        {
+          "name": "VaultV2OrderBy",
+          "kind": "ENUM"
+        },
+        {
+          "name": "VaultV2AllocationEventOrderBy",
+          "kind": "ENUM"
+        },
+        {
+          "name": "VaultV2AllocationTransactionFilters",
+          "kind": "INPUT_OBJECT"
+        },
+        {
+          "name": "VaultV2TransactionOrderBy",
+          "kind": "ENUM"
+        },
+        {
+          "name": "VaultV2TransactionFilters",
+          "kind": "INPUT_OBJECT"
+        },
+        {
+          "name": "VaultV2TransactionCursorInput",
+          "kind": "INPUT_OBJECT"
+        },
+        {
+          "name": "CacheControlScope",
+          "kind": "ENUM"
+        },
+        {
+          "name": "Int",
+          "kind": "SCALAR"
+        },
+        {
+          "name": "Boolean",
+          "kind": "SCALAR"
+        },
+        {
+          "name": "String",
+          "kind": "SCALAR"
+        },
+        {
+          "name": "__Schema",
+          "kind": "OBJECT"
+        },
+        {
+          "name": "__Type",
+          "kind": "OBJECT"
+        },
+        {
+          "name": "__TypeKind",
+          "kind": "ENUM"
+        },
+        {
+          "name": "__Field",
+          "kind": "OBJECT"
+        },
+        {
+          "name": "__InputValue",
+          "kind": "OBJECT"
+        },
+        {
+          "name": "__EnumValue",
+          "kind": "OBJECT"
+        },
+        {
+          "name": "__Directive",
+          "kind": "OBJECT"
+        },
+        {
+          "name": "__DirectiveLocation",
+          "kind": "ENUM"
+        }
+      ]
+    }
+  },
+  "extensions": {
+    "complexity": 40,
+    "maximumComplexity": 1000000
+  }
+}

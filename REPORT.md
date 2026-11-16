@@ -6,6 +6,10 @@
 
 **Common finalized Ethereum snapshot:** block **26,424,638**, **2026-11-16 02:37:11 UTC**. Live aggregator quotes are separately timestamped.
 
+**Follow-up checks:** [Redemption, episode dates and finer trade sizing](reports/followup_sizing_and_redemption.md) includes an additional finalized check at **03:15:35 UTC** and a 29-size purchase ladder. Original annual observations retain the common snapshot above.
+
+**Rate update after the original cutoff:** at **03:18:35 UTC**, the keeper raised stUSDS supply APY to **13.87%** and SKY-backed borrowing APY to **15.29%**, confirmed at finalized block 26,424,862. The historical tables and leverage scenarios below retain their original inputs. [Rate mechanism and executed update](reports/sky_rate_mechanism.md)
+
 **Token:** [stUSDS, `0x99CD4Ec3f88A45940936F469E4bB72A2A701EEB9`](https://etherscan.io/address/0x99CD4Ec3f88A45940936F469E4bB72A2A701EEB9).
 
 ## 1. Decision at this snapshot
@@ -22,7 +26,7 @@ For tens of thousands, a purchase can be evaluated as an intentionally illiquid 
 | stUSDS assets / accrued SKY-backed debt | 161.745169m / 161.745178m USDS |
 | Global stUSDS withdrawal capacity | **0** |
 | Current stUSDS supply / underlying SKY borrow APY | **13.59% / 14.98%** |
-| Longest exact zero-capacity episode in the year | **32h 56m 24s** |
+| Longest exact zero-capacity episode in the year | **32h 56m 24s; ended Nov 15** |
 | Longest measured end-of-block capacity below 100,000 USDS | **At least 71h 13m 36s; ongoing** |
 | Longest measured end-of-block capacity below 1m USDS | **At least 93h 34m 12s; ongoing** |
 | Main Curve pool TVL / USDS inventory | 1.989m / **480,692 USDS** |
@@ -55,6 +59,8 @@ The one-year series shows that high rates are not unprecedented: posted stUSDS s
 ## 3. How long can a position be stuck?
 
 The longest uninterrupted **end-of-block** zero-capacity interval in the one-year window began at **2026-11-14 10:26:47 UTC** and ended with positive capacity at **2026-11-15 19:23:11 UTC**: **32h 56m 24s**, covering 9,856 consecutive zero-capacity blocks.
+
+The longest strict-zero, under-100k and under-1m intervals all belong to the same broader November crunch. **Only the size-based shortages were ongoing at the snapshot.** A small reopening can end a zero interval without permitting a 100k or 1m exit. The further 192-block check through **03:15:35 UTC** found zero capacity throughout, extending the under-100k shortage to **at least 71h 52m** and the under-1m shortage to **at least 94h 12m 36s**. [Detailed follow-up](reports/followup_sizing_and_redemption.md)
 
 | Zero-capacity start, UTC | First subsequent positive-capacity block, UTC | Duration |
 |---|---|---:|
@@ -94,6 +100,8 @@ The actual holder's withdrawal is also limited by their share balance. When the 
 
 The **PSM is a separate second step**. Its 2.667bn USDC reserve cannot bypass the first stUSDS redemption gate. Once USDS is obtained through redemption or a DEX sale, the observed zero-fee USDS→USDC route has ample inventory for the contemplated amounts. Over the annual hourly samples, PSM USDC reserves ranged from approximately **2.574bn to 5.677bn**, and neither swap direction was observed disabled. [Sky PSM guide](https://developers.skyeco.com/guides/psm/litepsm/)
 
+In practical terms, **stUSDS → USDS is blocked; USDS → USDC is available**. The PSM does not accept stUSDS or cancel its backing obligations. Selling stUSDS on Curve can obtain USDS for the PSM, but then Curve's much smaller stablecoin inventory determines the available exit price and size. [Refreshed gate comparison](reports/followup_sizing_and_redemption.md#why-a-large-psm-reserve-does-not-permit-stusds-redemption)
+
 [One-year PSM plot](figures/psm_reserves_1y.png) · [Redemption and reserves analysis](reports/psm_and_collateral_depth.md)
 
 Buying existing stUSDS on Curve merely changes its owner. It does not add capital to the underlying module. An aggregator route that deposits USDS into the stUSDS vault does add new capital, but that part of the purchase is at NAV rather than at a secondary-market discount.
@@ -108,15 +116,35 @@ The lending oracle caps SKY at **$0.025**, with a **120% liquidation ratio**. At
 
 Executable collateral depth is also limited. The largest SKY/USDS V2 pool holds about **4.04m USDS**. A live multi-venue SKY sale with $1m of reference value returned about **$914,000 USDC**; $5m returned about **$2.90m**. These are indicative current-liquidity quotes, not a forecast of future liquidation recoveries. They show why the $161.7m debt book cannot be evaluated using marked collateral value alone.
 
+The follow-up also measures **14 centralized-exchange SKY spot books**, discovered through CoinGecko's exact-token market list and read from exchange APIs at **03:58:13–03:58:23 UTC**. Their displayed bids within 2% of each local mid total **at least $1.427m** after marking USDT at an observed USD rate. A conditional merge of those books returns **$985,743 gross** for the same SKY quantity previously marked at $1m, or **$1,886,129** for a $2m reference quantity. A $5m reference sale cannot be fully filled from the returned books: only **62.62% of the SKY quantity** is covered, yielding **$1.907m of partial proceeds**. Deeper unreturned levels and unmeasured exchanges are unknown. These later CEX observations are not simultaneous with the earlier DEX quotes.
+
+CEX depth improves the recovery picture, but it is not directly available to an atomic on-chain auction. Account access, transfers, taker fees, cancellations and shared market makers constrain execution; summing displayed bids does not guarantee simultaneous fills. CoinGecko/CMC venue listings and reported volume are discovery tools, not substitutes for walking actual bids. This CEX study concerns **SKY collateral**, not stUSDS redemption. [CEX methodology, per-venue depths and size walks](reports/sky_cex_depth.md)
+
+![Displayed centralized-exchange SKY bid depth](figures/sky_cex_depth.png)
+
 The supported conclusion is **an operating but currently illiquid credit system with material structural fragilities**. We have not established a realized market-value principal deficit at the current reference price. We also have not established an enforceable rapid exit or assured recovery under stress. stUSDS holders can absorb losses through `cut`, including governance-authorized slashing; the absence of past auction losses is weak comfort when automatic auctions are disabled.
 
 A complete annual event scan found **no stUSDS `Cut` events and no SKY auction initiations**. A separate reconstruction reconciled every borrower's aggregate debt at **366 daily samples**; debt-bearing collateral grew from **6.777bn to 9.149bn SKY**. No principal deficit appeared at the uncapped OSM reference in those daily samples. This supports the distinction between a current funding shortage and an already demonstrated principal loss, while leaving intraday price risk and executable liquidation recovery unresolved.
 
-![One-year debt-bearing collateral and reference-price coverage](figures/sky_collateral_health_1y.png)
+The expanded valuation study distinguishes whole-token market value from actual collateral. At the **0.05409756-USDS SKY pool spot**, outstanding Ethereum SKY tokens have a marked value of **1.269bn USDS**, while the tokens pledged in indebted positions are worth **494.94m USDS** against **161.745m USDS of debt**. This gives **306.00% aggregate market-price collateralization**. The whole-token value/debt ratio of 7.84× is not a collateral ratio, and neither marked value is executable recovery proceeds.
+
+The weakest borrower's market-price collateralization is **214.68%**. Holding its position fixed, a **44.10% market-price decline** reaches its 120% coverage price of **0.03023956 USDS/SKY**; a **53.42% decline** reaches principal parity at **0.02519963 USDS/SKY**. These hypothetical market buffers do not override the actual capped feed, under which the same weakest position is already only **99.21% collateralized**. The actual stored Vat safety test confirms **12 unsafe positions with 71.715m USDS of accrued debt**. There is no single positive market-price distance that describes the currently disabled liquidation process.
+
+Across **366 daily observations**, the weakest market-price collateralization reached a minimum of **157.23% on 23 November 2025**, only **7.78% of price decline** above the then-current **145%** requirement. Historical calculations use each day's configured ratio; they do not apply today's 120% retroactively. No daily pool-price mark implies a principal deficit, but this does not establish intraday lows or bulk-sale recoverability.
+
+![One-year SKY token value, pledged collateral, debt and liquidation buffers](figures/sky_market_value_1y.png)
+
+[Full valuation and liquidation-history report](reports/sky_market_value.md) · [Price versus individual borrower thresholds](figures/sky_market_value_price_thresholds_1y.png) · [Daily valuation data](data/processed/sky_market_value_daily_1y.csv) · [Current borrower thresholds](data/processed/sky_market_value_positions_current.csv)
 
 [Borrower inventory and stress analysis](reports/sky_credit.md) · [One-year SKY market-depth plot](figures/sky_depth_1y.png) · [Sized collateral-sale quotes](data/processed/sky_depth_quotes.csv)
 
-## 6. NAV accrual and the oracle used by the looping markets
+## 6. How Sky sets rates, NAV accrual and the looping-market oracle
+
+Sky's SKY-backed borrowing and stUSDS supply rates are selected by a **governance-authorized off-chain model**, designed by BA Labs and submitted by a TechOps keeper. The published policy targets **90% utilization**, uses an approximately **24-hour time-weighted utilization measure**, and adapts rates upward during persistent excess utilization to encourage supply and repayment. Its complete selection algorithm is **closed source**. Public parameters and accepted rate changes can be audited, but the exact next rate cannot be independently reconstructed from an open on-chain formula. [Keeper launch disclosure](https://forum.skyeco.com/t/stusds-keeper-launch/28282)
+
+The on-chain setter enforces authorization, a **16-hour minimum interval**, a **5-percentage-point maximum change per submission**, and current bounds of **2–50% supply APY** and **2.1–50% borrower APY**. It does not itself read utilization or enforce the published supplier/borrower spread. A 20-minute keeper rerun setting does not mean rates change every 20 minutes; the six verified direct keeper submissions have been approximately 16.36–16.71 hours apart. These controls govern the delegated operator and can be changed by governance. [Setter implementation](https://github.com/sky-ecosystem/stusds/blob/486bfe342c01afab7387a920dfcd7eeaaf91f4b7/src/StUsdsRateSetter.sol)
+
+Automatic submissions were enabled on **12 November 2026**. The latest observed update at **16 November, 03:18:35 UTC** increased supply **13.59% → 13.87%** and underlying SKY borrowing **14.98% → 15.29%**. The next ordinary submission becomes eligible at 19:18:35 UTC under the unchanged cooldown; eligibility is not a promised update. Morpho's financing model is separate and can charge more than stUSDS earns. [Executed transaction](https://etherscan.io/tx/0x21d2bfbe15751eb21705ae1a554f6ebcfe9e23932e134cf841eda6bf01041ffd) · [Full rate policy, constraints and event timeline](reports/sky_rate_mechanism.md)
 
 stUSDS is an ERC-4626 share. `convertToAssets(1e18)` is the current USDS value of one token. The exchange rate compounds per second using the configured `str` rate and elapsed time since the last accrual update. Governance-authorized rate setters configure supply and SKY borrowing rates asynchronously; supplier yield is not a contractual one-for-one pass-through of realized cash interest. **NAV generally rises between loss events, but it is not guaranteed to be monotonic:** a loss/slashing operation can reduce it.
 
@@ -145,6 +173,8 @@ The active USDS market began in January 2026, and active USDC/USDT markets in Fe
 ![One-year Morpho borrowing rates versus stUSDS supply](figures/morpho_vs_stusds_1y.png)
 
 [One-year borrowing liquidity plot](figures/morpho_liquidity_1y.png) · [Full financing analysis and market links](reports/morpho_leverage.md)
+
+**Broader lending search:** no additional usable stUSDS-backed stablecoin borrowing venue was identified across the covered Aave, Spark, Euler, Fluid, Compound, Curve and Silo registries, including non-Ethereum networks. Independent contract checks cover five EVM chains through the local archive and private Alchemy connection. The genuine Ethereum Euler estUSDS wrapper is empty, and 1,810 successful permission reads across 905 Euler vaults found no borrowing allowance against it or direct stUSDS. Solana Kamino, Save/Solend and Jupiter registries likewise revealed no verified stUSDS candidate; USDS on Solana is a different asset. This is bounded coverage, with unindexed/legacy markets and the inaccessible Marginfi endpoint explicitly unresolved. [Full protocol and chain coverage](reports/lending_crosschain.md)
 
 ## 8. Could borrowing rise significantly above stUSDS supply again?
 
@@ -175,6 +205,8 @@ For a consistent carry calculation, use log rates `rs = ln(1 + supply APY)` and 
 
 The principal market today is [Curve USDS/stUSDS](https://www.curve.finance/dex/ethereum/pools/0x2C7C98A3b1582D83c43987202aEFf638312478aE). A second Curve pool pairs stUSDS with a different yield-bearing stablecoin, sUSDS. This is a counterasset in that venue, not a change to the strategy's stUSDS target. The second pool is currently negligible, but was historically important: its marked TVL peaked around **63.89m USDS**, while the current principal pool peaked around **40.12m**. Their current values are approximately **223 USDS** and **1.989m USDS**, respectively. Both annual pool histories are included; marking yield-bearing assets at NAV is explicitly distinguished from realizable cash.
 
+**Curve is not the only place stUSDS can be sold.** Ten discovered Uniswap v4 pools and some limit orders exist, but no comparably deep exit near NAV was verified. Fresh Kyber 10k and 100k sell routes use Curve entirely. A million-NAV sale additionally uses v4 and limit orders yet returns only **499,788 USDC**; the non-Curve branches receive approximately 331,899 of NAV and return only 24,632 USDC. CoW provides an unverified 100k quote with an undisclosed route; 1inch remains unverified because unauthenticated access failed. Velora's million-NAV response contains a route amount but rejects it with HTTP 400 for excessive impact. The second Curve pool holds only **20.04 USDS of counterasset value**. [Refreshed exit venues and route evidence](reports/stusds_exit_venues.md)
+
 The pools were deployed on **November 28 and 29, 2025**. Earlier dates in the one-year window have no pool prices or TVL; they are not invented or filled with zero prices. Their combined simultaneous TVL peaked at **99.511m USDS on December 23, 2025**, versus **1.989338m** now, a decline of approximately **98%** from that peak. This annual contraction is distinct from the more recent primary-withdrawal crunch.
 
 The annual price-reference chart selects the higher-TVL of the two pools at each hour, requiring at least 100,000 USDS of marked TVL, to avoid treating dust-pool quotes as a useful market reference. It uses 1-USDS-equivalent buys and 1-stUSDS sells; the sized execution table below is the relevant check for actual trade amounts. The other pool's counterasset is normalized to USDS using its on-chain vault conversion. The series consists of archived quote observations, not fabricated OHLC candles or a claim that trades occurred every hour. Both pools' unfiltered data are retained.
@@ -196,7 +228,13 @@ At the final block, the main pool's USDS reserve is only **480,692**, despite **
 
 Pool fees and price impact are included; gas, MEV and subsequent state changes are excluded. These are **independent entry and exit quotes**, not an immediate round-trip simulation. A purchase adds stablecoins to the pool, but other sales or LP withdrawals can remove them before the investor exits. Splitting a purchase into repeated clips does not eliminate cumulative price impact unless other participants replenish liquidity.
 
-A 20-bp average entry discount is available only up to about **75,589 USDS**; a 10-bp discount up to about **289,679 USDS**. The next incremental unit stops being cheaper than NAV at approximately **284,905 USDS** of cumulative buying. The maximum total NAV uplift is about **290 USDS**. Neither a 30-bp nor a 50-bp average discount is available even at tiny size at this snapshot.
+A 20-bp average entry discount is available only up to about **75,589 USDS**; a 10-bp discount up to about **289,679 USDS**. Finer same-block quote scans place the maximum total potential NAV uplift near **286,000 USDS of cumulative Curve buying**, at approximately **290 USDS** before costs and credit risk. The earlier one-USDS finite-difference estimate of 284,905 USDS falls on the same flat peak, with less than one cent difference in uplift. Neither a 30-bp nor a 50-bp average discount is available even at tiny size at this snapshot.
+
+**286k maximizes total potential uplift, not percentage discount or risk-adjusted return.** Smaller buys receive better percentage discounts. At the refreshed 03:15:35 block, 200k yields **270.25 USDS** of potential uplift; 250k yields **286.71 USDS**, already **98.86%** of the maximum. Increasing 250k to about 286k only adds **3.30 USDS** of potential benefit. The expanded table covers 1k through 5m, with dense scans between quoted sizes. A million-dollar Kyber purchase allocates **71.3962% to direct minting at NAV**, preserving roughly the same finite discount benefit while increasing the credit exposure. [29-size ladder and ten aggregator routes](reports/followup_sizing_and_redemption.md)
+
+**The buy/sell discount gap is not a single fee percentage.** This pool's base fee is **0.10%**, but its current marginal dynamic fee is **0.12716% each way**. At 10k notional, the actual fee is **0.12649% buying** and **0.12783% selling**. Charging on output raises the buy price and lowers the sell price, contributing roughly two fees to the spread. The 10k discounts of **0.24695% buying** and **0.51862% selling** differ by **0.27167 percentage point**: about 0.25351 from the two fees and 0.01816 from price impact. At 1m, the sell fee is only **0.19755%** of gross output; most of the **52.18% sell discount** is price impact. All 40 fee decompositions exactly match deployed quotes. [Fee table, formulas and plot](reports/curve_fees_and_spread.md)
+
+![Finer trade size versus percentage discount and total NAV uplift](figures/dex_fine_sizing.png)
 
 ![Current size-dependent DEX execution](figures/dex_depth.png)
 
@@ -206,7 +244,7 @@ A 20-bp average entry discount is available only up to about **75,589 USDS**; a 
 
 For small purchases, both **KyberSwap and Velora** route through **USDC → LitePSM → USDS → Curve → stUSDS**. Kyber's saved net-output quotes were slightly better in the observed comparison; the saved Velora response applied a 0.01% partner fee, and the comparison uses its output after that fee. For large purchases, Kyber splits the route between discounted Curve inventory and direct stUSDS minting at NAV: a 1m USDC quote has only about **0.029% blended discount**, and 5m approximately **0.0058%**. This is essentially the same finite 290-USDS advantage spread over a much larger investment. A route that buys only through Curve can pay severe premiums at million-dollar size.
 
-No direct stUSDS spot instrument was verified on the public Coinbase, Kraken, OKX, Bitget or Gate instrument APIs. Binance and Bybit access was blocked, so their coverage is unverified. There is no verified centralized-exchange price in this dataset and no fabricated consolidated market price. Tiny or exceptionally high-fee on-chain pools are also unsuitable as normal-price benchmarks. For this trade, the meaningful comparison is **sized executable bid/ask versus contemporaneous contract NAV**, with stablecoin conversion basis included.
+No direct stUSDS spot instrument was verified on the public Coinbase, Kraken, OKX, Bitget or Gate instrument APIs. Binance and Bybit access was blocked, so their coverage is unverified. There is no verified centralized-exchange **stUSDS** price in this dataset; the separate CEX order-book study values the underlying **SKY** collateral. Tiny or exceptionally high-fee on-chain pools are also unsuitable as normal-price benchmarks. For this trade, the meaningful comparison is **sized executable bid/ask versus contemporaneous contract NAV**, with stablecoin conversion basis included.
 
 If proceeding after accepting the credit exposure:
 
@@ -228,10 +266,12 @@ The 10,000-USDS entry discount briefly reached approximately **2.18%** on Novemb
 
 ## 12. Data quality, scope and reproducibility
 
-- The one-year grid contains **8,761 hourly points**. All principal historical statistics use the user's local Ethereum archive, with block numbers, timestamps and hashes retained. No paid RPC was required because the measured deployments are on Ethereum.
+- The one-year grid contains **8,761 hourly points**. Historical statistics use the user's local Ethereum archive, with block numbers, timestamps and hashes retained. The additional current lending checks on Base, Arbitrum, Optimism and Gnosis use the private Alchemy connection. CEX order books and public protocol registries carry separate capture timestamps.
 - Morpho historical debt is virtually accrued through read-only Multicall before pricing the current rate. Stored debt alone would be stale. The integer rate model matched the deployed contract in 15 independent checks. Borrower inventories reconcile contract debt shares; SKY collateral and normalized debt reconcile the Vat; monthly cash changes reconcile event flows.
 - Exact withdrawal-duration claims use the block-level method above. Ordinary rate/TVL maxima remain **hourly sampled maxima**, and negative-carry durations remain sampled estimates. Public API discovery and aggregator quotes have separate timestamps and may contain stale route components.
 - All prices are conditional quotes or accounting references. Actual trades require current simulation, balances, allowances, minimum outputs, gas and execution. No trades, token approvals or signed transactions were submitted.
 - The scripts, raw evidence, CSVs, PNGs and SVGs are included. The repo stores no private RPC keys. Upstream code retains source manifests and license notices.
 
 See [README](README.md) for the run order and [validation results](data/validation.json). Detailed reports: [Sky credit](reports/sky_credit.md), [Morpho financing](reports/morpho_leverage.md), [DEX execution](reports/dex_execution.md), and [PSM plus SKY sale depth](reports/psm_and_collateral_depth.md).
+
+Additional studies: [SKY valuation and liquidations](reports/sky_market_value.md), [rate-setting mechanism](reports/sky_rate_mechanism.md), [redemption and finer sizing](reports/followup_sizing_and_redemption.md), [Curve fees](reports/curve_fees_and_spread.md), [SKY CEX depth](reports/sky_cex_depth.md), [other lending protocols and chains](reports/lending_crosschain.md), and [alternative stUSDS exits](reports/stusds_exit_venues.md).

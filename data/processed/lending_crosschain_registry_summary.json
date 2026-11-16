@@ -1,0 +1,212 @@
+{
+  "assembled_utc": "2026-11-16T04:59:37.198616+00:00",
+  "coverage": [
+    {
+      "protocol": "Morpho Blue",
+      "chains": "Ethereum;Base;Katana;HyperEVM;Arbitrum One;Polygon;Unichain;OP Mainnet;World Chain;Monad;Stable;Tempo Mainnet;Robinhood Chain;Arc;X Layer",
+      "counted_unit": "stUSDS markets, including dormant",
+      "count": 5,
+      "stusds_candidates": 5,
+      "verification": "all five independently verified on Ethereum",
+      "source": "https://api.morpho.org/graphql"
+    },
+    {
+      "protocol": "Aave V3",
+      "chains": "Arbitrum;Avalanche;BSC;Base;Celo;Ethereum;Gnosis;Ink;Linea;Mantle;MegaETH;Metis;Monad;Optimism;Plasma;Polygon;Scroll;Soneium;Sonic;X Layer;zkSync",
+      "counted_unit": "reserves in 24 API markets",
+      "count": 317,
+      "stusds_candidates": 0,
+      "verification": "API plus eight pool reserve lists on five chains",
+      "source": "https://api.v3.aave.com/graphql"
+    },
+    {
+      "protocol": "SparkLend",
+      "chains": "Ethereum;Gnosis",
+      "counted_unit": "reserves in two pools",
+      "count": 29,
+      "stusds_candidates": 0,
+      "verification": "all reserve lists independently read onchain",
+      "source": "Spark address registry + eth_call"
+    },
+    {
+      "protocol": "Euler V2",
+      "chains": "1;56;130;143;999;8453;9745;42161;43114;59144",
+      "counted_unit": "indexed EVK vaults, all four visibility states",
+      "count": 2514,
+      "stusds_candidates": 1,
+      "verification": "one empty Ethereum wrapper; 905 Ethereum vaults reject direct and wrapped stUSDS borrowing",
+      "source": "https://v3.euler.finance/v3/evk/vaults"
+    },
+    {
+      "protocol": "Fluid",
+      "chains": "1;42161;8453;9745;137;56",
+      "counted_unit": "vaults",
+      "count": 292,
+      "stusds_candidates": 0,
+      "verification": "API registry only",
+      "source": "https://api.fluid.instadapp.io/v2/{chainId}/vaults"
+    },
+    {
+      "protocol": "Compound V3",
+      "chains": "1;10;8453;42161",
+      "counted_unit": "collateral entries in 18 Comets",
+      "count": 135,
+      "stusds_candidates": 0,
+      "verification": "all collateral lists independently read onchain",
+      "source": "Compound pinned deployment registry + eth_call"
+    },
+    {
+      "protocol": "Curve Lend",
+      "chains": "arbitrum;ethereum;fraxtal;optimism;sonic",
+      "counted_unit": "distinct controllers",
+      "count": 105,
+      "stusds_candidates": 0,
+      "verification": "API; all 64 Ethereum lending/mint controllers independently verified",
+      "source": "https://prices.curve.finance/v1/lending/markets"
+    },
+    {
+      "protocol": "Curve crvUSD mint",
+      "chains": "ethereum",
+      "counted_unit": "distinct controllers",
+      "count": 9,
+      "stusds_candidates": 0,
+      "verification": "API; all 64 Ethereum lending/mint controllers independently verified",
+      "source": "https://prices.curve.finance/v1/crvusd/markets"
+    },
+    {
+      "protocol": "Silo app",
+      "chains": "avalanche;ethereum;injective;pharos;sonic;xdc",
+      "counted_unit": "borrow routes in 21 displayed markets",
+      "count": 23,
+      "stusds_candidates": 0,
+      "verification": "current app registry; legacy/unlisted deployments not exhausted",
+      "source": "https://app.silo.finance/api/borrow"
+    },
+    {
+      "protocol": "Kamino Lend",
+      "chains": "Solana",
+      "counted_unit": "reserves in 52 registered markets",
+      "count": 298,
+      "stusds_candidates": 0,
+      "verification": "API registry only; no Solana RPC used",
+      "source": "https://api.kamino.finance/v2/kamino-market"
+    },
+    {
+      "protocol": "Save/Solend",
+      "chains": "Solana",
+      "counted_unit": "reserves in 209 returned markets",
+      "count": 604,
+      "stusds_candidates": 0,
+      "verification": "API registry only; no Solana RPC used",
+      "source": "https://api.solend.fi/v1/markets/configs?scope=all&deployment=production"
+    },
+    {
+      "protocol": "Jupiter Lend",
+      "chains": "Solana",
+      "counted_unit": "borrow vaults",
+      "count": 88,
+      "stusds_candidates": 0,
+      "verification": "API registry only; no Solana RPC used",
+      "source": "https://lite-api.jup.ag/lend/v1/borrow/vaults"
+    }
+  ],
+  "morpho_matching_assets": [
+    {
+      "address": "0x99CD4Ec3f88A45940936F469E4bB72A2A701EEB9",
+      "symbol": "stUSDS",
+      "name": "Staked USDS",
+      "chain": {
+        "id": 1,
+        "network": "Ethereum"
+      },
+      "decimals": 18
+    }
+  ],
+  "euler_matching_vaults": [
+    {
+      "chainId": 1,
+      "address": "0x9083E7AEd4192C8dC8ad799aCb6E1fAE23b46f6c",
+      "vaultType": "evk",
+      "isEscrow": false,
+      "name": "EVK Vault estUSDS-1",
+      "symbol": "estUSDS-1",
+      "decimals": 18,
+      "asset": {
+        "address": "0x99CD4Ec3f88A45940936F469E4bB72A2A701EEB9",
+        "symbol": "stUSDS",
+        "decimals": 18,
+        "name": "Staked USDS"
+      },
+      "totalAssets": "0",
+      "totalBorrows": "0",
+      "totalSupplyUsd": 0,
+      "totalBorrowsUsd": 0,
+      "utilization": 0,
+      "supplyApy": 0,
+      "borrowApy": 0,
+      "snapshotTimestamp": "2026-11-16T03:53:21.000Z",
+      "createdAt": "2026-04-11T02:04:11.000Z",
+      "visibility": {
+        "status": "pending_review",
+        "explorableLend": false,
+        "explorableBorrow": false,
+        "decidedBy": "unclaimed",
+        "reason": null,
+        "explorableLendDecidedBy": "none",
+        "explorableBorrowDecidedBy": "none"
+      }
+    }
+  ],
+  "file_capture_times_utc": {
+    "lending_crosschain_morpho_types.json": "2026-11-16T03:49:57.337078+00:00",
+    "lending_crosschain_sky_stusds_docs.json": "2026-11-16T04:01:44.948501+00:00",
+    "lending_crosschain_euler_chains.json": "2026-11-16T03:50:57.785888+00:00",
+    "lending_crosschain_spark_registry.json": "2026-11-16T03:56:28.095437+00:00",
+    "lending_crosschain_aave_governance.json": "2026-11-16T03:49:57.299807+00:00",
+    "lending_crosschain_morpho_filters.json": "2026-11-16T03:51:19.423646+00:00",
+    "lending_crosschain_sky_solana_bridge_docs.json": "2026-11-16T04:01:43.810734+00:00",
+    "lending_crosschain_rpc_100.json": "2026-11-16T03:59:59.196576+00:00",
+    "lending_crosschain_curve_lending_api.json": "2026-11-16T03:50:57.660013+00:00",
+    "lending_crosschain_morpho_chains.json": "2026-11-16T03:49:59.506716+00:00",
+    "lending_crosschain_sparklend_source.json": "2026-11-16T03:56:37.674555+00:00",
+    "lending_crosschain_kamino_all_markets.json": "2026-11-16T03:59:41.288578+00:00",
+    "lending_crosschain_kamino_markets.json": "2026-11-16T03:59:03.031957+00:00",
+    "lending_crosschain_curve_lending.json": "2026-11-16T03:50:57.755429+00:00",
+    "lending_crosschain_silo_explore.json": "2026-11-16T03:53:39.225901+00:00",
+    "lending_crosschain_euler_vaults.json": "2026-11-16T03:50:58.384950+00:00",
+    "lending_crosschain_compound_deployments.json": "2026-11-16T03:53:16.943089+00:00",
+    "lending_crosschain_euler_openapi.json": "2026-11-16T03:53:51.323512+00:00",
+    "lending_crosschain_silo_earn-silos.json": "2026-11-16T03:53:39.315498+00:00",
+    "lending_crosschain_aave_markets.json": "2026-11-16T03:53:23.531256+00:00",
+    "lending_crosschain_kamino_all.json": "2026-11-16T04:00:21.196520+00:00",
+    "lending_crosschain_curve_mint.json": "2026-11-16T03:50:57.498647+00:00",
+    "lending_crosschain_euler_all.json": "2026-11-16T03:55:02.764128+00:00",
+    "lending_crosschain_silo_borrow.json": "2026-11-16T03:53:39.234163+00:00",
+    "lending_crosschain_kamino_main_reserves.json": "2026-11-16T03:59:41.954948+00:00",
+    "lending_crosschain_silo_network.json": "2026-11-16T03:53:39.980179+00:00",
+    "lending_crosschain_silo_discovery.json": "2026-11-16T03:53:02.701252+00:00",
+    "lending_crosschain_kamino_api_docs.json": "2026-11-16T03:59:41.200643+00:00",
+    "lending_crosschain_morpho_current.json": "2026-11-16T03:59:59.231183+00:00",
+    "lending_crosschain_aave_chains.json": "2026-11-16T03:50:57.367550+00:00",
+    "lending_crosschain_save_markets.json": "2026-11-16T03:59:06.337067+00:00",
+    "lending_crosschain_fluid.json": "2026-11-16T03:53:21.855820+00:00",
+    "lending_crosschain_rpc_1.json": "2026-11-16T03:59:59.195757+00:00",
+    "lending_crosschain_silo_borrow_page0.json": "2026-11-16T03:55:18.279195+00:00",
+    "lending_crosschain_rpc_42161.json": "2026-11-16T03:59:59.196329+00:00",
+    "lending_crosschain_rpc_10.json": "2026-11-16T03:59:59.196508+00:00",
+    "lending_crosschain_rpc_8453.json": "2026-11-16T03:59:59.196057+00:00",
+    "lending_crosschain_morpho_assets.json": "2026-11-16T03:51:57.580677+00:00",
+    "lending_crosschain_kamino_all_markets2.json": "2026-11-16T03:59:41.281933+00:00",
+    "lending_crosschain_morpho_schema.json": "2026-11-16T03:49:49.507176+00:00",
+    "lending_crosschain_llama_pools.json": "2026-11-16T03:49:48.313521+00:00",
+    "lending_crosschain_silo_borrow-opportunities.json": "2026-11-16T03:53:39.294511+00:00",
+    "lending_crosschain_jupiter_vaults.json": "2026-11-16T04:01:14.992642+00:00",
+    "lending_crosschain_kamino_docs.json": "2026-11-16T04:01:42.435085+00:00",
+    "lending_crosschain_morpho_markets.json": "2026-11-16T03:51:59.475666+00:00"
+  },
+  "unverified_gaps": [
+    "Marginfi API TLS request failed; no independent bank enumeration",
+    "Aave V4 and legacy Compound/Euler/Silo versions not exhaustively scanned",
+    "Unindexed permissionless vaults and arbitrary third-party bridges/wrappers may exist"
+  ]
+}

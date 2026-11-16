@@ -1,0 +1,13 @@
+protocol,chains,counted_unit,count,stusds_candidates,verification,source
+Morpho Blue,Ethereum;Base;Katana;HyperEVM;Arbitrum One;Polygon;Unichain;OP Mainnet;World Chain;Monad;Stable;Tempo Mainnet;Robinhood Chain;Arc;X Layer,"stUSDS markets, including dormant",5,5,all five independently verified on Ethereum,https://api.morpho.org/graphql
+Aave V3,Arbitrum;Avalanche;BSC;Base;Celo;Ethereum;Gnosis;Ink;Linea;Mantle;MegaETH;Metis;Monad;Optimism;Plasma;Polygon;Scroll;Soneium;Sonic;X Layer;zkSync,reserves in 24 API markets,317,0,API plus eight pool reserve lists on five chains,https://api.v3.aave.com/graphql
+SparkLend,Ethereum;Gnosis,reserves in two pools,29,0,all reserve lists independently read onchain,Spark address registry + eth_call
+Euler V2,1;56;130;143;999;8453;9745;42161;43114;59144,"indexed EVK vaults, all four visibility states",2514,1,one empty Ethereum wrapper; 905 Ethereum vaults reject direct and wrapped stUSDS borrowing,https://v3.euler.finance/v3/evk/vaults
+Fluid,1;42161;8453;9745;137;56,vaults,292,0,API registry only,https://api.fluid.instadapp.io/v2/{chainId}/vaults
+Compound V3,1;10;8453;42161,collateral entries in 18 Comets,135,0,all collateral lists independently read onchain,Compound pinned deployment registry + eth_call
+Curve Lend,arbitrum;ethereum;fraxtal;optimism;sonic,distinct controllers,105,0,API; all 64 Ethereum lending/mint controllers independently verified,https://prices.curve.finance/v1/lending/markets
+Curve crvUSD mint,ethereum,distinct controllers,9,0,API; all 64 Ethereum lending/mint controllers independently verified,https://prices.curve.finance/v1/crvusd/markets
+Silo app,avalanche;ethereum;injective;pharos;sonic;xdc,borrow routes in 21 displayed markets,23,0,current app registry; legacy/unlisted deployments not exhausted,https://app.silo.finance/api/borrow
+Kamino Lend,Solana,reserves in 52 registered markets,298,0,API registry only; no Solana RPC used,https://api.kamino.finance/v2/kamino-market
+Save/Solend,Solana,reserves in 209 returned markets,604,0,API registry only; no Solana RPC used,https://api.solend.fi/v1/markets/configs?scope=all&deployment=production
+Jupiter Lend,Solana,borrow vaults,88,0,API registry only; no Solana RPC used,https://lite-api.jup.ag/lend/v1/borrow/vaults
