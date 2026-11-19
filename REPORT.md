@@ -158,6 +158,25 @@ Sky reduced the launch cap from **$0.04 to $0.025 per SKY** and the required col
 
 The collateral test therefore allowed up to **0.0208333 USDS debt per SKY**. At the Ethereum Uniswap V2 SKY/USDS pool’s spot of **0.04666250 USDS per SKY**, that equated to **44.65% market-value LTV** or **223.98% collateralization**. Using the launch notice’s hypothetical **$0.06** price with today’s parameters gives **34.72% LTV** or **288% collateralization**, assuming $1 per USDS. These percentages describe a position at the collateral limit. At the observed block the market had **zero headroom for additional debt** under its debt ceiling, and the SKY liquidation auction circuit breaker was **3**, which disables automatic auctions. [Same-block contract reads and before-and-after governance evidence](data/live/sky-exit-2026-11-19/sky_sticky_oracle.json)
 
+### How S&P calculated Sky’s 2.1% risk-adjusted capital ratio
+
+On 17 September 2026, Sky had **$2.10 of eligible capital per $100 of risk-weighted exposure**, up from $0.40 in S&P’s July 2025 assessment. S&P’s formula is **100 × total adjusted capital ÷ risk-weighted assets**. The numerator represents resources available to absorb losses. For the denominator, S&P multiplies exposures by weights reflecting their risk under stress. Its general framework also accounts for market, operational and counterparty risk where applicable. [S&P’s October 2026 Sky rating action](https://spratings.spglobal.com/ratings/en/regulatory/article/-/view/type/HTML/id/3637232) · [May 2026 capital methodology](https://spratings.spglobal.com/ratings/en/regulatory/article/-/view/sourceId/101665104)
+
+In its earlier Sky assessment, S&P published the following weights. These illustrate the calculation using equal-sized exposures. The October 2026 update gives the revised ratio and portfolio composition, but omits the September asset-by-asset weights and a full reconciliation. [S&P’s August 2025 Sky asset table](https://spratings.spglobal.com/ratings/en/regulatory/article/-/view/sourceId/101638334)
+
+| Example asset | Published 2025 risk weight | Risk-weighted assets for $100m of exposure |
+|---|---:|---:|
+| Tokenized money-market funds backed by Treasury bills | 3% | $3m |
+| USDC in the peg stability module | 15% | $15m |
+| Crypto-backed loans | 75% | $75m |
+| Ethena USDe | 1,250% | $1.25bn |
+
+Sky reported about **$92m of reserves** against a governance target of **$150m**. S&P excluded treasury MKR and SKY because their value could fall during the same stress as the protocol. It also excluded junior capital held by individual Prime Agents because it is restricted to those agents. S&P attributed the higher ratio to a growing reserve and a larger share of lower-risk assets. USDC and tokenized Treasury money-market funds rose from 36% to about 50% of combined USDS and DAI supply. [S&P’s October 2026 assessment](https://spratings.spglobal.com/ratings/en/regulatory/article/-/view/type/HTML/id/3637232)
+
+**Illustrative reconstruction.** Using $92m as an approximation for eligible capital gives implied risk-weighted assets of **$92m ÷ 0.021 ≈ $4.38bn**. Dividing the same reserve by the reported **$9.5bn of outstanding USDS and DAI** gives **0.97%**, the unweighted reserve-to-supply ratio. The October release provides rounded figures and does not give an exact dollar total for risk-weighted assets. [Reported inputs](https://spratings.spglobal.com/ratings/en/regulatory/article/-/view/type/HTML/id/3637232)
+
+S&P assessed Sky’s consolidated creditworthiness. For a stUSDS holder, losses on SKY-backed debt can reduce the USDS value per share, and direct withdrawal depends on the vault’s unused funds. The 2.1% describes the protocol-wide capital measure. [Sky’s stUSDS risk disclosure](https://sky.money/stusds) · [Observed vault mechanics](reports/stusds_and_sky_during_withdrawal_shortages_2026-11-19.md#what-additional-risk-does-stusds-carry-over-susds)
+
 ## 6. How Sky sets rates, NAV accrual and the looping-market oracle
 
 Sky's SKY-backed borrowing and stUSDS supply rates are selected by a **governance-authorized off-chain model**, designed by BA Labs and submitted by a TechOps keeper. The published policy targets **90% utilization**, uses an approximately **24-hour time-weighted utilization measure**, and adapts rates upward during persistent excess utilization to encourage supply and repayment. Its complete selection algorithm is **closed source**. Public parameters and accepted rate changes can be audited, but the exact next rate cannot be independently reconstructed from an open on-chain formula. [Keeper launch disclosure](https://forum.skyeco.com/t/stusds-keeper-launch/28282)
