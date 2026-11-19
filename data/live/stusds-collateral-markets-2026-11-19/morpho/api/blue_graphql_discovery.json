@@ -1,0 +1,109 @@
+{
+  "url": "https://api.morpho.org/graphql",
+  "query": "query { markets(first:100,where:{collateralAssetAddress_in:[\"0x99CD4Ec3f88A45940936F469E4bB72A2A701EEB9\"]}) { items { marketId listed chain { id } loanAsset { address symbol decimals } collateralAsset { address symbol decimals } creationBlockNumber } } }",
+  "requested_at_utc": "2026-11-19T06:52:23.455047+00:00",
+  "received_at_utc": "2026-11-19T06:52:24.691547+00:00",
+  "status": 200,
+  "response": {
+    "data": {
+      "markets": {
+        "items": [
+          {
+            "marketId": "0xd570c19c0dc0fbe4ab7faf4a37c4150e1c141c8aada8ca3e1b4b6c1b712af93d",
+            "listed": true,
+            "chain": {
+              "id": 1
+            },
+            "loanAsset": {
+              "address": "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48",
+              "symbol": "USDC",
+              "decimals": 6
+            },
+            "collateralAsset": {
+              "address": "0x99CD4Ec3f88A45940936F469E4bB72A2A701EEB9",
+              "symbol": "stUSDS",
+              "decimals": 18
+            },
+            "creationBlockNumber": 24507853
+          },
+          {
+            "marketId": "0xccc12702b53f19835bd043f65c3317c886b44d5e747ce1da3ef502947a4314e6",
+            "listed": false,
+            "chain": {
+              "id": 1
+            },
+            "loanAsset": {
+              "address": "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48",
+              "symbol": "USDC",
+              "decimals": 6
+            },
+            "collateralAsset": {
+              "address": "0x99CD4Ec3f88A45940936F469E4bB72A2A701EEB9",
+              "symbol": "stUSDS",
+              "decimals": 18
+            },
+            "creationBlockNumber": 23952475
+          },
+          {
+            "marketId": "0x9a3d1baed83bc5c05739810350a7224617f41cd809a85f0db7aad0772ec968a5",
+            "listed": false,
+            "chain": {
+              "id": 1
+            },
+            "loanAsset": {
+              "address": "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48",
+              "symbol": "USDC",
+              "decimals": 6
+            },
+            "collateralAsset": {
+              "address": "0x99CD4Ec3f88A45940936F469E4bB72A2A701EEB9",
+              "symbol": "stUSDS",
+              "decimals": 18
+            },
+            "creationBlockNumber": 24226315
+          },
+          {
+            "marketId": "0x77e624dd9dd980810c2b804249e88f3598d9c7ec91f16aa5fbf6e3fdf6087f82",
+            "listed": true,
+            "chain": {
+              "id": 1
+            },
+            "loanAsset": {
+              "address": "0xdC035D45d973E3EC169d2276DDab16f1e407384F",
+              "symbol": "USDS",
+              "decimals": 18
+            },
+            "collateralAsset": {
+              "address": "0x99CD4Ec3f88A45940936F469E4bB72A2A701EEB9",
+              "symbol": "stUSDS",
+              "decimals": 18
+            },
+            "creationBlockNumber": 24284808
+          },
+          {
+            "marketId": "0x710f02caee4555b8ff75b7d48e5b52adc48898dc0c670b977fb1ea83bf4e7d8a",
+            "listed": true,
+            "chain": {
+              "id": 1
+            },
+            "loanAsset": {
+              "address": "0xdAC17F958D2ee523a2206206994597C13D831ec7",
+              "symbol": "USDT",
+              "decimals": 6
+            },
+            "collateralAsset": {
+              "address": "0x99CD4Ec3f88A45940936F469E4bB72A2A701EEB9",
+              "symbol": "stUSDS",
+              "decimals": 18
+            },
+            "creationBlockNumber": 24508208
+          }
+        ]
+      }
+    },
+    "extensions": {
+      "complexity": 14500,
+      "maximumComplexity": 1000000
+    }
+  }
+}

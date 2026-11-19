@@ -1,5 +1,7 @@
 # stUSDS lending venues beyond Ethereum Morpho
 
+**16 November 2026 snapshot.** The [19 November follow-up](stusds_collateral_lending_markets_2026-11-19.md) checks additional protocols and fixed-rate markets, and tests the cash that can be borrowed after the main USDC market was fully drawn.
+
 **No additional usable stUSDS-backed stablecoin borrowing venue was identified in the protocol registries and on-chain checks below.** The actionable markets remain the three funded Ethereum Morpho markets borrowing USDC, USDS or USDT. Moving to another chain did not reveal another verified financing source for this specific token.
 
 One additional Euler vault genuinely holds the right token as its underlying asset, but it is empty and unreviewed. None of the 905 indexed Ethereum Euler debt vaults checked on-chain permits borrowing against either that wrapper or stUSDS directly. It therefore adds no observed borrowing capacity.

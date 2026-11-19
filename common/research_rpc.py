@@ -19,6 +19,12 @@ NETWORKS = {
     'optimism': ('opt-mainnet', 10),
     'hyperevm': ('hyperliquid-mainnet', 999),
     'gnosis': ('gnosis-mainnet', 100),
+    'linea': ('linea-mainnet', 59144),
+    'mantle': ('mantle-mainnet', 5000),
+    'polygon': ('polygon-mainnet', 137),
+    'ronin': ('ronin-mainnet', 2020),
+    'scroll': ('scroll-mainnet', 534352),
+    'unichain': ('unichain-mainnet', 130),
 }
 READ_METHODS = frozenset({
     'eth_chainId', 'eth_blockNumber', 'eth_getBlockByNumber', 'eth_getBlockByHash',
