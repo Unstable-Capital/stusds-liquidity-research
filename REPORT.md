@@ -152,6 +152,12 @@ Across **366 daily observations**, the weakest market-price collateralization re
 
 [Borrower inventory and stress analysis](reports/sky_credit.md) · [One-year SKY market-depth plot](figures/sky_depth_1y.png) · [Sized collateral-sale quotes](data/processed/sky_depth_quotes.csv)
 
+### SKY sticky oracle update on 19 November 2026
+
+Sky reduced the launch cap from **$0.04 to $0.025 per SKY** and the required collateral ratio from **145% to 120%** in the same governance transaction on **15 December 2025 at 14:00:23 UTC**. The oracle uses the lower of the upstream SKY oracle price and the cap. At Ethereum block **26,447,928** on **19 November 2026 at 08:27:59 UTC**, the upstream oracle reported **$0.04840067** and the lending oracle applied **$0.025**. [Governance transaction](https://etherscan.io/tx/0x0e371cc8b68be74acd5a8dcbf39c50a1879248278bbc9dc2e33b2413d6ad601f) · [Verified oracle logic](https://github.com/sky-ecosystem/lockstake/blob/e389dc18fa21b5ae460714522a9f484d0b1b9f30/src/LockstakeCappedOsmWrapper.sol)
+
+The collateral test therefore allowed up to **0.0208333 USDS debt per SKY**. At the Ethereum Uniswap V2 SKY/USDS pool’s spot of **0.04666250 USDS per SKY**, that equated to **44.65% market-value LTV** or **223.98% collateralization**. Using the launch notice’s hypothetical **$0.06** price with today’s parameters gives **34.72% LTV** or **288% collateralization**, assuming $1 per USDS. These percentages describe a position at the collateral limit. At the observed block the market had **zero headroom for additional debt** under its debt ceiling, and the SKY liquidation auction circuit breaker was **3**, which disables automatic auctions. [Same-block contract reads and before-and-after governance evidence](data/live/sky-exit-2026-11-19/sky_sticky_oracle.json)
+
 ## 6. How Sky sets rates, NAV accrual and the looping-market oracle
 
 Sky's SKY-backed borrowing and stUSDS supply rates are selected by a **governance-authorized off-chain model**, designed by BA Labs and submitted by a TechOps keeper. The published policy targets **90% utilization**, uses an approximately **24-hour time-weighted utilization measure**, and adapts rates upward during persistent excess utilization to encourage supply and repayment. Its complete selection algorithm is **closed source**. Public parameters and accepted rate changes can be audited, but the exact next rate cannot be independently reconstructed from an open on-chain formula. [Keeper launch disclosure](https://forum.skyeco.com/t/stusds-keeper-launch/28282)
