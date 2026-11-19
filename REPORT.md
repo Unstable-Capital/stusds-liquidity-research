@@ -2,6 +2,8 @@
 
 **Decision memo · 16 November 2026**
 
+**Borrower concentration, 19 November 2026.** The rune.eth Safe publicly attributed to Rune Christensen accounted for **77.08m of 161.97m USDS** in accrued debt (47.59%). Its last draw of **1m USDS** occurred on 26 October. [Lifetime loan history, interest and Sky dashboard reconciliation](reports/sky_founder_loan_2026-11-19.md)
+
 **Lending update, 19 November 2026 at 06:57 UTC.** Only Ethereum Morpho Blue had meaningful verified cash for new loans against stUSDS. The USDS and USDT markets could fund about **$110,558** combined at par. The main USDC market was fully borrowed. Taking the entire USDS balance raised the immediate simulated borrow APY to **21.45%**, above stUSDS’s **19.74%**. [Market inventory, borrow tests and independent protocols](reports/stusds_collateral_lending_markets_2026-11-19.md)
 
 **Withdrawal-shortage update, 19 November 2026.** The latest six-day period below 100k USDS is the longest in the year. The main Curve pool lost 74% of its USDS reserve during the episode as swaps removed a net 1.015m USDS and LPs supplied a net 377k USDS. At 04:49 UTC a 100k-NAV stUSDS sale returned **96,715 USDS**, and 1m NAV returned **240,269 USDS**. The SKY/USDS collateral pool had similar 20% depth in earlier shortages and the current one. [Year of withdrawal conditions, Curve sales, SKY depth and USDS versus stUSDS](reports/stusds_and_sky_during_withdrawal_shortages_2026-11-19.md)

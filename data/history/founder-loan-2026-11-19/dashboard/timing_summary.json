@@ -1,0 +1,65 @@
+{
+  "observations": 452,
+  "completed_dates": 451,
+  "partial_current_dates": 1,
+  "exact_day_end_or_label_time_matches": 430,
+  "main_debt_timing_discrepancies": 22,
+  "all_discrepant_main_debts_verified_at_earlier_actual_blocks": true,
+  "all_exact_comparison_blocks_verified_with_adjacent_block_timestamps": true,
+  "past_non_eod_api_datetime_labels": [
+    {
+      "date": "2025-12-03",
+      "datetime": "2025-12-03T23:45:31.022226"
+    }
+  ],
+  "largest_absolute_discrepancy": {
+    "date": "2026-03-25",
+    "api_borrow_usds": "152354641.801615466619936048",
+    "exact_eod_borrow_usds": "152405932.290197553754403364875738766756849211420977311",
+    "api_minus_eod_usds": "-51290.488582087134467316875738766756849211420977311",
+    "last_matching_block": 24737980,
+    "last_matching_utc": "2026-03-25T23:54:11+00:00",
+    "first_omitted_state_change_block": 24737981,
+    "first_omitted_state_change_utc": "2026-03-25T23:54:23+00:00",
+    "seconds_from_first_omitted_change_to_midnight": 337,
+    "eod_missing_rate_effect_usds": "1290.488582087134467316123062537027405513174128328",
+    "eod_missing_normalized_debt_effect_at_eod_rate_usds": "50000.000000000000000001046930946631704182302379158",
+    "first_omitted_rate_effect_usds": "1290.488582087134467316123062537027405513174128328",
+    "first_omitted_normalized_debt_effect_usds": "50000.000000000000000001046930946631704182302379158",
+    "classification": "late normalized-debt change with any rate update",
+    "first_matching_block_within_bounded_scan": 24737649,
+    "first_match_is_scan_start": true,
+    "scan_first_block": 24737649,
+    "scan_last_block": 24738010
+  },
+  "discrepancy_types": {
+    "late stored-rate update only": 20,
+    "late normalized-debt change with any rate update": 2
+  },
+  "first_omitted_changes_clock_range": [
+    "23:44:35",
+    "23:59:59"
+  ],
+  "four_urn_series_discrepancy_counts": [
+    15,
+    15,
+    15,
+    15
+  ],
+  "four_urn_combined_discrepancy_count": 15,
+  "supply_asset_discrepancy_count": 1,
+  "fixed_234423_cutoff_control": {
+    "completed_dates": 451,
+    "mismatches": 35,
+    "conclusion": "A universal 23:44:23 snapshot cutoff does not fit the full history. Finality-aware ingestion or batch scheduling remains an unverified hypothesis."
+  },
+  "observed_explanation": "The 22 disputed values are valid stored debt states from earlier in the same evening. Their daily labels do not establish exact end-of-day synchronization.",
+  "backend_schedule": "Unknown. No claim of a fixed hourly batch, fixed timezone offset, or fixed finality lag.",
+  "scope": "Checks compare stored Vat debt. Pending interest after the most recent Jug drip is a separate valuation difference.",
+  "files": {
+    "all_dates": "all_dates_timing_comparison.csv",
+    "discrepancies": "late_day_discrepancy_details.csv",
+    "eod_evidence": "timing_eod_reads.json.gz",
+    "late_block_evidence": "timing_window_states.json.gz"
+  }
+}

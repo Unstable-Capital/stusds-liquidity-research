@@ -2,6 +2,8 @@
 
 **Read [REPORT.md](REPORT.md)** for the decision memo, one-year plots, longest withdrawal lockups, credit analysis, DEX execution sizes and leverage scenarios.
 
+**The founder-linked Sky loans.** The rune.eth Safe owed 77.08m USDS across four vaults on 19 November, including debt that originated in 2024. Its latest draw was 1m on 26 October. [Borrowing timeline, dashboard reconciliation and chart](reports/sky_founder_loan_2026-11-19.md)
+
 **Borrowing against stUSDS, 19 November.** At 06:57 UTC, Ethereum Morpho offered 89,854.87 USDS and 20,703.44 USDT. The main USDC market was fully drawn. [Other lending markets, tested loan sizes and rates](reports/stusds_collateral_lending_markets_2026-11-19.md)
 
 **What happened during stUSDS withdrawal shortages?** In earlier sub-100k periods, all 290 observed 100k-NAV main Curve sales cleared 99% of NAV. During the six-day November shortage, 79 of 145 cleared it. At 04:49 UTC on 19 November the same trade returned 96,715 USDS. The report compares SKY collateral depth, attributes changes in pool reserves, and traces what USDS and stUSDS holders own. [Shortage history, token mechanics and charts](reports/stusds_and_sky_during_withdrawal_shortages_2026-11-19.md)
