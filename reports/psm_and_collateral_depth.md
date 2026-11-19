@@ -16,6 +16,24 @@ The series contains **793 UTC daily closes starting 17 September 2024 and one pa
 
 Curve's pool has its own inventory and a size-dependent exchange rate. Some aggregator routes, including Uniswap routes that use the LitePSM hook, draw from Sky's existing pocket. Spark also operates PSM3 pools serving USDC on other networks. The chart covers native Ethereum protocol redemption. [Sky's Uniswap routing explanation](https://sky.money/blog/what-is-the-peg-stability-module) · [Spark PSM3 deployments](https://docs.spark.finance/dev/savings/spark-psm)
 
+## Redeeming sUSDS and stUSDS into USDS
+
+The two Ethereum vaults hold USDS at separate addresses. Each burns shares and pays the holder in USDS. Both can bring accrued yield into their own balance through Sky's core ledger and the same USDS issuance adapter, `UsdsJoin`. The USDC pocket comes into play if the holder then swaps USDS for USDC. [sUSDS contract](https://github.com/sky-ecosystem/sdai/blob/dfc7f41cb7599afcb0f0eb1ddaadbf9dd4015dce/src/SUsds.sol) · [stUSDS contract](https://github.com/sky-ecosystem/stusds/blob/486bfe342c01afab7387a920dfcd7eeaaf91f4b7/src/StUsds.sol)
+
+| Ethereum route | What determines the output available | 19 November 2026 at 08:48:23 UTC |
+|---|---|---:|
+| sUSDS → USDS | A holder's full share balance at the accrued exchange rate. Across all holders this is `sUSDS.totalAssets()`. | 3,689,794,047 USDS |
+| stUSDS → USDS | Accrued vault assets less accrued SKY-backed loan debt and auction principal, floored at zero. Each holder is also limited to the value of their shares. | 0 USDS |
+| USDS → USDC | Transferable USDC in the shared LitePSM pocket, at the configured outbound fee. | 2,537,246,176 USDC at par |
+
+At this block the stUSDS vault physically held 161,962,873 USDS. Its accrued share value was 161,964,949 USDS, outstanding loan debt was 161,964,982 USDS, and auction principal was zero. The vault therefore rejected a one-share redemption even though `previewRedeem` quoted 1.086786 USDS. At the same block, a read-only redemption of one sUSDS paid 1.116864 USDS, and a full-balance redemption by the same address paid 57,318,522 USDS. The global vault totals and the USDC pocket measure consecutive steps in a holder’s exit. [Same-block Ethereum reads and replayable redemptions](../data/history/psm-usdc-redemption/vaults_snapshot.json)
+
+![Daily sUSDS and stUSDS redemption capacity compared with the USDC pocket and stUSDS share value](../figures/susds_stusds_redemption_history.png)
+
+The comparison uses all 794 blocks from the USDC study, ending at 07:44 UTC. The table above uses a subsequent finalized block. stUSDS observations begin with its first deposit on 6 October 2025. For the other dates that column is blank. The CSV gives observed wallet balances, accrued yield, withdrawal capacity, debt and APYs. For a particular holder, `maxWithdraw(owner)` gives USDS units and `maxRedeem(owner)` gives eligible shares. [Daily vault CSV](../data/history/psm-usdc-redemption/vaults_daily.csv) · [First stUSDS deposit](https://etherscan.io/tx/0xb7c422178e9f0159454464fb7e7da48987819f4cc0fe72538b3923f01dae715f)
+
+**The SKY loan and stUSDS supply rates are variable.** A governance-authorized keeper applies BA Labs' off-chain model to utilization and submits the two rates on-chain. At the table's block, the model used a 24-hour average and a 90% utilization target. The setter enforced a 16-hour minimum interval and a five-percentage-point maximum step per rate. On 18 November at 20:28 UTC the keeper set the SKY-backed USDS borrowing APY to 20.09% and the stUSDS supply APY to 19.74%. The separate sUSDS savings rate was 3.80%. The model's full formula is unpublished. [Keeper design](https://forum.skyeco.com/t/stusds-keeper-launch/28282) · [November policy update](https://forum.skyeco.com/t/stusds-keeper-meta-parameters-configuration/28284/8) · [Executed rate update](https://etherscan.io/tx/0x23dc399f02280df79c03d467d1e6518dac6c582a777a9b7cf6f0437aa388973e)
+
 ## 16 November 2026 snapshot
 
 The stUSDS withdrawal bottleneck is separate from the USDS-to-USDC conversion facility. At Ethereum block **26,424,638 (2026-11-16 02:37:11 UTC)**, LitePSM holds **2,667,289,991 USDC** in its pocket and **790,036,257 DAI** in its conversion buffer. Both swap directions are enabled and both fees are zero. These balances are sufficient for the user's contemplated stablecoin conversion sizes at this snapshot, subject to intervening transactions. They do **not** give stUSDS holders an unconditional claim on PSM cash.
@@ -71,5 +89,7 @@ The practical inference is narrower: **current marked SKY collateral value canno
 ## Reproduction
 
 Run `.venv/bin/python scripts/psm_usdc_redemption_history.py --end-block 26447711` for the daily Ethereum redemption series and its pocket-transfer checks. The last date uses the stated finalized block. Earlier dates use the last block before midnight UTC.
+
+Run `.venv/bin/python scripts/savings_redemption_history.py --check-block 26448030` to compare both vaults on the same block grid and reproduce the additional finalized redemption checks.
 
 Run `scripts/psm_reserves.py` and `scripts/sky_depth.py` for the 30-day snapshot. Use `--suffix _1y` for annual data; `scripts/sky_depth.py --suffix _1y --skip-live` reuses only pinned historical RPC data and avoids refreshing live quotes. The annual scripts use `data/blocks_1y.csv` and `data/snapshot_1y.json`. Raw results, ABI signatures, metadata and public API responses are retained in `data/raw/psm_*` and `data/raw/sky_depth_*`; no RPC credentials are stored.
