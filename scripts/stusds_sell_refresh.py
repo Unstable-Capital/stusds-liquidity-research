@@ -113,6 +113,20 @@ def render(out):
             values.append(value)
         gap=f"{(D(k['quoted_usdc'])/D(v['quoted_usdc'])-1)*100:.4f}%" if k['accepted'] and v['accepted'] else '—'
         lines.append(f"| {shares:,} | {D(k['nav_notional_usds']):,.2f} | {values[0]} | {values[1]} | {gap} |")
+    nav_lines=['| Actual stUSDS sold | Sky NAV value, USDS | Kyber USDC received | Kyber USDC/stUSDS | Below NAV | Shortfall versus NAV, at stablecoin parity |',
+               '|---:|---:|---:|---:|---:|---:|']
+    nav_rows=[]
+    for shares in SIZES:
+        k=pairs[('kyberswap',shares)]
+        if k['quoted_usdc'] is None:continue
+        value=D(k['nav_notional_usds']);cash=D(k['quoted_usdc']);discount=(1-cash/value)*100
+        nav_rows.append(dict(stusds_input=shares,nav_value_usds=str(value),kyber_quote_usdc=str(cash),
+                             kyber_price_usdc_per_stusds=str(cash/shares),discount_to_nav_pct=str(discount),
+                             nav_shortfall_usds_assuming_stablecoin_parity=str(value-cash),accepted=k['accepted']))
+        nav_lines.append(f"| {shares:,} | {value:,.2f} | {cash:,.2f} | {cash/shares:.6f} | {discount:.4f}% | {value-cash:,.2f} |")
+    save(out/'kyber_nav_comparison.json',nav_rows)
+    with (out/'kyber_nav_comparison.csv').open('w',newline='') as f:
+        writer=csv.DictWriter(f,fieldnames=list(nav_rows[0]));writer.writeheader();writer.writerows(nav_rows)
     exe=[]
     for path in sorted((out/'execution').glob('*_simulation.json')):
         obj=json.loads(path.read_text());meta=obj['metadata'];decoded=obj.get('decoded')
@@ -160,6 +174,16 @@ Outputs include the fees charged in the quoted route and exclude Ethereum gas. *
 
 ![stUSDS sale prices by size](../figures/{out.name}/sell_price.png)
 
+## Kyber's sale quote versus Sky NAV / nominal redemption value
+
+The benchmark is **{nav:.18f} USDS per stUSDS**, from the stUSDS vault at the stated block. Assuming the observed USDS/USDC PSM parity, the haircut is `1 − quoted USDC / (stUSDS shares × NAV)`. It includes route fees and execution price impact, but excludes gas. This is different from Kyber's percentage advantage over ParaSwap.
+
+{chr(10).join(nav_lines)}
+
+For **175,000 stUSDS**, nominal Sky NAV is **{D(pairs[('kyberswap',175000)]['nav_notional_usds']):,.2f} USDS**, while Kyber quotes **{D(pairs[('kyberswap',175000)]['quoted_usdc']):,.2f} USDC**: **{D(pairs[('kyberswap',175000)]['discount_to_nav_pct']):.4f}% below NAV**. The better router quote does not remove the discount to Sky's accounting value. NAV is denominated in USDS, not dollars; a stablecoin depeg would change the dollar comparison.
+
+**Nominal redemption value is not available cash.** The funded holder's primary withdrawal capacity is zero at this snapshot. `previewRedeem` or `convertToAssets` reports the conversion value but does not override `maxWithdraw`/`maxRedeem`. [Machine-readable NAV comparison](../{relative}/kyber_nav_comparison.csv).
+
 ## Why Kyber can return more USDC
 
 In the captured routes, ParaSwap primarily sells through the main stUSDS/USDS Curve pool and converts USDS to USDC through the PSM. Kyber adds signed limit-order liquidity, including direct USDC orders and orders into scrvUSD that subsequently convert through other contracts/pools. These additional bids reduce the amount that must be sold into Curve's limited USDS inventory.
@@ -172,6 +196,20 @@ The scrvUSD vault redemption in a route is a conversion of a different intermedi
 
 The prior paired audit found that ParaSwap's anonymous partner fee is **0.01%, or 1bp**; that is much smaller than the large sell-output differences. The present full-router simulations below test whether fresh Kyber routes actually deliver their higher quoted USDC amounts.
 
+## What the limit orders are, and whether this is RFQ
+
+A maker commits to an exchange rate and maximum amount by signing an order. Kyber keeps the order in an off-chain order book; a taker can fill it through a smart contract. The maker's assets remain in the maker wallet until settlement, so an advertised order is conditional on sufficient balance, approval and order validity. [Kyber's off-chain relay and on-chain settlement documentation](https://docs.kyberswap.com/developer-guide/start-here/foundational-solutions/off-chain-relay.md).
+
+The captured route calls the liquidity source **`kyberswap-limit-order-v2`**, settling through **DSLOProtocol at `0xcab2FA2eeab7065B45CBcF6E3936dDE2506b4f6C` on Ethereum**. This address matches Kyber's [official deployment list](https://docs.kyberswap.com/developer-guide/limit-order-api/contracts-and-addresses.md). The aggregator combines those order fills with Curve and downstream conversions in one Ethereum transaction. There is no centralized-exchange deposit or withdrawal in this path.
+
+The relevant distinction is how the price is obtained. A standing limit order already specifies its rate and amount; an RFQ system asks a market maker for a quote in response to a trade request. RFQ can also use signed messages and on-chain settlement, so an off-chain signature alone does not distinguish them. The recorded Kyber legs identify existing limit orders, with the same order hashes reused across sizes and quote times. That evidence supports **standing limit-order liquidity**, rather than a newly priced RFQ for each request. [RFQ mechanism described by 0x](https://docs.0x.org/evm/0x-swap-api/introduction).
+
+In the November 19 follow-up, both selected orders were also found in Kyber's public order-book API at **03:10 UTC**, with exactly the same order hashes and no restriction to a named taker. The direct-USDC order **50037667** offers **50,000 USDC for 49,000 stUSDS before fees**. The 175,000-share route fills **41,907.129970 stUSDS** of that order for **42,762.377520 USDC gross**, less **128.287133 USDC of order fee**, delivering **42,634.090387 USDC** from that leg. Order **50679834** supplies the scrvUSD leg. Both are from the same maker address, so their liquidity is concentrated in one counterparty's available balances and approvals. [Selected orders, public-book matches and fee calculations](../{relative}/limit_order_explanation/selected_orders.json).
+
+Kyber additionally requires a **short-lived operator co-signature** to authorize a fill. Its API documentation advises obtaining that signature immediately before building the transaction. Thus an order's long maker expiry is not the only freshness constraint. A second signature can expire earlier; this is a relevant possible cause of aged-calldata failure, although the earlier generic revert was not conclusively localized. This execution authorization does not by itself turn the standing price into an RFQ. [Kyber fill flow and co-signature requirement](https://docs.kyberswap.com/developer-guide/limit-order-api/how-to-guides/fill-a-limit-order.md).
+
+The two selected limit-order fills in the 175,000-share quote charge **30 basis points (0.30%) of their gross maker-token output**, already deducted in the quoted hop output. This is a liquidity-source fee, separate from the aggregator's empty `extraFee` field and from ParaSwap's 1bp partner fee. It should not be charged again when using the final received-USDC figures. [Kyber limit-order fees](https://docs.kyberswap.com/developer-guide/limit-order-api/fee-structure.md).
+
 ## Full-router execution checks
 
 {chr(10).join(exelines)}
@@ -183,6 +221,8 @@ The largest absolute difference between quoted and simulated actual output among
 Earlier saved Kyber sell calldata stopped executing as the chain advanced, while refreshed quotes and rebuilt calldata succeeded. The nested cause was not established. Consequently, a higher displayed quote should be treated as usable only after a fresh quote, build and simulation; a stored successful simulation is evidence for its recorded block.
 
 [Raw quotes and exact input/output CSV](../{relative}/sell_quotes.csv) · [All simulation results](../{relative}/execution_summary.json) · [Snapshot](../{relative}/snapshot.json) · [Full earlier router audit and route diagnostics](router_quote_audit_2026-11-19.md) · [Execution methodology](router_execution_audit.md)
+
+[Ten-size on-chain redemption-preview checks](../{relative}/limit_order_explanation/redemption_checks.json) · [Limit-order and NAV validation](../{relative}/limit_order_explanation/validation.json) · [Official-documentation provenance](../{relative}/limit_order_explanation/source_manifest.json)
 
 Reproduce the saved report with `.venv/bin/python scripts/stusds_sell_refresh.py --out {relative} --render-only`. Original quotes and simulation requests/responses are retained beside the CSV. This refresh does not alter the one-year historical study.
 '''
