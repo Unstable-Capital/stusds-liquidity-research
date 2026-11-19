@@ -2,6 +2,8 @@
 
 **Read [REPORT.md](REPORT.md)** for the decision memo, one-year plots, longest withdrawal lockups, credit analysis, DEX execution sizes and leverage scenarios.
 
+**Why stUSDS utilization hit 100%.** Suppliers redeemed a net 21.85m USDS on 29–30 October and 17.15m on 9–10 November. No new loans were drawn during either wave. [Withdrawal attribution, recovery timeline and chart](reports/stusds_utilization_spikes_2026-11-19.md)
+
 **The founder-linked Sky loans.** The rune.eth Safe owed 77.08m USDS across four vaults on 19 November, including debt that originated in 2024. Its latest draw was 1m on 26 October. [Borrowing timeline, dashboard reconciliation and chart](reports/sky_founder_loan_2026-11-19.md)
 
 **Borrowing against stUSDS, 19 November.** At 06:57 UTC, Ethereum Morpho offered 89,854.87 USDS and 20,703.44 USDT. The main USDC market was fully drawn. [Other lending markets, tested loan sizes and rates](reports/stusds_collateral_lending_markets_2026-11-19.md)
