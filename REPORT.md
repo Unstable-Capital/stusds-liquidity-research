@@ -2,7 +2,9 @@
 
 **Decision memo · 16 November 2026**
 
-**Latest sale update, 19 November 2026 around 02:59 UTC:** [stUSDS → USDC size tables, plot and fresh router simulations](reports/stusds_to_usdc_2026-11-19.md). Selling **175,000 actual stUSDS shares** quotes **181,534.88 USDC through Kyber versus 164,889.82 through ParaSwap**, a **10.09% difference** supported by same-block execution simulations. Kyber accesses additional limit-order liquidity. The [earlier two-direction audit](reports/router_quote_audit_2026-11-19.md) and [16 November live check](reports/live_discount_2026-11-16T072136Z.md) retain their own timestamps. The annual analysis below retains its original cutoff.
+**Latest decision update, 19 November 2026 at 03:32–03:45 UTC.** A $200m SKY position could sell about **1.82%** of its tokens within a 20% marginal price decline across the measured Ethereum routes and 27 spot books. Selling the whole $200m in one stress scenario yielded **$7.41m**. For stUSDS itself, 175,061 shares cost 188,283 USDC to buy and returned 182,366 USDC to sell in independent same-block simulations. The holder's direct redemption limit was zero. [Full SKY depth table, loan coverage, stUSDS simulations and plots](reports/sky_exit_depth_2026-11-19.md)
+
+**Earlier router comparison, 19 November around 02:59 UTC.** Selling 175,000 stUSDS returned 181,534.88 USDC through Kyber versus 164,889.82 through ParaSwap, a 10.09% difference. Both routes passed full-router simulation. [Router sale study](reports/stusds_to_usdc_2026-11-19.md) · [Earlier two-direction audit](reports/router_quote_audit_2026-11-19.md) · [16 November live check](reports/live_discount_2026-11-16T072136Z.md)
 
 **Research window:** 16 November 2025–16 November 2026, with hourly observations and additional block-by-block withdrawal checks.
 

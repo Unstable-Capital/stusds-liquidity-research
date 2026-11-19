@@ -1,0 +1,546 @@
+{
+  "provider": "velora",
+  "output_symbol": "USDC",
+  "input_token": "0x56072c95faa701256059aa122697b133aded9279",
+  "output_token": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+  "input_raw": "20493903063838508043856",
+  "output_decimals": 6,
+  "url": "https://api.paraswap.io/prices",
+  "params": {
+    "srcToken": "0x56072c95faa701256059aa122697b133aded9279",
+    "destToken": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+    "srcDecimals": 18,
+    "destDecimals": 6,
+    "amount": "20493903063838508043856",
+    "side": "SELL",
+    "network": 1,
+    "version": "6.2"
+  },
+  "controlled_wider_impact_guard": false,
+  "attempts": [
+    {
+      "started_at_utc": "2026-11-19T03:36:00.694959+00:00",
+      "received_at_utc": "2026-11-19T03:36:02.043746+00:00",
+      "http_status": 200,
+      "response": {
+        "priceRoute": {
+          "blockNumber": 26446475,
+          "network": 1,
+          "srcToken": "0x56072c95faa701256059aa122697b133aded9279",
+          "srcDecimals": 18,
+          "srcAmount": "20493903063838508043856",
+          "destToken": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+          "destDecimals": 6,
+          "destAmount": "1001379325",
+          "bestRoute": [
+            {
+              "percent": 20,
+              "swaps": [
+                {
+                  "srcToken": "0x56072c95faa701256059aa122697b133aded9279",
+                  "srcDecimals": 18,
+                  "destToken": "0x7fc66500c84a76ad7e9c93437bfc5ac33e2ddae9",
+                  "destDecimals": 18,
+                  "swapExchanges": [
+                    {
+                      "exchange": "uniswapv3",
+                      "srcAmount": "4098780612767701608771",
+                      "destAmount": "1829682218207960249",
+                      "percent": 100,
+                      "poolAddresses": [
+                        "0xf1cc73197824e2bf8d945627934e65495ebc52c8"
+                      ],
+                      "poolIdentifiers": [
+                        "uniswapv3_0xf1cc73197824e2bf8d945627934e65495ebc52c8"
+                      ],
+                      "targetExchange": "0xe592427a0aece92de3edee1f18e0157c05861564",
+                      "data": {
+                        "apiGo": true,
+                        "blockNumber": 26446461,
+                        "source": "L2",
+                        "path": [
+                          {
+                            "tokenIn": "0x56072c95faa701256059aa122697b133aded9279",
+                            "tokenOut": "0x7fc66500c84a76ad7e9c93437bfc5ac33e2ddae9",
+                            "fee": "3000",
+                            "currentFee": "3000"
+                          }
+                        ],
+                        "gasUSD": "0.015103"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "srcToken": "0x7fc66500c84a76ad7e9c93437bfc5ac33e2ddae9",
+                  "srcDecimals": 18,
+                  "destToken": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+                  "destDecimals": 6,
+                  "swapExchanges": [
+                    {
+                      "exchange": "metric-v1",
+                      "srcAmount": "1829682218207960249",
+                      "destAmount": "200309888",
+                      "percent": 100,
+                      "poolAddresses": [
+                        "0xb983153f242aed756ba7b6f03536a6fbab31779a"
+                      ],
+                      "poolIdentifiers": [
+                        "metric-v1_0xb983153f242aed756ba7b6f03536a6fbab31779a"
+                      ],
+                      "targetExchange": "0x3c6c4fc94f1493b9d76c5e4c4cdedb444d3cc0a2",
+                      "data": {
+                        "apiGo": true,
+                        "blockNumber": 0,
+                        "source": "L1",
+                        "onchainToken0": "0x7fc66500c84a76ad7e9c93437bfc5ac33e2ddae9",
+                        "onchainToken1": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+                        "pool": "0xb983153f242aed756ba7b6f03536a6fbab31779a",
+                        "zeroForOne": true,
+                        "gasUSD": "0.034342"
+                      },
+                      "fallback": {
+                        "exchange": "uniswapv4",
+                        "srcAmount": "1829682218207960249",
+                        "destAmount": "199344065",
+                        "percent": 100,
+                        "poolAddresses": [
+                          "0x5d059911b0fe3f9f72c701772cb7826f32fad07a0fccbf0c90d899b6bb407710"
+                        ],
+                        "poolIdentifiers": [
+                          "uniswapv4_0x5d059911b0fe3f9f72c701772cb7826f32fad07a0fccbf0c90d899b6bb407710"
+                        ],
+                        "targetExchange": "0x66a9893cc07d91d95644aedd05d03f95e1dba8af",
+                        "data": {
+                          "apiGo": true,
+                          "blockNumber": 26446474,
+                          "source": "L1",
+                          "path": [
+                            {
+                              "pool": {
+                                "id": "0x5d059911b0fe3f9f72c701772cb7826f32fad07a0fccbf0c90d899b6bb407710",
+                                "key": {
+                                  "currency0": "0x7fc66500c84a76ad7e9c93437bfc5ac33e2ddae9",
+                                  "currency1": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+                                  "fee": "2500",
+                                  "tickSpacing": 50,
+                                  "hooks": "0x0000000000000000000000000000000000000000"
+                                }
+                              },
+                              "tokenIn": "0x7fc66500c84a76ad7e9c93437bfc5ac33e2ddae9",
+                              "tokenOut": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+                              "zeroForOne": true
+                            }
+                          ]
+                        }
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "percent": 80,
+              "swaps": [
+                {
+                  "srcToken": "0x56072c95faa701256059aa122697b133aded9279",
+                  "srcDecimals": 18,
+                  "destToken": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+                  "destDecimals": 18,
+                  "swapExchanges": [
+                    {
+                      "exchange": "uniswapv3",
+                      "srcAmount": "11476585715749564504559",
+                      "destAmount": "314789861323473055",
+                      "percent": 70,
+                      "poolAddresses": [
+                        "0x764510ab1d39cf300e7abe8f5b8977d18f290628"
+                      ],
+                      "poolIdentifiers": [
+                        "uniswapv3_0x764510ab1d39cf300e7abe8f5b8977d18f290628"
+                      ],
+                      "targetExchange": "0xe592427a0aece92de3edee1f18e0157c05861564",
+                      "data": {
+                        "apiGo": true,
+                        "blockNumber": 26446467,
+                        "source": "L2",
+                        "path": [
+                          {
+                            "tokenIn": "0x56072c95faa701256059aa122697b133aded9279",
+                            "tokenOut": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+                            "fee": "3000",
+                            "currentFee": "3000"
+                          }
+                        ],
+                        "gasUSD": "0.015103"
+                      }
+                    },
+                    {
+                      "exchange": "uniswapv4",
+                      "srcAmount": "4918536735321241930526",
+                      "destAmount": "134959861930831887",
+                      "percent": 30,
+                      "poolAddresses": [
+                        "0xd218ab0acf68208883aad66173f721948a7436811a3e3805dad06140d257894e"
+                      ],
+                      "poolIdentifiers": [
+                        "uniswapv4_0xd218ab0acf68208883aad66173f721948a7436811a3e3805dad06140d257894e"
+                      ],
+                      "targetExchange": "0x66a9893cc07d91d95644aedd05d03f95e1dba8af",
+                      "data": {
+                        "apiGo": true,
+                        "blockNumber": 26446455,
+                        "source": "L2",
+                        "path": [
+                          {
+                            "pool": {
+                              "id": "0xd218ab0acf68208883aad66173f721948a7436811a3e3805dad06140d257894e",
+                              "key": {
+                                "currency0": "0x0000000000000000000000000000000000000000",
+                                "currency1": "0x56072c95faa701256059aa122697b133aded9279",
+                                "fee": "3000",
+                                "tickSpacing": 60,
+                                "hooks": "0x0000000000000000000000000000000000000000"
+                              }
+                            },
+                            "tokenIn": "0x56072c95faa701256059aa122697b133aded9279",
+                            "tokenOut": "0x0000000000000000000000000000000000000000",
+                            "zeroForOne": false
+                          }
+                        ],
+                        "gasUSD": "0.016002"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "srcToken": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+                  "srcDecimals": 18,
+                  "destToken": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+                  "destDecimals": 6,
+                  "swapExchanges": [
+                    {
+                      "exchange": "uniswapv3",
+                      "srcAmount": "449749723254304942",
+                      "destAmount": "801069437",
+                      "percent": 100,
+                      "poolAddresses": [
+                        "0xe0554a476a092703abdb3ef35c80e0d76d32939f"
+                      ],
+                      "poolIdentifiers": [
+                        "uniswapv3_0xe0554a476a092703abdb3ef35c80e0d76d32939f"
+                      ],
+                      "targetExchange": "0xe592427a0aece92de3edee1f18e0157c05861564",
+                      "data": {
+                        "apiGo": true,
+                        "blockNumber": 26446474,
+                        "source": "L1",
+                        "path": [
+                          {
+                            "tokenIn": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+                            "tokenOut": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+                            "fee": "100",
+                            "currentFee": "100"
+                          }
+                        ],
+                        "gasUSD": "0.015103"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "gasCostUSD": "0.117261",
+          "gasCost": "652170",
+          "side": "SELL",
+          "version": "6.2",
+          "contractAddress": "0x6a000f20005980200259b80c5102003040001068",
+          "tokenTransferProxy": "0x6a000f20005980200259b80c5102003040001068",
+          "contractMethod": "swapExactAmountIn",
+          "partnerFee": 0.01,
+          "srcUSD": "1000.8845168562",
+          "destUSD": "1001.0028063738",
+          "destAmountAfterFee": "1001279187",
+          "partner": "anon",
+          "maxImpactReached": false,
+          "hmac": "56326dc4cfcb45689843b4dd9a1784994806c193"
+        }
+      },
+      "response_headers": {
+        "Date": "Thu, 19 Nov 2026 03:36:01 GMT",
+        "Content-Type": "application/json; charset=utf-8",
+        "Transfer-Encoding": "chunked",
+        "Connection": "keep-alive",
+        "Access-Control-Allow-Origin": "*",
+        "X-Request-ID": "91bf28cf-f52d-4933-bbeb-8bab5ba79de1",
+        "X-Handler-ID": "922b2b1d3dc7455fad8ef62623a4737f-4014204335",
+        "Cache-Control": "public, max-age=4",
+        "ETag": "W/\"14cb-MQ/GuXqhf0/Me54F4yr6ppcen24\"",
+        "Vary": "Accept-Encoding",
+        "Content-Encoding": "gzip"
+      }
+    }
+  ],
+  "started_at_utc": "2026-11-19T03:36:00.694959+00:00",
+  "received_at_utc": "2026-11-19T03:36:02.043746+00:00",
+  "http_status": 200,
+  "response": {
+    "priceRoute": {
+      "blockNumber": 26446475,
+      "network": 1,
+      "srcToken": "0x56072c95faa701256059aa122697b133aded9279",
+      "srcDecimals": 18,
+      "srcAmount": "20493903063838508043856",
+      "destToken": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+      "destDecimals": 6,
+      "destAmount": "1001379325",
+      "bestRoute": [
+        {
+          "percent": 20,
+          "swaps": [
+            {
+              "srcToken": "0x56072c95faa701256059aa122697b133aded9279",
+              "srcDecimals": 18,
+              "destToken": "0x7fc66500c84a76ad7e9c93437bfc5ac33e2ddae9",
+              "destDecimals": 18,
+              "swapExchanges": [
+                {
+                  "exchange": "uniswapv3",
+                  "srcAmount": "4098780612767701608771",
+                  "destAmount": "1829682218207960249",
+                  "percent": 100,
+                  "poolAddresses": [
+                    "0xf1cc73197824e2bf8d945627934e65495ebc52c8"
+                  ],
+                  "poolIdentifiers": [
+                    "uniswapv3_0xf1cc73197824e2bf8d945627934e65495ebc52c8"
+                  ],
+                  "targetExchange": "0xe592427a0aece92de3edee1f18e0157c05861564",
+                  "data": {
+                    "apiGo": true,
+                    "blockNumber": 26446461,
+                    "source": "L2",
+                    "path": [
+                      {
+                        "tokenIn": "0x56072c95faa701256059aa122697b133aded9279",
+                        "tokenOut": "0x7fc66500c84a76ad7e9c93437bfc5ac33e2ddae9",
+                        "fee": "3000",
+                        "currentFee": "3000"
+                      }
+                    ],
+                    "gasUSD": "0.015103"
+                  }
+                }
+              ]
+            },
+            {
+              "srcToken": "0x7fc66500c84a76ad7e9c93437bfc5ac33e2ddae9",
+              "srcDecimals": 18,
+              "destToken": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+              "destDecimals": 6,
+              "swapExchanges": [
+                {
+                  "exchange": "metric-v1",
+                  "srcAmount": "1829682218207960249",
+                  "destAmount": "200309888",
+                  "percent": 100,
+                  "poolAddresses": [
+                    "0xb983153f242aed756ba7b6f03536a6fbab31779a"
+                  ],
+                  "poolIdentifiers": [
+                    "metric-v1_0xb983153f242aed756ba7b6f03536a6fbab31779a"
+                  ],
+                  "targetExchange": "0x3c6c4fc94f1493b9d76c5e4c4cdedb444d3cc0a2",
+                  "data": {
+                    "apiGo": true,
+                    "blockNumber": 0,
+                    "source": "L1",
+                    "onchainToken0": "0x7fc66500c84a76ad7e9c93437bfc5ac33e2ddae9",
+                    "onchainToken1": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+                    "pool": "0xb983153f242aed756ba7b6f03536a6fbab31779a",
+                    "zeroForOne": true,
+                    "gasUSD": "0.034342"
+                  },
+                  "fallback": {
+                    "exchange": "uniswapv4",
+                    "srcAmount": "1829682218207960249",
+                    "destAmount": "199344065",
+                    "percent": 100,
+                    "poolAddresses": [
+                      "0x5d059911b0fe3f9f72c701772cb7826f32fad07a0fccbf0c90d899b6bb407710"
+                    ],
+                    "poolIdentifiers": [
+                      "uniswapv4_0x5d059911b0fe3f9f72c701772cb7826f32fad07a0fccbf0c90d899b6bb407710"
+                    ],
+                    "targetExchange": "0x66a9893cc07d91d95644aedd05d03f95e1dba8af",
+                    "data": {
+                      "apiGo": true,
+                      "blockNumber": 26446474,
+                      "source": "L1",
+                      "path": [
+                        {
+                          "pool": {
+                            "id": "0x5d059911b0fe3f9f72c701772cb7826f32fad07a0fccbf0c90d899b6bb407710",
+                            "key": {
+                              "currency0": "0x7fc66500c84a76ad7e9c93437bfc5ac33e2ddae9",
+                              "currency1": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+                              "fee": "2500",
+                              "tickSpacing": 50,
+                              "hooks": "0x0000000000000000000000000000000000000000"
+                            }
+                          },
+                          "tokenIn": "0x7fc66500c84a76ad7e9c93437bfc5ac33e2ddae9",
+                          "tokenOut": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+                          "zeroForOne": true
+                        }
+                      ]
+                    }
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "percent": 80,
+          "swaps": [
+            {
+              "srcToken": "0x56072c95faa701256059aa122697b133aded9279",
+              "srcDecimals": 18,
+              "destToken": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+              "destDecimals": 18,
+              "swapExchanges": [
+                {
+                  "exchange": "uniswapv3",
+                  "srcAmount": "11476585715749564504559",
+                  "destAmount": "314789861323473055",
+                  "percent": 70,
+                  "poolAddresses": [
+                    "0x764510ab1d39cf300e7abe8f5b8977d18f290628"
+                  ],
+                  "poolIdentifiers": [
+                    "uniswapv3_0x764510ab1d39cf300e7abe8f5b8977d18f290628"
+                  ],
+                  "targetExchange": "0xe592427a0aece92de3edee1f18e0157c05861564",
+                  "data": {
+                    "apiGo": true,
+                    "blockNumber": 26446467,
+                    "source": "L2",
+                    "path": [
+                      {
+                        "tokenIn": "0x56072c95faa701256059aa122697b133aded9279",
+                        "tokenOut": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+                        "fee": "3000",
+                        "currentFee": "3000"
+                      }
+                    ],
+                    "gasUSD": "0.015103"
+                  }
+                },
+                {
+                  "exchange": "uniswapv4",
+                  "srcAmount": "4918536735321241930526",
+                  "destAmount": "134959861930831887",
+                  "percent": 30,
+                  "poolAddresses": [
+                    "0xd218ab0acf68208883aad66173f721948a7436811a3e3805dad06140d257894e"
+                  ],
+                  "poolIdentifiers": [
+                    "uniswapv4_0xd218ab0acf68208883aad66173f721948a7436811a3e3805dad06140d257894e"
+                  ],
+                  "targetExchange": "0x66a9893cc07d91d95644aedd05d03f95e1dba8af",
+                  "data": {
+                    "apiGo": true,
+                    "blockNumber": 26446455,
+                    "source": "L2",
+                    "path": [
+                      {
+                        "pool": {
+                          "id": "0xd218ab0acf68208883aad66173f721948a7436811a3e3805dad06140d257894e",
+                          "key": {
+                            "currency0": "0x0000000000000000000000000000000000000000",
+                            "currency1": "0x56072c95faa701256059aa122697b133aded9279",
+                            "fee": "3000",
+                            "tickSpacing": 60,
+                            "hooks": "0x0000000000000000000000000000000000000000"
+                          }
+                        },
+                        "tokenIn": "0x56072c95faa701256059aa122697b133aded9279",
+                        "tokenOut": "0x0000000000000000000000000000000000000000",
+                        "zeroForOne": false
+                      }
+                    ],
+                    "gasUSD": "0.016002"
+                  }
+                }
+              ]
+            },
+            {
+              "srcToken": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+              "srcDecimals": 18,
+              "destToken": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+              "destDecimals": 6,
+              "swapExchanges": [
+                {
+                  "exchange": "uniswapv3",
+                  "srcAmount": "449749723254304942",
+                  "destAmount": "801069437",
+                  "percent": 100,
+                  "poolAddresses": [
+                    "0xe0554a476a092703abdb3ef35c80e0d76d32939f"
+                  ],
+                  "poolIdentifiers": [
+                    "uniswapv3_0xe0554a476a092703abdb3ef35c80e0d76d32939f"
+                  ],
+                  "targetExchange": "0xe592427a0aece92de3edee1f18e0157c05861564",
+                  "data": {
+                    "apiGo": true,
+                    "blockNumber": 26446474,
+                    "source": "L1",
+                    "path": [
+                      {
+                        "tokenIn": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+                        "tokenOut": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+                        "fee": "100",
+                        "currentFee": "100"
+                      }
+                    ],
+                    "gasUSD": "0.015103"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "gasCostUSD": "0.117261",
+      "gasCost": "652170",
+      "side": "SELL",
+      "version": "6.2",
+      "contractAddress": "0x6a000f20005980200259b80c5102003040001068",
+      "tokenTransferProxy": "0x6a000f20005980200259b80c5102003040001068",
+      "contractMethod": "swapExactAmountIn",
+      "partnerFee": 0.01,
+      "srcUSD": "1000.8845168562",
+      "destUSD": "1001.0028063738",
+      "destAmountAfterFee": "1001279187",
+      "partner": "anon",
+      "maxImpactReached": false,
+      "hmac": "56326dc4cfcb45689843b4dd9a1784994806c193"
+    }
+  },
+  "response_headers": {
+    "Date": "Thu, 19 Nov 2026 03:36:01 GMT",
+    "Content-Type": "application/json; charset=utf-8",
+    "Transfer-Encoding": "chunked",
+    "Connection": "keep-alive",
+    "Access-Control-Allow-Origin": "*",
+    "X-Request-ID": "91bf28cf-f52d-4933-bbeb-8bab5ba79de1",
+    "X-Handler-ID": "922b2b1d3dc7455fad8ef62623a4737f-4014204335",
+    "Cache-Control": "public, max-age=4",
+    "ETag": "W/\"14cb-MQ/GuXqhf0/Me54F4yr6ppcen24\"",
+    "Vary": "Accept-Encoding",
+    "Content-Encoding": "gzip"
+  }
+}

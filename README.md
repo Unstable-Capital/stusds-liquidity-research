@@ -2,7 +2,9 @@
 
 **Read [REPORT.md](REPORT.md)** for the decision memo, one-year plots, longest withdrawal lockups, credit analysis, DEX execution sizes and leverage scenarios.
 
-**Latest sale check:** [stUSDS → USDC, 19 November around 02:59 UTC](reports/stusds_to_usdc_2026-11-19.md), with trade sizes in actual stUSDS shares. Selling **175,000 stUSDS** quotes **181,534.88 USDC on Kyber versus 164,889.82 on ParaSwap**, a **10.09% difference**. Both routes execute successfully in same-block read-only simulations; Kyber accesses additional limit-order liquidity. The [earlier two-direction audit](reports/router_quote_audit_2026-11-19.md) and [16 November live check](reports/live_discount_2026-11-16T072136Z.md) remain separately dated evidence.
+**Latest liquidity study, 19 November 2026 at 03:32–03:45 UTC.** The 20% price floor supported about **74.72m SKY for $3.48m** across 27 exchange books and Ethereum DEX routes. Borrowers pledged 9.149bn SKY against 161.947m USDS. The study also shows the buy and sell price of identical stUSDS shares and walks both a $200m collateral sale and the whole loan book. [SKY depth, stUSDS sale prices, simulations and charts](reports/sky_exit_depth_2026-11-19.md)
+
+**Earlier router comparison at 02:59 UTC.** Selling 175,000 stUSDS returned 181,534.88 USDC through Kyber versus 164,889.82 through ParaSwap in same-block simulations. Kyber accessed additional limit-order liquidity. [stUSDS to USDC router audit](reports/stusds_to_usdc_2026-11-19.md)
 
 **New: [episode-by-episode backtest](reports/episode_backtest.md)** covers all 107 periods below 100k of withdrawal capacity, optimized historical purchases, financing after market impact, first full-position redemption, profit attribution and APY. It includes four additional chart sets and complete per-period tables.
 
@@ -12,6 +14,7 @@ Private research for Unstable Capital. The original annual study is anchored to 
 
 | Artifact | Contents |
 |---|---|
+| [SKY and stUSDS exit depth on 19 November](reports/sky_exit_depth_2026-11-19.md) | Five price-drop bands, native settlement currencies, full collateral-sale stresses, matched stUSDS buy and sell prices |
 | [Decision memo](REPORT.md) | All trade questions, conclusions, plotted evidence and execution constraints |
 | [Sky credit](reports/sky_credit.md) | Underlying debt, collateral, cash-flow history, governance, loss mechanism and exact withdrawal durations |
 | [Morpho financing](reports/morpho_leverage.md) | Every Ethereum stUSDS market, funding history, rates, oracle configuration and leverage stress |
