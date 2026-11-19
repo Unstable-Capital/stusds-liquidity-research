@@ -1,5 +1,7 @@
 # Where can you borrow against stUSDS?
 
+[07:47 UTC update with available balances and APYs after a full draw](stusds_loans_2026-11-19T0747Z.md)
+
 **19 November 2026 · Ethereum mainnet.** Two markets had meaningful cash available to a new borrower pledging Sky’s stUSDS. Both were on Morpho Blue. The larger one offered **89,854.87 USDS** and the cheaper one offered **20,703.44 USDT**. The main USDC market had **zero cash**. No independent protocol or other chain in the searches below supplied another verified borrowing route. The collateral throughout is Sky’s Ethereum vault share at `0x99CD4Ec3f88A45940936F469E4bB72A2A701EEB9`. [Sky’s stUSDS description](https://sky.money/stusds) · [Ethereum contract](https://etherscan.io/address/0x99CD4Ec3f88A45940936F469E4bB72A2A701EEB9)
 
 ## Available cash and the cost of using it
