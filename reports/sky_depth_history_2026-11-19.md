@@ -1,5 +1,7 @@
 # A year of SKY sell-side market depth
 
+For the loan-risk question, the follow-up matches both Ethereum SKY routes and the stUSDS Curve sale price to every hourly withdrawal observation. It also compares the blocks immediately before and after each shortage. [Liquidity when Sky redemptions close](stusds_and_sky_during_withdrawal_shortages_2026-11-19.md)
+
 **Across OKX, Gate, Bybit and Ethereum’s Uniswap V2 SKY/USDS pool, the median amount a seller could raise before the next SKY traded 2% below the reference was $422,484.** The lowest observed midnight was **$68,944 on 30 October 2026**. On **18 November**, the last available date for all four, the same test gave **$181,225**. This measures the liquidity available to sell **SKY**, the borrowers’ collateral. The vault share has a separate exit market. [Daily results and quantities](../data/history/sky-depth-2026-11-19/matched/daily.csv) · [stUSDS exit and Morpho oracle](stusds_oracle_and_one_percent_exit_2026-11-19.md)
 
 ## What could a seller actually raise?

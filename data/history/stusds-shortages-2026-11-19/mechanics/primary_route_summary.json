@@ -1,0 +1,41 @@
+{
+  "results": [
+    {
+      "label": "USDS_to_USDC_1m",
+      "block": 26446481,
+      "signature": "buyGem(address,uint256)",
+      "token_in": "0xdC035D45d973E3EC169d2276DDab16f1e407384F",
+      "token_out": "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48",
+      "amount_in_raw": "1000000000000000000000000",
+      "success": true,
+      "amount_consumed_raw": "1000000000000000000000000",
+      "amount_received_raw": "1000000000000",
+      "revert_reason": null
+    },
+    {
+      "label": "USDC_to_USDS_1m",
+      "block": 26446481,
+      "signature": "sellGem(address,uint256)",
+      "token_in": "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48",
+      "token_out": "0xdC035D45d973E3EC169d2276DDab16f1e407384F",
+      "amount_in_raw": "1000000000000",
+      "success": true,
+      "amount_consumed_raw": "1000000000000",
+      "amount_received_raw": "1000000000000000000000000",
+      "revert_reason": null
+    },
+    {
+      "label": "stUSDS_redeem_one_share",
+      "block": 26446481,
+      "signature": "redeem(uint256,address,address)",
+      "token_in": "0x99CD4Ec3f88A45940936F469E4bB72A2A701EEB9",
+      "token_out": "0xdC035D45d973E3EC169d2276DDab16f1e407384F",
+      "amount_in_raw": "1000000000000000000",
+      "success": false,
+      "amount_consumed_raw": "0",
+      "amount_received_raw": "0",
+      "revert_reason": "StUsds/insufficient-unused-funds"
+    }
+  ],
+  "scope": "Read-only eth_call at the common end block. Only synthetic wallet balance and helper code overrides. No protocol cash or limits are changed and no transaction is submitted. PSM cases fund their wallet with USDS or USDC independently."
+}

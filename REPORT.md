@@ -2,6 +2,8 @@
 
 **Decision memo · 16 November 2026**
 
+**Withdrawal-shortage update, 19 November 2026.** The latest six-day period below 100k USDS is the longest in the year. The main Curve pool lost 74% of its USDS reserve during the episode as swaps removed a net 1.015m USDS and LPs supplied a net 377k USDS. At 04:49 UTC a 100k-NAV stUSDS sale returned **96,715 USDS**, and 1m NAV returned **240,269 USDS**. The SKY/USDS collateral pool had similar 20% depth in earlier shortages and the current one. [Year of withdrawal conditions, Curve sales, SKY depth and USDS versus stUSDS](reports/stusds_and_sky_during_withdrawal_shortages_2026-11-19.md)
+
 **One-year collateral liquidity update, 19 November 2026.** Across OKX, Gate, Bybit and Ethereum’s Uniswap V2 SKY/USDS pool, median proceeds before exhausting the 2% price band were **$422,484** over 362 matched days. The lowest observed midnight was **$68,944**. At 20%, median visible proceeds were **$901,972**, with truncated Bybit books on 287 dates. Separate histories cover Binance, Coinbase and the Uniswap V3 SKY/WETH pool. [Historical SKY depth, plots and collection method](reports/sky_depth_history_2026-11-19.md)
 
 **stUSDS sale and oracle update, 19 November at 04:18 UTC.** Morpho’s active USDC market marked stUSDS at **1.08693037 USDC** from Sky NAV and two Chainlink stablecoin feeds. The best tested sale of 10,000 actual shares returned **10,635.10 USDC**, **2.13% below NAV**. A small Curve pool met a 1% limit on only **2.849 shares before gas**, and direct vault redemption was unavailable. [Execution results, Morpho contracts and gas](reports/stusds_oracle_and_one_percent_exit_2026-11-19.md)
