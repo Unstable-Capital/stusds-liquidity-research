@@ -4,6 +4,8 @@
 
 ## Which price does Morpho use?
 
+At **15:48:35 UTC on 19 November 2026**, the main Morpho USDC market valued one stUSDS at **1.08720273 USDC**. The USDS market marked **1.08695769 USDS**, equal to Sky’s one-share NAV. The USDT market marked **1.08810215 USDT**. Sky’s NAV times Chainlink USDS/USD implied **$1.08693093 per share**. Direct redemption capacity was zero. [On-chain prices, feeds and redemption limits](../data/live/stusds-exit-floor-2026-11-19/oracles/prices_block_26450125.json) · [Ethereum block 26,450,125](https://etherscan.io/block/26450125)
+
 The main stUSDS-collateral, **USDC-borrow** market uses **MorphoChainlinkOracleV2** at **`0xba3D2Dc1670763c6729CC923A922C7513C0f9DD0`**. It calls Sky’s ERC-4626 vault for the USDS value of one stUSDS share, multiplies by Chainlink **USDS/USD**, and divides by Chainlink **USDC/USD**. The oracle read **1.08693037 USDC per stUSDS** at 04:18 UTC, when Sky’s one-share NAV was **1.08668539 USDS**. The USDS and USDT loan markets use their own oracles. The table gives readings from the earlier 03:57 survey, when all five registered deployments were checked at the same block. [USDC oracle contract](https://etherscan.io/address/0xba3D2Dc1670763c6729CC923A922C7513C0f9DD0#code) · [Morpho oracle specification](https://docs.morpho.org/developers/contracts/oracles/) · [All deployed configurations](../data/live/stusds-exit-floor-2026-11-19/oracles/markets.csv) · [Latest oracle and NAV reads](../data/live/stusds-exit-floor-2026-11-19/latest_check/primary_and_oracle.json)
 
 | Loan market | Collateral value per stUSDS | Oracle calculation | Oracle contract |
