@@ -31,6 +31,7 @@ Private research for Unstable Capital. The original annual study is anchored to 
 | [Sky credit](reports/sky_credit.md) | Underlying debt, collateral, cash-flow history, governance, loss mechanism and exact withdrawal durations |
 | [Morpho financing](reports/morpho_leverage.md) | Every Ethereum stUSDS market, funding history, rates, oracle configuration and leverage stress |
 | [DEX execution](reports/dex_execution.md) | Both historical Curve venues, prices, TVL, current sized quotes, aggregators and CEX checks |
+| [USDC redemption since USDS launched](reports/psm_and_collateral_depth.md#ethereum-usdc-redemption-since-usds-launched) | Daily shared PSM capacity, the legacy DAI migration and independent Curve quotes |
 | [PSM and SKY depth](reports/psm_and_collateral_depth.md) | Stablecoin conversion reserves and sized SKY sale-depth evidence |
 | [Redemption and finer sizing follow-up](reports/followup_sizing_and_redemption.md) | Why the PSM cannot bypass stUSDS redemption, episode dates, 29 purchase sizes and ten aggregator allocations |
 | [SKY market value and liquidation](reports/sky_market_value.md) | One-year outstanding-token value, actual pledged collateral, debt, individual thresholds and scoped liquidation history |
