@@ -1,0 +1,318 @@
+{
+  "snapshot": {
+    "chain_id": 1,
+    "block": 26446686,
+    "block_hash": "0xa32c58c4372e43f074ee69a12fe423f524f71f2caab5f92dd2ce856601a01651",
+    "timestamp": 1795061915,
+    "utc": "2026-11-19T04:18:35+00:00",
+    "captured_utc": "2026-11-19T04:18:47.799466+00:00",
+    "base_fee_wei": 97675087,
+    "mode": "latest observed mainnet head, all contract evaluations fixed to this block"
+  },
+  "primary": {
+    "snapshot": {
+      "chain_id": 1,
+      "block": 26446686,
+      "block_hash": "0xa32c58c4372e43f074ee69a12fe423f524f71f2caab5f92dd2ce856601a01651",
+      "timestamp": 1795061915,
+      "utc": "2026-11-19T04:18:35+00:00",
+      "captured_utc": "2026-11-19T04:18:47.799466+00:00",
+      "base_fee_wei": 97675087,
+      "mode": "latest observed mainnet head, all contract evaluations fixed to this block"
+    },
+    "nav_raw": "1086685391194920056",
+    "nav_usds_per_stusds": "1.086685391194920056",
+    "stusds_chi_ray": "1086685391194920056559351449",
+    "funded_holder": "0x2c7c98a3b1582d83c43987202aeff638312478ae",
+    "holder_balance_stusds_raw": "1739597963807068360203424",
+    "holder_max_withdraw_usds_raw": "0",
+    "holder_max_redeem_shares_raw": "0",
+    "active_usdc_oracle": "0xba3d2dc1670763c6729cc923a922c7513c0f9dd0",
+    "oracle_price_raw": "1086930369592987083839181",
+    "oracle_usdc_per_stusds": "1.086930369592987083839181",
+    "withdraw_one_usds_call": {
+      "request": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "eth_call",
+        "params": [
+          {
+            "to": "0x99cd4ec3f88a45940936f469e4bb72a2a701eeb9",
+            "from": "0x2c7c98a3b1582d83c43987202aeff638312478ae",
+            "data": "0xb460af940000000000000000000000000000000000000000000000000de0b6b3a76400000000000000000000000000002c7c98a3b1582d83c43987202aeff638312478ae0000000000000000000000002c7c98a3b1582d83c43987202aeff638312478ae"
+          },
+          "0x1938b5e"
+        ]
+      },
+      "response": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "error": {
+          "code": 3,
+          "message": "execution reverted: StUsds/insufficient-unused-funds",
+          "data": "0x08c379a0000000000000000000000000000000000000000000000000000000000000002000000000000000000000000000000000000000000000000000000000000000205374557364732f696e73756666696369656e742d756e757365642d66756e6473"
+        }
+      }
+    },
+    "redeem_one_share_call": {
+      "request": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "eth_call",
+        "params": [
+          {
+            "to": "0x99cd4ec3f88a45940936f469e4bb72a2a701eeb9",
+            "from": "0x2c7c98a3b1582d83c43987202aeff638312478ae",
+            "data": "0xba0876520000000000000000000000000000000000000000000000000de0b6b3a76400000000000000000000000000002c7c98a3b1582d83c43987202aeff638312478ae0000000000000000000000002c7c98a3b1582d83c43987202aeff638312478ae"
+          },
+          "0x1938b5e"
+        ]
+      },
+      "response": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "error": {
+          "code": 3,
+          "message": "execution reverted: StUsds/insufficient-unused-funds",
+          "data": "0x08c379a0000000000000000000000000000000000000000000000000000000000000002000000000000000000000000000000000000000000000000000000000000000205374557364732f696e73756666696369656e742d756e757365642d66756e6473"
+        }
+      }
+    }
+  },
+  "routers": [
+    {
+      "provider": "kyberswap",
+      "input_shares": 2,
+      "input_raw": "2000000000000000000",
+      "block": 26446686,
+      "nav_usds": "2.173370782389840113",
+      "quote_requested_at_utc": "2026-11-19T04:18:47.817557+00:00",
+      "quote_received_at_utc": "2026-11-19T04:18:49.045479+00:00",
+      "quote_http_status": 200,
+      "quote_error": null,
+      "quote_output_raw": "2155307",
+      "actual_usdc_received": "2.155307",
+      "execution_success": true,
+      "quoted_usdc": "2.155307",
+      "quoted_shortfall_to_nav_percent": "0.8311413099046617614038572456098939369727710794689978695299649475759300",
+      "quote_accepted": true,
+      "build_http_status": 200,
+      "build_error": null,
+      "build_succeeded": true,
+      "actual_input_consumed_raw": "2000000000000000000",
+      "actual_output_raw": "2155307",
+      "execution_error": null,
+      "internal_router_gas": 468780,
+      "actual_shortfall_to_nav_percent": "0.8311413099046617614038572456098939369727710794689978695299649475759300"
+    },
+    {
+      "provider": "velora",
+      "input_shares": 2,
+      "input_raw": "2000000000000000000",
+      "block": 26446686,
+      "nav_usds": "2.173370782389840113",
+      "quote_requested_at_utc": "2026-11-19T04:18:47.817236+00:00",
+      "quote_received_at_utc": "2026-11-19T04:18:49.201480+00:00",
+      "quote_http_status": 200,
+      "quote_error": null,
+      "quote_output_raw": "2128673",
+      "actual_usdc_received": "2.128675",
+      "execution_success": true,
+      "quoted_usdc": "2.128673",
+      "quoted_shortfall_to_nav_percent": "2.056610991185332792791390282026713482811330140924940206627621529021750",
+      "quote_accepted": true,
+      "build_http_status": 200,
+      "build_error": null,
+      "build_succeeded": true,
+      "actual_input_consumed_raw": "2000000000000000000",
+      "actual_output_raw": "2128675",
+      "execution_error": null,
+      "internal_router_gas": 302828,
+      "actual_shortfall_to_nav_percent": "2.056518968231117829133555369280868561316561156990010722334079615934610"
+    },
+    {
+      "provider": "kyberswap",
+      "input_shares": 10000,
+      "input_raw": "10000000000000000000000",
+      "block": 26446686,
+      "nav_usds": "10866.853911949200565593",
+      "quote_requested_at_utc": "2026-11-19T04:18:47.817454+00:00",
+      "quote_received_at_utc": "2026-11-19T04:18:49.245599+00:00",
+      "quote_http_status": 200,
+      "quote_error": null,
+      "quote_output_raw": "10635094394",
+      "actual_usdc_received": "10635.095798",
+      "execution_success": true,
+      "quoted_usdc": "10635.094394",
+      "quoted_shortfall_to_nav_percent": "2.132719550912133169959107425423148235705301148343913544373732298019600",
+      "quote_accepted": true,
+      "build_http_status": 200,
+      "build_error": null,
+      "build_succeeded": true,
+      "actual_input_consumed_raw": "10000000000000000000000",
+      "actual_output_raw": "10635095798",
+      "execution_error": null,
+      "internal_router_gas": 409916,
+      "actual_shortfall_to_nav_percent": "2.132706630889361389061548108714259351169098970676886837855025333049730"
+    },
+    {
+      "provider": "velora",
+      "input_shares": 10000,
+      "input_raw": "10000000000000000000000",
+      "block": 26446686,
+      "nav_usds": "10866.853911949200565593",
+      "quote_requested_at_utc": "2026-11-19T04:18:47.817749+00:00",
+      "quote_received_at_utc": "2026-11-19T04:18:49.202677+00:00",
+      "quote_http_status": 200,
+      "quote_error": null,
+      "quote_output_raw": "10634032288",
+      "actual_usdc_received": "10634.03229",
+      "execution_success": true,
+      "quoted_usdc": "10634.032288",
+      "quoted_shortfall_to_nav_percent": "2.142493364093076989035414855915411483004126015306212086936253477714920",
+      "quote_accepted": true,
+      "build_http_status": 200,
+      "build_error": null,
+      "build_succeeded": true,
+      "actual_input_consumed_raw": "10000000000000000000000",
+      "actual_output_raw": "10634032290",
+      "execution_error": null,
+      "internal_router_gas": 397115,
+      "actual_shortfall_to_nav_percent": "2.142493345688486146042683289937193692570313761491871593052323695713540"
+    },
+    {
+      "provider": "kyberswap",
+      "input_shares": 100000,
+      "input_raw": "100000000000000000000000",
+      "block": 26446686,
+      "nav_usds": "108668.539119492005655935",
+      "quote_requested_at_utc": "2026-11-19T04:18:47.817875+00:00",
+      "quote_received_at_utc": "2026-11-19T04:18:49.307680+00:00",
+      "quote_http_status": 200,
+      "quote_error": null,
+      "quote_output_raw": "105290912529",
+      "actual_usdc_received": "105290.949169",
+      "execution_success": true,
+      "quoted_usdc": "105290.912529",
+      "quoted_shortfall_to_nav_percent": "3.108191770920896405194972050622325843642867004541599804052727394100130",
+      "quote_accepted": true,
+      "build_http_status": 200,
+      "build_error": null,
+      "build_succeeded": true,
+      "actual_input_consumed_raw": "100000000000000000000000",
+      "actual_output_raw": "105290949169",
+      "execution_error": null,
+      "internal_router_gas": 1479452,
+      "actual_shortfall_to_nav_percent": "3.108158053710472042510743180078712424467529344045323247978705722173580"
+    },
+    {
+      "provider": "velora",
+      "input_shares": 100000,
+      "input_raw": "100000000000000000000000",
+      "block": 26446686,
+      "nav_usds": "108668.539119492005655935",
+      "quote_requested_at_utc": "2026-11-19T04:18:47.817968+00:00",
+      "quote_received_at_utc": "2026-11-19T04:18:49.207075+00:00",
+      "quote_http_status": 200,
+      "quote_error": null,
+      "quote_output_raw": "104889826306",
+      "actual_usdc_received": "104889.826308",
+      "execution_success": true,
+      "quoted_usdc": "104889.826306",
+      "quoted_shortfall_to_nav_percent": "3.477283162274713441207509001874047163292348393948516812160282338516940",
+      "quote_accepted": true,
+      "build_http_status": 200,
+      "build_error": null,
+      "build_succeeded": true,
+      "actual_input_consumed_raw": "100000000000000000000000",
+      "actual_output_raw": "104889826308",
+      "execution_error": null,
+      "internal_router_gas": 397576,
+      "actual_shortfall_to_nav_percent": "3.477283160434254356908235845276310066489991661543467888767483538207340"
+    }
+  ],
+  "main_curve": [
+    {
+      "input_shares": 1,
+      "input_raw": "1000000000000000000",
+      "nav_usds": "1.086685391194920056",
+      "quoted_usds": "1.064458967454819949",
+      "quoted_usdc_after_psm_rounding": "1.064458",
+      "execution_success": true,
+      "actual_usdc_received": "1.064458",
+      "shortfall_to_nav_percent": "2.045430202248214663294103925181683167059127701940899169616727299104690",
+      "execution_error": null
+    },
+    {
+      "input_shares": 10000,
+      "input_raw": "10000000000000000000000",
+      "nav_usds": "10866.853911949200565593",
+      "quoted_usds": "10635.095798351796513953",
+      "quoted_usdc_after_psm_rounding": "10635.095798",
+      "execution_success": true,
+      "actual_usdc_received": "10635.095798",
+      "shortfall_to_nav_percent": "2.132706630889361389061548108714259351169098970676886837855025333049730",
+      "execution_error": null
+    },
+    {
+      "input_shares": 100000,
+      "input_raw": "100000000000000000000000",
+      "nav_usds": "108668.539119492005655935",
+      "quoted_usds": "104900.316338491358525731",
+      "quoted_usdc_after_psm_rounding": "104900.316338",
+      "execution_success": true,
+      "actual_usdc_received": "104900.316338",
+      "shortfall_to_nav_percent": "3.467629924930218404712783365237525253393176193864538808167877665946840",
+      "execution_error": null
+    }
+  ],
+  "tiny_pool_capacity": {
+    "pool": "0xb0cefac820228827a3f40deedbca88d5de44bca9",
+    "input_stusds_raw": "2849240735097826178",
+    "input_stusds": "2.849240735097826178",
+    "input_nav_usds": "3.096228282828282828",
+    "input_nav_usds_raw": "3096228282828282828",
+    "pool_output_raw": "2744581051661413622",
+    "redeemed_usds_raw": "3065266005040872476",
+    "usdc_out_raw": "3065266",
+    "usdc_out": "3.065266",
+    "gross_shortfall_percent": "0.9999999999999999909567391541223502291376627552565611154655242225215800",
+    "within_one_percent_gross": true,
+    "gas_included": false
+  },
+  "tiny_pool_costs": [
+    {
+      "label": "one_usd",
+      "input_stusds_raw": "920229542149636578",
+      "nav_usds": "0.999999999999999999",
+      "usdc_received": "0.993973",
+      "measured_helper_gas": 513277,
+      "intrinsic_gas": 23964,
+      "approx_total_gas": 537241,
+      "base_fee_wei": "97675087",
+      "priority_fee_wei_assumed": "0",
+      "eth_usd_chainlink": "1796.14",
+      "gas_usd_base_fee_only": "0.09425255680987882738",
+      "gross_shortfall_percent": "0.6026999999999999006026999999999999006026999999999999006027000000000000",
+      "net_shortfall_percent_assuming_usdc_usds_usd_par": "10.02795568098788264802795568098788264802795568098788264802795568098788"
+    },
+    {
+      "label": "gross_capacity",
+      "input_stusds_raw": "2849240735097826178",
+      "nav_usds": "3.096228282828282828",
+      "usdc_received": "3.065266",
+      "measured_helper_gas": 513738,
+      "intrinsic_gas": 23964,
+      "approx_total_gas": 537702,
+      "base_fee_wei": "97675087",
+      "priority_fee_wei_assumed": "0",
+      "eth_usd_chainlink": "1796.14",
+      "gas_usd_base_fee_only": "0.09433343378816111436",
+      "gross_shortfall_percent": "0.9999999999999999909567391541223502291376627552565611154655242225215800",
+      "net_shortfall_percent_assuming_usdc_usds_usd_par": "4.046720886548818371643140219554736569048193292678457999838674399530080"
+    }
+  ],
+  "default_router_source_sha256": "0db5a139511f694e516c2a3fe962e20db5943f1006865917c1132175a70f0fd6",
+  "probe_source_isolation_verified": true,
+  "scope": "Read-only eth_call executions. Synthetic input funding and helper code only for router probes. No protocol balance or liquidity overrides. Primary-holder calls use actual balances without overrides."
+}

@@ -2,7 +2,11 @@
 
 **Read [REPORT.md](REPORT.md)** for the decision memo, one-year plots, longest withdrawal lockups, credit analysis, DEX execution sizes and leverage scenarios.
 
-**Latest liquidity study, 19 November 2026 at 03:32–03:45 UTC.** The 20% price floor supported about **74.72m SKY for $3.48m** across 27 exchange books and Ethereum DEX routes. Borrowers pledged 9.149bn SKY against 161.947m USDS. The study also shows the buy and sell price of identical stUSDS shares and walks both a $200m collateral sale and the whole loan book. [SKY depth, stUSDS sale prices, simulations and charts](reports/sky_exit_depth_2026-11-19.md)
+**One year of SKY collateral depth.** Three CEX books and Ethereum’s SKY/USDS pool yielded a median **$422,484 at a 2% marginal price drop** across 362 matched days. Adding Binance and Coinbase on the 12 dates with six-venue coverage gave a **$738,050** median at 2%. The report includes coverage at five price floors, the hourly and daily Ethereum series, and instructions for collecting books. [Historical SKY sell depth and plots](reports/sky_depth_history_2026-11-19.md)
+
+**stUSDS exit at 04:18 UTC, 19 November 2026.** The main Morpho USDC oracle marked one share at **1.08693037 USDC**. The best verified 10,000-share sale was **2.13% below Sky NAV**. The small Curve stUSDS/sUSDS pool met a 1% limit for **2.849 shares before gas**. [Morpho oracles, exit simulations and pool sizing](reports/stusds_oracle_and_one_percent_exit_2026-11-19.md)
+
+**Broader liquidity snapshot, 19 November 2026 at 03:32–03:45 UTC.** The 20% price floor supported about **74.72m SKY for $3.48m** across 27 exchange books and Ethereum DEX routes. Borrowers pledged 9.149bn SKY against 161.947m USDS. The study also shows the buy and sell price of identical stUSDS shares and walks both a $200m collateral sale and the whole loan book. [SKY depth, stUSDS sale prices, simulations and charts](reports/sky_exit_depth_2026-11-19.md)
 
 **Earlier router comparison at 02:59 UTC.** Selling 175,000 stUSDS returned 181,534.88 USDC through Kyber versus 164,889.82 through ParaSwap in same-block simulations. Kyber accessed additional limit-order liquidity. [stUSDS to USDC router audit](reports/stusds_to_usdc_2026-11-19.md)
 
@@ -14,6 +18,8 @@ Private research for Unstable Capital. The original annual study is anchored to 
 
 | Artifact | Contents |
 |---|---|
+| [One year of SKY depth](reports/sky_depth_history_2026-11-19.md) | Exchange archives, spot bid books, Ethereum V2 and V3 price boundaries, common-reference history, figures and collection |
+| [Morpho oracles and a 1% stUSDS exit](reports/stusds_oracle_and_one_percent_exit_2026-11-19.md) | Oracle formulas by loan asset, executable Curve size, gas and two timed router checks |
 | [SKY and stUSDS exit depth on 19 November](reports/sky_exit_depth_2026-11-19.md) | Five price-drop bands, native settlement currencies, full collateral-sale stresses, matched stUSDS buy and sell prices |
 | [Decision memo](REPORT.md) | All trade questions, conclusions, plotted evidence and execution constraints |
 | [Sky credit](reports/sky_credit.md) | Underlying debt, collateral, cash-flow history, governance, loss mechanism and exact withdrawal durations |

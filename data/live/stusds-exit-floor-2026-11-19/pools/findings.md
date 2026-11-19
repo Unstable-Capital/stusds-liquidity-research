@@ -1,0 +1,15 @@
+# Direct stUSDS exit pools at block 26,446,582
+
+The small Curve sUSDS/stUSDS pool permits a microscopic gross exit within 1% of Sky NAV. The largest passing output-tier candidate is **2.851685266266705833 stUSDS**, with NAV **3.098862626262626262 USDS**, returning **3.067874 USDC**. The route swaps stUSDS for sUSDS, redeems that counterasset into USDS, and converts through the zero-fee PSM. USDC rounding to six decimals and the exact per-input `previewRedeem` NAV are included. The candidate passes the integer 99% test, and adding one share wei fails. The actual sUSDS holder balance and withdrawal limits support the conversion.
+
+The complete route passed read-only execution with exactly those input and output amounts. Its representative helper uses about **536,594 total gas**, including estimated intrinsic transaction gas. At the block's base fee of **0.103499931 gwei** and Chainlink ETH/USD **$1,786.56**, gas is approximately **$0.099221**, assuming zero priority fee. The total shortfall for this example is **4.20185%** after that gas estimate. A $1 NAV-equivalent sale returns **0.993978 USDC** before gas and has approximately **10.51577%** shortfall after the representative gas estimate. Existing approvals and another implementation could change gas use.
+
+The main Curve USDS/stUSDS pool starts around **2.401% below NAV** for small exits. Larger sales worsen its execution price.
+
+The expanded Uniswap v4 discovery searched both indexed currency positions in PoolManager Initialize events from stUSDS deployment block **23,219,535** through the common block. It found **52 pools**, including all ten pools in the earlier shortlist. Pool keys were independently reconstructed and their hashes matched the emitted identifiers. The search covers pools initialized during that interval. It also includes ten pools with hooks.
+
+The official v4 Quoter was called for ten sizes per pool, from $0.0001 to $100,000 NAV-equivalent. **245 of 520 calls returned a quote**, with 243 positive outputs. None of the measured conversions into native USDC met the 1% threshold. The best recognized stablecoin conversion among these v4 quotes was approximately **2.4986% below NAV**. Native ETH output was quoted through WETH/USDC, and USDT through Curve 3pool. Additional Goldi-to-USDT-to-USDC and Curve-LP withdrawal previews also missed the threshold. Several other counterassets have positive token quotes but lack a verified USDC conversion in this check. Their token symbols alone provide insufficient evidence of dollar value.
+
+The gross tiny-pool exception is established by actual execution. The broader v4 result covers the recorded pool and conversion search. It leaves custom hook paths and unverified counterasset markets as explicit coverage limits.
+
+Evidence includes `curve_capacity.json`, `curve_ladder.csv`, `curve_execution_costs.json`, complete helper calls in `execution/`, `v4_initialize_logs.json`, `v4_states.json`, `v4_quote_rpc.json`, `v4_quotes.csv`, and `v4_additional_conversions.json`. The reusable quote and execution script is `scripts/stusds_exit_pools_20261119.py`.

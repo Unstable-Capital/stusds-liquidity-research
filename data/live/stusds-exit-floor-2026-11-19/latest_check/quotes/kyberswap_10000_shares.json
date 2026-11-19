@@ -1,0 +1,109 @@
+{
+  "provider": "kyberswap",
+  "shares": 10000,
+  "input_raw": "10000000000000000000000",
+  "label": "kyberswap_10000_shares",
+  "url": "https://aggregator-api.kyberswap.com/ethereum/api/v1/routes",
+  "params": {
+    "tokenIn": "0x99cd4ec3f88a45940936f469e4bb72a2a701eeb9",
+    "tokenOut": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+    "amountIn": "10000000000000000000000"
+  },
+  "requested_at_utc": "2026-11-19T04:18:47.817454+00:00",
+  "received_at_utc": "2026-11-19T04:18:49.245599+00:00",
+  "http_status": 200,
+  "response_headers": {
+    "Date": "Thu, 19 Nov 2026 04:18:49 GMT",
+    "Content-Type": "application/json; charset=utf-8",
+    "Transfer-Encoding": "chunked",
+    "Connection": "keep-alive",
+    "x-request-id": "fc6ab044-8ca3-4d1c-bd87-a0e6471d031c",
+    "x-envoy-upstream-service-time": "294",
+    "vary": "Accept-Encoding",
+    "Strict-Transport-Security": "max-age=15552000; includeSubDomains; preload",
+    "server": "cloudflare",
+    "x-ratelimit-limit": "10, 10",
+    "x-ratelimit-remaining": "9",
+    "x-ratelimit-reset-after": "10",
+    "link": "https://kyberswap.com/files/KyberSwap%20-%20Terms%20of%20Use%20-%2001%20September%202026.pdf",
+    "cf-cache-status": "DYNAMIC",
+    "content-encoding": "gzip",
+    "CF-RAY": "a5cc69be7f1a2fd6-IAD"
+  },
+  "response_sha256": "a4bc33c21c6232ef13f910e02000b0b00be6f50c564953f11fe1d0270b4bd2a6",
+  "response": {
+    "code": 0,
+    "message": "successfully",
+    "data": {
+      "routeSummary": {
+        "tokenIn": "0x99cd4ec3f88a45940936f469e4bb72a2a701eeb9",
+        "amountIn": "10000000000000000000000",
+        "amountInUsd": "10668.416687548171",
+        "tokenOut": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+        "amountOut": "10635094394",
+        "amountOutUsd": "10636.564069592365",
+        "gas": "450912",
+        "gasPrice": "97675087",
+        "gasUsd": "0.07904192809223964",
+        "l1FeeUsd": "0",
+        "extraFee": {
+          "feeAmount": "",
+          "chargeFeeBy": "",
+          "isInBps": false,
+          "feeReceiver": ""
+        },
+        "route": [
+          [
+            {
+              "pool": "0x2c7c98a3b1582d83c43987202aeff638312478ae",
+              "tokenIn": "0x99cd4ec3f88a45940936f469e4bb72a2a701eeb9",
+              "tokenOut": "0xdc035d45d973e3ec169d2276ddab16f1e407384f",
+              "swapAmount": "10000000000000000000000",
+              "amountOut": "10635094394560744132773",
+              "exchange": "curve-stable-ng",
+              "poolType": "curve-stable-ng",
+              "poolExtra": {
+                "tokenInIndex": 1,
+                "tokenOutIndex": 0,
+                "underlying": false,
+                "blockNumber": 26446684,
+                "TokenInIsNative": false,
+                "TokenOutIsNative": false
+              },
+              "extra": {
+                "_cs": "402598564665945651",
+                "_ts": "1795061929",
+                "ri": "fc6ab044jKNNHL2H"
+              },
+              "gas": 128000
+            },
+            {
+              "pool": "0xa188eec8f81263234da3622a406892f3d630f98c",
+              "tokenIn": "0xdc035d45d973e3ec169d2276ddab16f1e407384f",
+              "tokenOut": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+              "swapAmount": "10635094394560744132773",
+              "amountOut": "10635094394",
+              "exchange": "lite-psm",
+              "poolType": "lite-psm",
+              "poolExtra": {
+                "bG": true,
+                "tDD": 12,
+                "pD": 18,
+                "approvalAddress": "0xa188eec8f81263234da3622a406892f3d630f98c",
+                "blockNumber": 26446685
+              },
+              "extra": null,
+              "gas": 77665
+            }
+          ]
+        ],
+        "routerAddress": "0x6131B5fae19EA4f9D964eAc0408E4408b66337b5",
+        "routeID": "fc6ab044jKNNHL2H",
+        "checksum": "402598564665945651",
+        "timestamp": 1795061929
+      },
+      "routerAddress": "0x6131B5fae19EA4f9D964eAc0408E4408b66337b5"
+    },
+    "requestId": "fc6ab044-8ca3-4d1c-bd87-a0e6471d031c"
+  }
+}

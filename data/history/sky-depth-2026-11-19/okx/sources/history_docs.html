@@ -1,0 +1,220 @@
+<h3 id='public-data-rest-api-get-historical-market-data'>Get historical market data</h3>
+<aside class="notice">
+<strong>Data availability</strong><br>
+Historical data backfill is currently in progress. Data availability may vary by module, instrument, and time period. The dataset will be continuously expanded to provide more comprehensive historical coverage.
+</aside>
+
+<aside class="notice">
+<strong>Legacy data format notice</strong><br>
+For module 1 (trade history), some old historical files may contain column headers with both Chinese characters along with English column names. All the Chinese characters will be removed once the data backfill is done. Please account for this when parsing the data.
+</aside>
+
+<aside class="notice">
+<strong>Data release schedule</strong><br>
+Most data for modules 1, 2, 3, 11 is typically available on T+2; order book data is typically available on T+3.
+</aside>
+
+<p>Retrieve historical market data for OKX.</p>
+<h4 id='public-data-rest-api-get-historical-market-data-rate-limit-5-requests-per-2-seconds'>Rate Limit: 5 requests per 2 seconds</h4><h4 id='public-data-rest-api-get-historical-market-data-rate-limit-rule-ip'>Rate limit rule: IP</h4><h4 id='public-data-rest-api-get-historical-market-data-http-request'>HTTP Request</h4>
+<p><code>GET /api/v5/public/market-data-history</code></p>
+
+<blockquote>
+<p>Request Example</p>
+</blockquote>
+<div class="highlight"><pre class="highlight shell tab-shell"><code>GET /api/v5/public/market-data-history?module<span class="o">=</span>1&amp;instType<span class="o">=</span>SWAP&amp;instFamilyList<span class="o">=</span>BTC-USDT&amp;dateAggrType<span class="o">=</span>daily&amp;begin<span class="o">=</span>1756604295000&amp;end<span class="o">=</span>1756777095000
+</code></pre></div><h4 id='public-data-rest-api-get-historical-market-data-request-parameters'>Request Parameters</h4>
+<table><thead>
+<tr>
+<th style="text-align: left">Parameter</th>
+<th style="text-align: left">Type</th>
+<th style="text-align: left">Required</th>
+<th style="text-align: left">Description</th>
+</tr>
+</thead><tbody>
+<tr>
+<td style="text-align: left">module</td>
+<td style="text-align: left">String</td>
+<td style="text-align: left">Yes</td>
+<td style="text-align: left">Data module type<br><code>1</code>: Tick-by-tick trade history<br><code>2</code>: 1-minute candlestick<br><code>3</code>: Funding rate<br><code>4</code>: 400-level orderbook<br><code>5</code>: 5000-level orderbook (from Nov 1, 2025)<br><code>6</code>: 50-level orderbook (will gradually be deprecated, please use module = <code>4</code>,<code>5</code> instead)<br><code>11</code>: Borrowing rate</td>
+</tr>
+<tr>
+<td style="text-align: left">instType</td>
+<td style="text-align: left">String</td>
+<td style="text-align: left">Yes</td>
+<td style="text-align: left">Instrument type<br><code>SPOT</code><br><code>FUTURES</code><br><code>SWAP</code><br><code>OPTION</code></td>
+</tr>
+<tr>
+<td style="text-align: left">instIdList</td>
+<td style="text-align: left">String</td>
+<td style="text-align: left">Conditional</td>
+<td style="text-align: left">List of instrument IDs, e.g. <code>BTC-USDT</code>, or <code>ANY</code> for all instruments (<code>ANY</code> is only supported for module = <code>1</code>, <code>2</code>, <code>3</code>, <code>11</code> &amp; dateAggrType = <code>daily</code>)<br>Multiple instrument IDs should be separated by commas, e.g. <code>BTC-USDT,ETH-USDT</code><br>Maximum length = 10<br>Only applicable when instType = <code>SPOT</code></td>
+</tr>
+<tr>
+<td style="text-align: left">instFamilyList</td>
+<td style="text-align: left">String</td>
+<td style="text-align: left">Conditional</td>
+<td style="text-align: left">List of instrument families, e.g. <code>BTC-USDT</code>, or <code>ANY</code> for all instruments (<code>ANY</code> is only supported for module = <code>1</code>, <code>2</code>, <code>3</code>, <code>11</code> &amp; dateAggrType = <code>daily</code>)<br>Multiple instrument families should be separated by commas, e.g. <code>BTC-USDT,ETH-USDT</code><br>Maximum length = 10 (= 1when module = <code>6</code> &amp; instType = <code>OPTION</code>)<br>Only applicable when instType ≠ <code>SPOT</code></td>
+</tr>
+<tr>
+<td style="text-align: left">dateAggrType</td>
+<td style="text-align: left">String</td>
+<td style="text-align: left">Yes</td>
+<td style="text-align: left">Date aggregation type<br> <code>daily</code> (not supported for module = <code>3</code> &amp; instFamilyList ≠ <code>ANY</code>)<br> <code>monthly</code> (not supported for module = <code>6</code>)</td>
+</tr>
+<tr>
+<td style="text-align: left">begin</td>
+<td style="text-align: left">String</td>
+<td style="text-align: left">Yes</td>
+<td style="text-align: left">Begin timestamp. Unix timestamp format in milliseconds (inclusive)<br>Maximum range: 10 days for daily, 10 months for monthly</td>
+</tr>
+<tr>
+<td style="text-align: left">end</td>
+<td style="text-align: left">String</td>
+<td style="text-align: left">Yes</td>
+<td style="text-align: left">End timestamp. Unix timestamp format in milliseconds (inclusive)<br>When module = <code>6</code> &amp; instType = <code>OPTION</code>, only returns data for the day specified by <code>end</code></td>
+</tr>
+</tbody></table>
+
+<blockquote>
+<p>Response Example</p>
+</blockquote>
+<div class="highlight"><pre class="highlight json tab-json"><code><span class="p">{</span><span class="w">
+  </span><span class="nl">"code"</span><span class="p">:</span><span class="w"> </span><span class="s2">"0"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"data"</span><span class="p">:</span><span class="w"> </span><span class="p">[{</span><span class="w">
+    </span><span class="nl">"dateAggrType"</span><span class="p">:</span><span class="w"> </span><span class="s2">"daily"</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"details"</span><span class="p">:</span><span class="w"> </span><span class="p">[{</span><span class="w">
+      </span><span class="nl">"dateRangeEnd"</span><span class="p">:</span><span class="w"> </span><span class="s2">"1756656000000"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"dateRangeStart"</span><span class="p">:</span><span class="w"> </span><span class="s2">"1756569600000"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"groupDetails"</span><span class="p">:</span><span class="w"> </span><span class="p">[{</span><span class="w">
+        </span><span class="nl">"dateTs"</span><span class="p">:</span><span class="w"> </span><span class="s2">"1756656000000"</span><span class="p">,</span><span class="w">
+        </span><span class="nl">"filename"</span><span class="p">:</span><span class="w"> </span><span class="s2">"BTC-USDT-SWAP-trades-2025-09-01.zip"</span><span class="p">,</span><span class="w">
+        </span><span class="nl">"sizeMB"</span><span class="p">:</span><span class="w"> </span><span class="s2">"10.82"</span><span class="p">,</span><span class="w">
+        </span><span class="nl">"url"</span><span class="p">:</span><span class="w"> </span><span class="s2">"https://static.okx.com/cdn/okex/traderecords/trades/daily/20250901/BTC-USDT-SWAP-trades-2025-09-01.zip"</span><span class="w">
+      </span><span class="p">},</span><span class="w">
+      </span><span class="p">{</span><span class="w">
+        </span><span class="nl">"dateTs"</span><span class="p">:</span><span class="w"> </span><span class="s2">"1756569600000"</span><span class="p">,</span><span class="w">
+        </span><span class="nl">"filename"</span><span class="p">:</span><span class="w"> </span><span class="s2">"BTC-USDT-SWAP-trades-2025-08-31.zip"</span><span class="p">,</span><span class="w">
+        </span><span class="nl">"sizeMB"</span><span class="p">:</span><span class="w"> </span><span class="s2">"4.82"</span><span class="p">,</span><span class="w">
+        </span><span class="nl">"url"</span><span class="p">:</span><span class="w"> </span><span class="s2">"https://static.okx.com/cdn/okex/traderecords/trades/daily/20250831/BTC-USDT-SWAP-trades-2025-08-31.zip"</span><span class="w">
+      </span><span class="p">}],</span><span class="w">
+      </span><span class="nl">"groupSizeMB"</span><span class="p">:</span><span class="w"> </span><span class="s2">"15.64"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"instFamily"</span><span class="p">:</span><span class="w"> </span><span class="s2">"BTC-USDT"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"instId"</span><span class="p">:</span><span class="w"> </span><span class="s2">""</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"instType"</span><span class="p">:</span><span class="w"> </span><span class="s2">"SWAP"</span><span class="w">
+    </span><span class="p">}],</span><span class="w">
+    </span><span class="nl">"totalSizeMB"</span><span class="p">:</span><span class="w"> </span><span class="s2">"15.64"</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"ts"</span><span class="p">:</span><span class="w"> </span><span class="s2">"1756882260390"</span><span class="w">
+  </span><span class="p">}],</span><span class="w">
+  </span><span class="nl">"msg"</span><span class="p">:</span><span class="w"> </span><span class="s2">""</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div>
+<blockquote>
+<p>Response Example when no data files are available</p>
+</blockquote>
+<div class="highlight"><pre class="highlight json tab-json"><code><span class="p">{</span><span class="w">
+    </span><span class="nl">"code"</span><span class="p">:</span><span class="w"> </span><span class="s2">"0"</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"data"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w">
+        </span><span class="p">{</span><span class="w">
+            </span><span class="nl">"dateAggrType"</span><span class="p">:</span><span class="w"> </span><span class="s2">"monthly"</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"details"</span><span class="p">:</span><span class="w"> </span><span class="p">[],</span><span class="w">
+            </span><span class="nl">"totalSizeMB"</span><span class="p">:</span><span class="w"> </span><span class="s2">"0"</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"ts"</span><span class="p">:</span><span class="w"> </span><span class="s2">"1756889595507"</span><span class="w">
+        </span><span class="p">}</span><span class="w">
+    </span><span class="p">],</span><span class="w">
+    </span><span class="nl">"msg"</span><span class="p">:</span><span class="w"> </span><span class="s2">""</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div><h4 id='public-data-rest-api-get-historical-market-data-response-parameters'>Response Parameters</h4>
+<table><thead>
+<tr>
+<th style="text-align: left"><strong>Parameter</strong></th>
+<th style="text-align: left"><strong>Type</strong></th>
+<th style="text-align: left"><strong>Description</strong></th>
+</tr>
+</thead><tbody>
+<tr>
+<td style="text-align: left">ts</td>
+<td style="text-align: left">String</td>
+<td style="text-align: left">Response timestamp, Unix timestamp format in milliseconds</td>
+</tr>
+<tr>
+<td style="text-align: left">totalSizeMB</td>
+<td style="text-align: left">String</td>
+<td style="text-align: left">Total size of all data files in MB</td>
+</tr>
+<tr>
+<td style="text-align: left">dateAggrType</td>
+<td style="text-align: left">String</td>
+<td style="text-align: left">Date aggregation type<br> <code>daily</code><br> <code>monthly</code></td>
+</tr>
+<tr>
+<td style="text-align: left">details</td>
+<td style="text-align: left">Array</td>
+<td style="text-align: left"></td>
+</tr>
+<tr>
+<td style="text-align: left">&gt; instId</td>
+<td style="text-align: left">String</td>
+<td style="text-align: left">Instrument ID</td>
+</tr>
+<tr>
+<td style="text-align: left">&gt; instFamily</td>
+<td style="text-align: left">String</td>
+<td style="text-align: left">Instrument family</td>
+</tr>
+<tr>
+<td style="text-align: left">&gt; dateRangeStart</td>
+<td style="text-align: left">String</td>
+<td style="text-align: left">Data range start date, Unix timestamp format in milliseconds (inclusive)</td>
+</tr>
+<tr>
+<td style="text-align: left">&gt; dateRangeEnd</td>
+<td style="text-align: left">String</td>
+<td style="text-align: left">Data range end date, Unix timestamp format in milliseconds (inclusive)</td>
+</tr>
+<tr>
+<td style="text-align: left">&gt; groupSizeMB</td>
+<td style="text-align: left">String</td>
+<td style="text-align: left">Data group size in MB</td>
+</tr>
+<tr>
+<td style="text-align: left">&gt; groupDetails</td>
+<td style="text-align: left">Array</td>
+<td style="text-align: left"></td>
+</tr>
+<tr>
+<td style="text-align: left">&gt;&gt; filename</td>
+<td style="text-align: left">String</td>
+<td style="text-align: left">Data file name, e.g. <code>BTC-USDT-SWAP-trades-2025-05-15.zip</code></td>
+</tr>
+<tr>
+<td style="text-align: left">&gt;&gt; dataTs</td>
+<td style="text-align: left">String</td>
+<td style="text-align: left">Data date timestamp, Unix timestamp format in milliseconds</td>
+</tr>
+<tr>
+<td style="text-align: left">&gt;&gt; sizeMB</td>
+<td style="text-align: left">String</td>
+<td style="text-align: left">File size in MB</td>
+</tr>
+<tr>
+<td style="text-align: left">&gt;&gt; url</td>
+<td style="text-align: left">String</td>
+<td style="text-align: left">Download URL</td>
+</tr>
+</tbody></table>
+
+<aside class="notice">
+<strong>Data query rules</strong><br>
+• Only the date portion (yyyy-mm-dd) of timestamps is used; time components are ignored<br>
+• Both begin and end timestamps are inclusive<br>
+• Data is returned in reverse chronological order (closer to end first)<br>
+• If the query exceeds record limits, data closest to the end timestamp is returned<br>
+• <strong>Exception:</strong> When module = 6 & instType = OPTION, only data for the day specified by the end is returned
+</aside>
+
+<aside class="notice">
+<strong>Timezone specifications for timestamp parsing</strong><br>
+When converting Unix timestamps to dates, the following timezone conventions are applied to all timestamp fields (begin, end, dateRangeStart, dateRangeEnd, dataTs):<br>
+• <strong>Orderbook data</strong> (modules 4, 5, 6): UTC+0<br>
+• <strong>All other data modules</strong> (modules 1, 2, 3, 11): UTC+8
+</aside>

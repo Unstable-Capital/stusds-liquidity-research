@@ -1,0 +1,64 @@
+{
+  "requested_dates": [
+    "2025-12-01",
+    "2026-01-01",
+    "2026-02-01",
+    "2026-03-01",
+    "2026-04-01",
+    "2026-05-01",
+    "2026-06-01",
+    "2026-07-01",
+    "2026-08-01",
+    "2026-09-01",
+    "2026-10-01",
+    "2026-11-01"
+  ],
+  "included_dates": [
+    "2025-12-01",
+    "2026-01-01",
+    "2026-02-01",
+    "2026-03-01",
+    "2026-04-01",
+    "2026-05-01",
+    "2026-06-01",
+    "2026-07-01",
+    "2026-08-01",
+    "2026-09-01",
+    "2026-10-01",
+    "2026-11-01"
+  ],
+  "excluded_dates": [],
+  "cohort": [
+    "okx",
+    "gate",
+    "bybit",
+    "binance",
+    "coinbase",
+    "uniswap_v2"
+  ],
+  "marginal_bands_pct": [
+    1,
+    2,
+    5,
+    10,
+    20
+  ],
+  "benchmark": "Median of all five CEX midpoints after historical Chainlink USDT/USD translation. Coinbase USD is at face value.",
+  "max_distance_to_midnight_seconds": "6.008191",
+  "max_source_span_seconds": "7.008191",
+  "usdt_feed_age_seconds_min": 16128,
+  "usdt_feed_age_seconds_max": 50400,
+  "usds_feed_age_seconds_min": 1956,
+  "usds_feed_age_seconds_max": 71304,
+  "lower_bound_source_rows": 14,
+  "lower_bound_aggregate_rows": 14,
+  "native_settlement": {
+    "okx": "USDT",
+    "gate": "USDT",
+    "bybit": "USDT",
+    "binance": "USDT",
+    "coinbase": "USD",
+    "uniswap_v2": "USDS"
+  },
+  "scope": "Twelve monthly midnight snapshots. Static visible depth, CEX fees excluded, V2 0.3% fee included. USD conversion is valuation and not a settlement execution. V3 excluded because its timestamps differ."
+}

@@ -1,0 +1,70 @@
+{
+  "snapshot": {
+    "chain_id": 1,
+    "block": 26446686,
+    "block_hash": "0xa32c58c4372e43f074ee69a12fe423f524f71f2caab5f92dd2ce856601a01651",
+    "timestamp": 1795061915,
+    "utc": "2026-11-19T04:18:35+00:00",
+    "captured_utc": "2026-11-19T04:18:47.799466+00:00",
+    "base_fee_wei": 97675087,
+    "mode": "latest observed mainnet head, all contract evaluations fixed to this block"
+  },
+  "nav_raw": "1086685391194920056",
+  "nav_usds_per_stusds": "1.086685391194920056",
+  "stusds_chi_ray": "1086685391194920056559351449",
+  "funded_holder": "0x2c7c98a3b1582d83c43987202aeff638312478ae",
+  "holder_balance_stusds_raw": "1739597963807068360203424",
+  "holder_max_withdraw_usds_raw": "0",
+  "holder_max_redeem_shares_raw": "0",
+  "active_usdc_oracle": "0xba3d2dc1670763c6729cc923a922c7513c0f9dd0",
+  "oracle_price_raw": "1086930369592987083839181",
+  "oracle_usdc_per_stusds": "1.086930369592987083839181",
+  "withdraw_one_usds_call": {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 1,
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x99cd4ec3f88a45940936f469e4bb72a2a701eeb9",
+          "from": "0x2c7c98a3b1582d83c43987202aeff638312478ae",
+          "data": "0xb460af940000000000000000000000000000000000000000000000000de0b6b3a76400000000000000000000000000002c7c98a3b1582d83c43987202aeff638312478ae0000000000000000000000002c7c98a3b1582d83c43987202aeff638312478ae"
+        },
+        "0x1938b5e"
+      ]
+    },
+    "response": {
+      "jsonrpc": "2.0",
+      "id": 1,
+      "error": {
+        "code": 3,
+        "message": "execution reverted: StUsds/insufficient-unused-funds",
+        "data": "0x08c379a0000000000000000000000000000000000000000000000000000000000000002000000000000000000000000000000000000000000000000000000000000000205374557364732f696e73756666696369656e742d756e757365642d66756e6473"
+      }
+    }
+  },
+  "redeem_one_share_call": {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 1,
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x99cd4ec3f88a45940936f469e4bb72a2a701eeb9",
+          "from": "0x2c7c98a3b1582d83c43987202aeff638312478ae",
+          "data": "0xba0876520000000000000000000000000000000000000000000000000de0b6b3a76400000000000000000000000000002c7c98a3b1582d83c43987202aeff638312478ae0000000000000000000000002c7c98a3b1582d83c43987202aeff638312478ae"
+        },
+        "0x1938b5e"
+      ]
+    },
+    "response": {
+      "jsonrpc": "2.0",
+      "id": 1,
+      "error": {
+        "code": 3,
+        "message": "execution reverted: StUsds/insufficient-unused-funds",
+        "data": "0x08c379a0000000000000000000000000000000000000000000000000000000000000002000000000000000000000000000000000000000000000000000000000000000205374557364732f696e73756666696369656e742d756e757365642d66756e6473"
+      }
+    }
+  }
+}
