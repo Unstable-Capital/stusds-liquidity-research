@@ -2,7 +2,7 @@
 
 **Read [REPORT.md](REPORT.md)** for the decision memo, one-year plots, longest withdrawal lockups, credit analysis, DEX execution sizes and leverage scenarios.
 
-**Latest router comparison:** [19 November Ethereum KyberSwap versus ParaSwap audit](reports/router_quote_audit_2026-11-19.md), with 42 sized quotes, price plots and complete-router execution simulations. A 2.1m USDC buy returns **9.44% more stUSDS through Kyber**, because its route combines Curve purchases and primary minting; the purchase itself is only **0.149% below NAV**. Current Curve discount value peaks around **3,140 USDS on 649k input**, before gas and financing. Primary withdrawals remain unavailable. The [16 November live check](reports/live_discount_2026-11-16T072136Z.md) is preserved as an earlier snapshot.
+**Latest sale check:** [stUSDS → USDC, 19 November around 02:59 UTC](reports/stusds_to_usdc_2026-11-19.md), with trade sizes in actual stUSDS shares. Selling **175,000 stUSDS** quotes **181,534.88 USDC on Kyber versus 164,889.82 on ParaSwap**, a **10.09% difference**. Both routes execute successfully in same-block read-only simulations; Kyber accesses additional limit-order liquidity. The [earlier two-direction audit](reports/router_quote_audit_2026-11-19.md) and [16 November live check](reports/live_discount_2026-11-16T072136Z.md) remain separately dated evidence.
 
 **New: [episode-by-episode backtest](reports/episode_backtest.md)** covers all 107 periods below 100k of withdrawal capacity, optimized historical purchases, financing after market impact, first full-position redemption, profit attribution and APY. It includes four additional chart sets and complete per-period tables.
 
@@ -27,6 +27,7 @@ Private research for Unstable Capital. The original annual study is anchored to 
 | [Historical episode backtest](reports/episode_backtest.md) | Each episode's entry size, leverage, equity, holding period, net profit, APY and fee/interest attribution |
 | [Backtest execution audit](reports/backtest_execution_scope.md) | Historical callback entry/repayment simulations, one-unit conversion rounding and gas evidence |
 | [19 November router comparison](reports/router_quote_audit_2026-11-19.md) | KyberSwap/ParaSwap price and output by size, actual router simulations, mint versus Curve routing, fees and freshness |
+| [Latest stUSDS sale comparison](reports/stusds_to_usdc_2026-11-19.md) | stUSDS → USDC only, sizes in actual shares, fresh quotes and nine complete-router simulations |
 | `data/backtest/` | Full-year block capacity scan, historical entry quotes, exact interest replay, all financing combinations and result CSVs |
 | `data/processed/` | CSV time series, current snapshots, positions, episodes, quote ladders and scenarios |
 | `data/raw/` | RPC results, event logs, public API responses, source provenance and licenses |

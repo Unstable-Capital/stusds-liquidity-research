@@ -2,7 +2,7 @@
 
 **Decision memo · 16 November 2026**
 
-**Latest price update, 19 November 2026:** [Ethereum KyberSwap versus ParaSwap audit, with size tables, plots and complete-router simulations](reports/router_quote_audit_2026-11-19.md). Kyber's 2.1m USDC purchase returns **9.44% more shares** by combining Curve and direct minting, but is only **0.149% below NAV**. Current main-pool discount uplift peaks near **3,140 USDS on 649k input**, before gas and financing; primary withdrawals remain unavailable. The [16 November, 07:21–07:22 UTC live check](reports/live_discount_2026-11-16T072136Z.md) is an earlier snapshot. The annual analysis below retains its original cutoff.
+**Latest sale update, 19 November 2026 around 02:59 UTC:** [stUSDS → USDC size tables, plot and fresh router simulations](reports/stusds_to_usdc_2026-11-19.md). Selling **175,000 actual stUSDS shares** quotes **181,534.88 USDC through Kyber versus 164,889.82 through ParaSwap**, a **10.09% difference** supported by same-block execution simulations. Kyber accesses additional limit-order liquidity. The [earlier two-direction audit](reports/router_quote_audit_2026-11-19.md) and [16 November live check](reports/live_discount_2026-11-16T072136Z.md) retain their own timestamps. The annual analysis below retains its original cutoff.
 
 **Research window:** 16 November 2025–16 November 2026, with hourly observations and additional block-by-block withdrawal checks.
 
