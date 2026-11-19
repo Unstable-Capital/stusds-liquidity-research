@@ -1,0 +1,1074 @@
+
+ 
+   
+     
+     
+     
+     Get Market price route - Velora Docs 
+     !function(){var b="/docs";
+function a(p){if(p==null)return"/";p=""+p;if(""===p)return"/";return"/"===p.charAt(0)?p:"/"+p}
+function u(p){if(p==null)return p;p=""+p;if(!p||p.charAt(p.length-1)==="/")return p.slice(0,-1);return p}
+function i(p){if(p==null)return p;p=""+p;if(6<=p.length&&p.substring(p.length-6)==="/index")return p.substring(0,p.length-6);if("index"===p)return"";return p}
+var p=(location.pathname||"").split("?")[0].split("#")[0]||"";
+if(b)if(p===b)p="";else if(0===p.indexOf(b+"/"))p=p.substring(b.length);
+p=a(p);p=u(p);p=i(p);p=""===p||"index"===p?"/":a(p);
+document.documentElement.setAttribute("data-current-path",p);
+}(); (() => {
+  const isIOS =
+    /iP(hone|ad|od)/.test(navigator.userAgent) ||
+    (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
+  if (!isIOS) return;
+  const apply = () => {
+    for (const meta of document.querySelectorAll('meta[name="viewport"]')) {
+      const content = meta.getAttribute('content') || '';
+      if (!content.includes('maximum-scale')) {
+        meta.setAttribute('content', content + ', maximum-scale=1');
+      }
+    }
+  };
+  apply();
+  new MutationObserver(apply).observe(document.head, {
+    childList: true,
+    subtree: true,
+    attributes: true,
+    attributeFilter: ['content'],
+  });
+})(); !function(){
+function read(){try{
+var e=performance.getEntriesByType?performance.getEntriesByType("navigation"):[];
+var st=(e[0]&&e[0].serverTiming)||[];
+var g={};
+for(var i=0;i<st.length;i++){var n=st[i].name,d=st[i].description;if(!d)continue;try{d=decodeURIComponent(d)}catch(x){}
+if(n==="country")g.country=d;else if(n==="region")g.region=d;else if(n==="continent")g.continent=d;}
+var w=window;w.mintlify=w.mintlify||{};w.mintlify.geo=g;
+}catch(x){}}
+read();document.addEventListener("DOMContentLoaded",read);
+}(); !function(){try{
+var w=window;w.mintlify=w.mintlify||{};
+var q=w.mintlify.__apiPlaygroundInputsQueue;
+if(!Array.isArray(q)){q=[];w.mintlify.__apiPlaygroundInputsQueue=q;}
+w.mintlify.api=w.mintlify.api||{};
+w.mintlify.api.playground=w.mintlify.api.playground||{};
+if(typeof w.mintlify.api.playground.setServerVariables!=="function"){
+w.mintlify.api.playground.setServerVariables=function(v){q.push({type:"set",variables:v});};
+}
+if(typeof w.mintlify.api.playground.clearServerVariables!=="function"){
+w.mintlify.api.playground.clearServerVariables=function(){q.push({type:"clear"});};
+}
+}catch(e){}}(); (function(){
+if(typeof CSS==="undefined"||!("registerProperty" in CSS))return;
+if(CSS.supports&&CSS.supports("-webkit-backdrop-filter:none"))return;
+var n=["--scroll-area-overflow-x-start","--scroll-area-overflow-x-end","--scroll-area-overflow-y-start","--scroll-area-overflow-y-end"];
+var d={"syntax":"<length>","inherits":false,"initialValue":"0px"};
+for(var i=0;i<n.length;i++){try{CSS.registerProperty({name:n[i],syntax:d.syntax,inherits:d.inherits,initialValue:d.initialValue})}catch(e){}}
+})(); (function genericBannerScriptFn(bannerDismissedKey, attr) {
+	try {
+		const bannerText = document.querySelector("div#banner")?.innerText;
+		if (!!bannerText) {
+			for (let i = 0; i < localStorage.length; i++) {
+				const key = localStorage.key(i);
+				if (!key?.endsWith(bannerDismissedKey)) continue;
+				if (localStorage.getItem(key) !== bannerText) continue;
+				document.documentElement.setAttribute(attr, "hidden");
+				return;
+			}
+			document.documentElement.setAttribute(attr, "visible");
+			return;
+		}
+		for (let i = 0; i < localStorage.length; i++) {
+			const key = localStorage.key(i);
+			if (!key?.endsWith(bannerDismissedKey)) continue;
+			if (!localStorage.getItem(key)) continue;
+			document.documentElement.setAttribute(attr, "hidden");
+			return;
+		}
+		document.documentElement.setAttribute(attr, "visible");
+	} catch (e) {
+		document.documentElement.setAttribute(attr, "hidden");
+	}
+})(
+  "bannerDismissed",
+  "data-banner-state",
+) (function(){var d=document.documentElement,p=null;if(!p){try{p=localStorage.getItem("isDarkMode")}catch(e){}if(p==='true')p='dark';else if(p==='false')p='light';if(p!=='light'&&p!=='dark'&&p!=='system')p="system"}var r=p==='system'?(matchMedia("(prefers-color-scheme: dark)").matches?'dark':'light'):p;d.classList.remove(r==='dark'?'light':'dark');d.classList.add(r);d.setAttribute("data-theme-preference",p)})(); {"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://www.velora.xyz/#organization","name":"Velora Docs","url":"https://www.velora.xyz","logo":{"@type":"ImageObject","url":"https://mintcdn.com/velodocs/A59HRcccNJjd1azG/logo/light.svg?fit=max&auto=format&n=A59HRcccNJjd1azG&q=85&s=1353331eca9540e387a88b50d9803f01"}},{"@type":"WebSite","@id":"https://www.velora.xyz/docs#website","name":"Velora Docs","url":"https://www.velora.xyz/docs","publisher":{"@id":"https://www.velora.xyz/#organization"}},{"@type":"WebPage","@id":"https://www.velora.xyz/docs/api-reference/market/prices#webpage","url":"https://www.velora.xyz/docs/api-reference/market/prices","name":"Get Market price route","description":"Get a Market route from the Velora aggregator.","dateModified":"2026-06-14T22:43:57.000Z","isPartOf":{"@id":"https://www.velora.xyz/docs#website"},"breadcrumb":{"@id":"https://www.velora.xyz/docs/api-reference/market/prices#breadcrumb"}},{"@type":"BreadcrumbList","@id":"https://www.velora.xyz/docs/api-reference/market/prices#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Market API","item":"https://www.velora.xyz/docs/api-reference/market/overview"},{"@type":"ListItem","position":2,"name":"Get Market price route","item":"https://www.velora.xyz/docs/api-reference/market/prices"}]},{"@type":["TechArticle","APIReference"],"@id":"https://www.velora.xyz/docs/api-reference/market/prices#apireference","headline":"Get Market price route","name":"Get Market price route","description":"Get a Market route from the Velora aggregator.","url":"https://www.velora.xyz/docs/api-reference/market/prices","mainEntityOfPage":{"@id":"https://www.velora.xyz/docs/api-reference/market/prices#webpage"},"dateModified":"2026-06-14T22:43:57.000Z","publisher":{"@id":"https://www.velora.xyz/#organization"},"isPartOf":{"@id":"https://www.velora.xyz/docs#website"}}]} {"@context":"https://schema.org","@type":"WebSite","name":"Velora Docs","publisher":{"@type":"Organization","name":"Velora Docs"},"provider":{"@type":"Organization","name":"Mintlify","url":"https://mintlify.com"}} /* cyrillic-ext */
+@font-face {
+  font-family: 'Geist';
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url(/docs/_mintlify/assets/fonts/google/s/geist/v5/gyB8hwUxId8gMEwZKFqHP7Tc.woff2) format('woff2');
+  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+/* cyrillic */
+@font-face {
+  font-family: 'Geist';
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url(/docs/_mintlify/assets/fonts/google/s/geist/v5/gyB8hwUxId8gMEwZKFOHP7Tc.woff2) format('woff2');
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+/* vietnamese */
+@font-face {
+  font-family: 'Geist';
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url(/docs/_mintlify/assets/fonts/google/s/geist/v5/gyB8hwUxId8gMEwZKFiHP7Tc.woff2) format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Geist';
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url(/docs/_mintlify/assets/fonts/google/s/geist/v5/gyB8hwUxId8gMEwZKFmHP7Tc.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Geist';
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url(/docs/_mintlify/assets/fonts/google/s/geist/v5/gyB8hwUxId8gMEwZKFeHPw.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* cyrillic-ext */
+@font-face {
+  font-family: 'Geist';
+  font-style: italic;
+  font-weight: 500;
+  font-display: swap;
+  src: url(/docs/_mintlify/assets/fonts/google/s/geist/v5/gyB8hwUxId8gMEwZKFqHP7Tc.woff2) format('woff2');
+  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+/* cyrillic */
+@font-face {
+  font-family: 'Geist';
+  font-style: italic;
+  font-weight: 500;
+  font-display: swap;
+  src: url(/docs/_mintlify/assets/fonts/google/s/geist/v5/gyB8hwUxId8gMEwZKFOHP7Tc.woff2) format('woff2');
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+/* vietnamese */
+@font-face {
+  font-family: 'Geist';
+  font-style: italic;
+  font-weight: 500;
+  font-display: swap;
+  src: url(/docs/_mintlify/assets/fonts/google/s/geist/v5/gyB8hwUxId8gMEwZKFiHP7Tc.woff2) format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Geist';
+  font-style: italic;
+  font-weight: 500;
+  font-display: swap;
+  src: url(/docs/_mintlify/assets/fonts/google/s/geist/v5/gyB8hwUxId8gMEwZKFmHP7Tc.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Geist';
+  font-style: italic;
+  font-weight: 500;
+  font-display: swap;
+  src: url(/docs/_mintlify/assets/fonts/google/s/geist/v5/gyB8hwUxId8gMEwZKFeHPw.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* cyrillic-ext */
+@font-face {
+  font-family: 'Geist';
+  font-style: italic;
+  font-weight: 600;
+  font-display: swap;
+  src: url(/docs/_mintlify/assets/fonts/google/s/geist/v5/gyB8hwUxId8gMEwZKFqHP7Tc.woff2) format('woff2');
+  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+/* cyrillic */
+@font-face {
+  font-family: 'Geist';
+  font-style: italic;
+  font-weight: 600;
+  font-display: swap;
+  src: url(/docs/_mintlify/assets/fonts/google/s/geist/v5/gyB8hwUxId8gMEwZKFOHP7Tc.woff2) format('woff2');
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+/* vietnamese */
+@font-face {
+  font-family: 'Geist';
+  font-style: italic;
+  font-weight: 600;
+  font-display: swap;
+  src: url(/docs/_mintlify/assets/fonts/google/s/geist/v5/gyB8hwUxId8gMEwZKFiHP7Tc.woff2) format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Geist';
+  font-style: italic;
+  font-weight: 600;
+  font-display: swap;
+  src: url(/docs/_mintlify/assets/fonts/google/s/geist/v5/gyB8hwUxId8gMEwZKFmHP7Tc.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Geist';
+  font-style: italic;
+  font-weight: 600;
+  font-display: swap;
+  src: url(/docs/_mintlify/assets/fonts/google/s/geist/v5/gyB8hwUxId8gMEwZKFeHPw.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* cyrillic-ext */
+@font-face {
+  font-family: 'Geist';
+  font-style: italic;
+  font-weight: 700;
+  font-display: swap;
+  src: url(/docs/_mintlify/assets/fonts/google/s/geist/v5/gyB8hwUxId8gMEwZKFqHP7Tc.woff2) format('woff2');
+  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+/* cyrillic */
+@font-face {
+  font-family: 'Geist';
+  font-style: italic;
+  font-weight: 700;
+  font-display: swap;
+  src: url(/docs/_mintlify/assets/fonts/google/s/geist/v5/gyB8hwUxId8gMEwZKFOHP7Tc.woff2) format('woff2');
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+/* vietnamese */
+@font-face {
+  font-family: 'Geist';
+  font-style: italic;
+  font-weight: 700;
+  font-display: swap;
+  src: url(/docs/_mintlify/assets/fonts/google/s/geist/v5/gyB8hwUxId8gMEwZKFiHP7Tc.woff2) format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Geist';
+  font-style: italic;
+  font-weight: 700;
+  font-display: swap;
+  src: url(/docs/_mintlify/assets/fonts/google/s/geist/v5/gyB8hwUxId8gMEwZKFmHP7Tc.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Geist';
+  font-style: italic;
+  font-weight: 700;
+  font-display: swap;
+  src: url(/docs/_mintlify/assets/fonts/google/s/geist/v5/gyB8hwUxId8gMEwZKFeHPw.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* cyrillic-ext */
+@font-face {
+  font-family: 'Geist';
+  font-style: italic;
+  font-weight: 800;
+  font-display: swap;
+  src: url(/docs/_mintlify/assets/fonts/google/s/geist/v5/gyB8hwUxId8gMEwZKFqHP7Tc.woff2) format('woff2');
+  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+/* cyrillic */
+@font-face {
+  font-family: 'Geist';
+  font-style: italic;
+  font-weight: 800;
+  font-display: swap;
+  src: url(/docs/_mintlify/assets/fonts/google/s/geist/v5/gyB8hwUxId8gMEwZKFOHP7Tc.woff2) format('woff2');
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+/* vietnamese */
+@font-face {
+  font-family: 'Geist';
+  font-style: italic;
+  font-weight: 800;
+  font-display: swap;
+  src: url(/docs/_mintlify/assets/fonts/google/s/geist/v5/gyB8hwUxId8gMEwZKFiHP7Tc.woff2) format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Geist';
+  font-style: italic;
+  font-weight: 800;
+  font-display: swap;
+  src: url(/docs/_mintlify/assets/fonts/google/s/geist/v5/gyB8hwUxId8gMEwZKFmHP7Tc.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Geist';
+  font-style: italic;
+  font-weight: 800;
+  font-display: swap;
+  src: url(/docs/_mintlify/assets/fonts/google/s/geist/v5/gyB8hwUxId8gMEwZKFeHPw.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* cyrillic-ext */
+@font-face {
+  font-family: 'Geist';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(/docs/_mintlify/assets/fonts/google/s/geist/v5/gyByhwUxId8gMEwRGFWfOw.woff2) format('woff2');
+  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+/* cyrillic */
+@font-face {
+  font-family: 'Geist';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(/docs/_mintlify/assets/fonts/google/s/geist/v5/gyByhwUxId8gMEwYGFWfOw.woff2) format('woff2');
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+/* vietnamese */
+@font-face {
+  font-family: 'Geist';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(/docs/_mintlify/assets/fonts/google/s/geist/v5/gyByhwUxId8gMEwTGFWfOw.woff2) format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Geist';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(/docs/_mintlify/assets/fonts/google/s/geist/v5/gyByhwUxId8gMEwSGFWfOw.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Geist';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(/docs/_mintlify/assets/fonts/google/s/geist/v5/gyByhwUxId8gMEwcGFU.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* cyrillic-ext */
+@font-face {
+  font-family: 'Geist';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url(/docs/_mintlify/assets/fonts/google/s/geist/v5/gyByhwUxId8gMEwRGFWfOw.woff2) format('woff2');
+  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+/* cyrillic */
+@font-face {
+  font-family: 'Geist';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url(/docs/_mintlify/assets/fonts/google/s/geist/v5/gyByhwUxId8gMEwYGFWfOw.woff2) format('woff2');
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+/* vietnamese */
+@font-face {
+  font-family: 'Geist';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url(/docs/_mintlify/assets/fonts/google/s/geist/v5/gyByhwUxId8gMEwTGFWfOw.woff2) format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Geist';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url(/docs/_mintlify/assets/fonts/google/s/geist/v5/gyByhwUxId8gMEwSGFWfOw.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Geist';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url(/docs/_mintlify/assets/fonts/google/s/geist/v5/gyByhwUxId8gMEwcGFU.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* cyrillic-ext */
+@font-face {
+  font-family: 'Geist';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url(/docs/_mintlify/assets/fonts/google/s/geist/v5/gyByhwUxId8gMEwRGFWfOw.woff2) format('woff2');
+  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+/* cyrillic */
+@font-face {
+  font-family: 'Geist';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url(/docs/_mintlify/assets/fonts/google/s/geist/v5/gyByhwUxId8gMEwYGFWfOw.woff2) format('woff2');
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+/* vietnamese */
+@font-face {
+  font-family: 'Geist';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url(/docs/_mintlify/assets/fonts/google/s/geist/v5/gyByhwUxId8gMEwTGFWfOw.woff2) format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Geist';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url(/docs/_mintlify/assets/fonts/google/s/geist/v5/gyByhwUxId8gMEwSGFWfOw.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Geist';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url(/docs/_mintlify/assets/fonts/google/s/geist/v5/gyByhwUxId8gMEwcGFU.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* cyrillic-ext */
+@font-face {
+  font-family: 'Geist';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(/docs/_mintlify/assets/fonts/google/s/geist/v5/gyByhwUxId8gMEwRGFWfOw.woff2) format('woff2');
+  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+/* cyrillic */
+@font-face {
+  font-family: 'Geist';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(/docs/_mintlify/assets/fonts/google/s/geist/v5/gyByhwUxId8gMEwYGFWfOw.woff2) format('woff2');
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+/* vietnamese */
+@font-face {
+  font-family: 'Geist';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(/docs/_mintlify/assets/fonts/google/s/geist/v5/gyByhwUxId8gMEwTGFWfOw.woff2) format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Geist';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(/docs/_mintlify/assets/fonts/google/s/geist/v5/gyByhwUxId8gMEwSGFWfOw.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Geist';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(/docs/_mintlify/assets/fonts/google/s/geist/v5/gyByhwUxId8gMEwcGFU.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* cyrillic-ext */
+@font-face {
+  font-family: 'Geist';
+  font-style: normal;
+  font-weight: 800;
+  font-display: swap;
+  src: url(/docs/_mintlify/assets/fonts/google/s/geist/v5/gyByhwUxId8gMEwRGFWfOw.woff2) format('woff2');
+  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+/* cyrillic */
+@font-face {
+  font-family: 'Geist';
+  font-style: normal;
+  font-weight: 800;
+  font-display: swap;
+  src: url(/docs/_mintlify/assets/fonts/google/s/geist/v5/gyByhwUxId8gMEwYGFWfOw.woff2) format('woff2');
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+/* vietnamese */
+@font-face {
+  font-family: 'Geist';
+  font-style: normal;
+  font-weight: 800;
+  font-display: swap;
+  src: url(/docs/_mintlify/assets/fonts/google/s/geist/v5/gyByhwUxId8gMEwTGFWfOw.woff2) format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Geist';
+  font-style: normal;
+  font-weight: 800;
+  font-display: swap;
+  src: url(/docs/_mintlify/assets/fonts/google/s/geist/v5/gyByhwUxId8gMEwSGFWfOw.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Geist';
+  font-style: normal;
+  font-weight: 800;
+  font-display: swap;
+  src: url(/docs/_mintlify/assets/fonts/google/s/geist/v5/gyByhwUxId8gMEwcGFU.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+ 
+     @font-face{font-family:Inter;font-style:normal;font-weight:100 900;font-display:swap;src:url(/docs/_mintlify/assets/fonts/inter/Inter-latin.woff2)format("woff2");unicode-range:U+??,U+131,U+152-153,U+2BB-2BC,U+2C6,U+2DA,U+2DC,U+304,U+308,U+329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:Inter;font-style:normal;font-weight:100 900;font-display:swap;src:url(/docs/_mintlify/assets/fonts/inter/Inter-latin-ext.woff2)format("woff2");unicode-range:U+100-2BA,U+2BD-2C5,U+2C7-2CC,U+2CE-2D7,U+2DD-2FF,U+304,U+308,U+329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}@font-face{font-family:Inter;font-style:normal;font-weight:100 900;font-display:swap;src:url(/docs/_mintlify/assets/fonts/inter/Inter-vietnamese.woff2)format("woff2");unicode-range:U+102-103,U+110-111,U+128-129,U+168-169,U+1A0-1A1,U+1AF-1B0,U+300-301,U+303-304,U+308-309,U+323,U+329,U+1EA0-1EF9,U+20AB}@font-face{font-family:Inter;font-style:normal;font-weight:100 900;font-display:swap;src:url(/docs/_mintlify/assets/fonts/inter/Inter-cyrillic.woff2)format("woff2");unicode-range:U+301,U+400-45F,U+490-491,U+4B0-4B1,U+2116}@font-face{font-family:Inter;font-style:normal;font-weight:100 900;font-display:swap;src:url(/docs/_mintlify/assets/fonts/inter/Inter-cyrillic-ext.woff2)format("woff2");unicode-range:U+460-52F,U+1C80-1C8A,U+20B4,U+2DE0-2DFF,U+A640-A69F,U+FE2E-FE2F}@font-face{font-family:Inter;font-style:normal;font-weight:100 900;font-display:swap;src:url(/docs/_mintlify/assets/fonts/inter/Inter-greek.woff2)format("woff2");unicode-range:U+370-377,U+37A-37F,U+384-38A,U+38C,U+38E-3A1,U+3A3-3FF}@font-face{font-family:Inter;font-style:normal;font-weight:100 900;font-display:swap;src:url(/docs/_mintlify/assets/fonts/inter/Inter-greek-ext.woff2)format("woff2");unicode-range:U+1F??}@font-face{font-family:Paper Mono;src:url(/docs/_mintlify/assets/fonts/PaperMono-Variable.woff2)format("woff2");font-weight:100 800;font-display:swap}:root{--font-inter:"Inter";--font-paper-mono:"Paper Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace}@font-face{font-family:Inter;font-style:italic;font-weight:100 900;font-display:swap;src:url(/docs/_mintlify/assets/fonts/inter/Inter-italic-cyrillic-ext.woff2)format("woff2");unicode-range:U+460-52F,U+1C80-1C8A,U+20B4,U+2DE0-2DFF,U+A640-A69F,U+FE2E-FE2F}@font-face{font-family:Inter;font-style:italic;font-weight:100 900;font-display:swap;src:url(/docs/_mintlify/assets/fonts/inter/Inter-italic-cyrillic.woff2)format("woff2");unicode-range:U+301,U+400-45F,U+490-491,U+4B0-4B1,U+2116}@font-face{font-family:Inter;font-style:italic;font-weight:100 900;font-display:swap;src:url(/docs/_mintlify/assets/fonts/inter/Inter-italic-greek-ext.woff2)format("woff2");unicode-range:U+1F??}@font-face{font-family:Inter;font-style:italic;font-weight:100 900;font-display:swap;src:url(/docs/_mintlify/assets/fonts/inter/Inter-italic-greek.woff2)format("woff2");unicode-range:U+370-377,U+37A-37F,U+384-38A,U+38C,U+38E-3A1,U+3A3-3FF}@font-face{font-family:Inter;font-style:italic;font-weight:100 900;font-display:swap;src:url(/docs/_mintlify/assets/fonts/inter/Inter-italic-vietnamese.woff2)format("woff2");unicode-range:U+102-103,U+110-111,U+128-129,U+168-169,U+1A0-1A1,U+1AF-1B0,U+300-301,U+303-304,U+308-309,U+323,U+329,U+1EA0-1EF9,U+20AB}@font-face{font-family:Inter;font-style:italic;font-weight:100 900;font-display:swap;src:url(/docs/_mintlify/assets/fonts/inter/Inter-italic-latin-ext.woff2)format("woff2");unicode-range:U+100-2BA,U+2BD-2C5,U+2C7-2CC,U+2CE-2D7,U+2DD-2FF,U+304,U+308,U+329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}@font-face{font-family:Inter;font-style:italic;font-weight:100 900;font-display:swap;src:url(/docs/_mintlify/assets/fonts/inter/Inter-italic-latin.woff2)format("woff2");unicode-range:U+??,U+131,U+152-153,U+2BB-2BC,U+2C6,U+2DA,U+2DC,U+304,U+308,U+329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD} 
+     :root {
+  --font-family-headings-custom: "Geist", -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+  
+  --font-family-body-custom: var(--font-inter), -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+  
+  
+} 
+     
+      window.process = window.process || { env: {} };
+     
+     (function(){var ran=false;function run(){if(ran)return;ran=true;var s=document.createElement('script');s.type='module';s.crossOrigin='';s.fetchPriority='low';s.src=(globalThis.__mintAssets||"/docs/_mintlify/assets/")+"index-D_TPYpeF.js?dpl=dpl_J2QdBVuN65x4CCtpqPb371YPt4xi";document.head.appendChild(s)}function arm(){if(document.visibilityState==='hidden')return run();requestAnimationFrame(run);document.addEventListener('visibilitychange',run,{once:true});setTimeout(run,5000)}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',arm,{once:true});else arm()})() 
+     
+   
+   
+     
+     .base-ui-disable-scrollbar{scrollbar-width:none}.base-ui-disable-scrollbar::-webkit-scrollbar{display:none} (function(){var d=document.documentElement,p=null;if(!p){try{p=localStorage.getItem("isDarkMode")}catch(e){}if(p==='true')p='dark';else if(p==='false')p='light';if(p!=='light'&&p!=='dark'&&p!=='system')p="system"}var r=p==='system'?(matchMedia("(prefers-color-scheme: dark)").matches?'dark':'light'):p;d.classList.remove(r==='dark'?'light':'dark');d.classList.add(r);d.setAttribute("data-theme-preference",p)})(); Documentation Index Fetch the complete documentation index at:   /docs/llms.txt Use this file to discover all available pages before exploring further. (function bannerScriptFn(bannerByLocale, defaultLang, validLangs, attr, bannerDismissedKey) {
+	try {
+		let pathSegments = [];
+		try {
+			pathSegments = window.location.pathname.split("/").filter((segment) => segment !== "" && segment !== "global").slice(0, 2);
+		} catch {
+			pathSegments = [];
+		}
+		const matchedLang = pathSegments.map((seg) => validLangs.find((lang) => lang.toLowerCase() === seg.toLowerCase())).find((lang) => lang !== void 0);
+		const candidates = [];
+		if (matchedLang) candidates.push(matchedLang);
+		else candidates.push(defaultLang);
+		candidates.push("global");
+		let content = void 0;
+		let usedLang = void 0;
+		for (const key of candidates) {
+			if (!key) continue;
+			const banner = bannerByLocale[key];
+			if (!banner?.content) continue;
+			content = banner.content;
+			usedLang = key;
+			break;
+		}
+		if (!content) {
+			document.documentElement.setAttribute(attr, "hidden");
+			return;
+		}
+		let shouldShow = true;
+		let i = 0;
+		while (i < localStorage.length) {
+			const key = localStorage.key(i);
+			i++;
+			if (!key?.endsWith(bannerDismissedKey)) continue;
+			const langSpecificDismissal = localStorage.getItem(key);
+			if (!!langSpecificDismissal && langSpecificDismissal === content) {
+				shouldShow = false;
+				break;
+				//!key.startsWith("lang:")) makes this backwards compatible with removing legacy local storage
+			} else if (usedLang && (key.startsWith(`lang:${usedLang}_`) || !key.startsWith("lang:"))) {
+				localStorage.removeItem(key);
+				i--;
+			}
+		}
+		document.documentElement.setAttribute(attr, shouldShow ? "visible" : "hidden");
+	} catch (e) {
+		console.error(e);
+		document.documentElement.setAttribute(attr, "hidden");
+	}
+})(
+  {"global":{"content":"Building an AI agent? See [llms.txt](/docs/llms.txt) and [llms-full.txt](/docs/llms-full.txt).","dismissible":true}},
+  "en",
+  [],
+  "data-banner-state",
+  "bannerDismissed",
+) :root {
+  --font-family-headings-custom: "Geist", -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+  
+  --font-family-body-custom: var(--font-inter), -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+  
+  
+} :root {
+    --primary: 255 106 31;
+    --primary-light: 255 106 31;
+    --primary-dark: 255 106 31;
+    --tooltip-foreground: 255 255 255;
+    --background-light: 255 255 255;
+    --background-dark: 14 11 11;
+    --gray-50: 250 246 243;
+    --gray-100: 245 241 238;
+    --gray-200: 230 225 223;
+    --gray-300: 213 209 206;
+    --gray-400: 166 161 159;
+    --gray-500: 119 115 112;
+    --gray-600: 87 83 80;
+    --gray-700: 70 65 63;
+    --gray-800: 45 40 38;
+    --gray-900: 30 26 23;
+    --gray-950: 17 13 11;
+  } (function applyNavbarTransition(navbarTransitionId) {
+	function setIsOpaque() {
+		const offset = 50;
+		let isOpaque = false;
+		if (window.scrollY > offset) isOpaque = true;
+		else isOpaque = false;
+		const el = document.getElementById(navbarTransitionId);
+		if (!el || !el.hasAttribute("data-is-opaque")) return;
+		el.setAttribute("data-is-opaque", `${!!isOpaque}`);
+	}
+	/** https://github.com/pacocoursey/next-themes/blob/a7eeabc39cfb37d74ea3d82eac674d0e1851b1cb/next-themes/src/index.tsx#L234-L253 */
+	function disableAnimation() {
+		const css = document.createElement("style");
+		const scope = `#${navbarTransitionId}`;
+		css.appendChild(document.createTextNode(`${scope},${scope} *,${scope} *::before,${scope} *::after{-webkit-transition:none!important;-moz-transition:none!important;-o-transition:none!important;-ms-transition:none!important;transition:none!important}`));
+		document.head.appendChild(css);
+		return function() {
+			window.getComputedStyle(document.body);
+			setTimeout(() => {
+				document.head.removeChild(css);
+			}, 1);
+		};
+	}
+	const restoreAnimation = disableAnimation();
+	function done() {
+		window.removeEventListener("scroll", setIsOpaque);
+		document.removeEventListener("DOMContentLoaded", setIsOpaque);
+		setIsOpaque();
+		restoreAnimation();
+	}
+	window.addEventListener("scroll", setIsOpaque, { passive: true });
+	document.addEventListener("DOMContentLoaded", setIsOpaque);
+	("requestAnimationFrame" in globalThis ? requestAnimationFrame : setTimeout)(setIsOpaque);
+	if (document.readyState === "complete") done();
+	else window.addEventListener("load", done, { once: true });
+})("navbar-transition") (function () {
+  var measure = function measureScrollMarginTop() {
+	const chromeElements = document.querySelectorAll("header#navbar, [data-top-chrome]");
+	let chromeBottom = 0;
+	chromeElements.forEach((element) => {
+		const rect = element.getBoundingClientRect();
+		if (rect.height > 0) chromeBottom = Math.max(chromeBottom, rect.bottom);
+	});
+	let containerTop = 0;
+	const contentContainer = document.getElementById("content-container");
+	if (contentContainer) {
+		const { overflowY } = getComputedStyle(contentContainer);
+		if (overflowY === "auto" || overflowY === "scroll") containerTop = Math.max(0, contentContainer.getBoundingClientRect().top);
+	}
+	const scrollMt = `${Math.round(Math.max(0, chromeBottom - containerTop)) + 40}px`;
+	const rootStyle = document.documentElement.style;
+	if (rootStyle.getPropertyValue("--scroll-mt") !== scrollMt) rootStyle.setProperty("--scroll-mt", scrollMt);
+};
+  (function watchScrollMarginTop(measure) {
+	let observed = [];
+	let frame = 0;
+	const resizeObserver = typeof ResizeObserver === "undefined" ? null : new ResizeObserver(schedule);
+	function run() {
+		const elements = Array.from(document.querySelectorAll("header#navbar, [data-top-chrome]"));
+		if ((elements.length !== observed.length || elements.some((element, index) => element !== observed[index])) && resizeObserver) {
+			resizeObserver.disconnect();
+			elements.forEach((element) => resizeObserver.observe(element));
+		}
+		observed = elements;
+		measure();
+	}
+	function schedule() {
+		if (frame) return;
+		frame = requestAnimationFrame(() => {
+			frame = 0;
+			run();
+		});
+	}
+	const chromeSelector = "header#navbar, [data-top-chrome]";
+	function touchesChrome(mutation) {
+		const target = mutation.target;
+		if (target instanceof Element && target.closest(chromeSelector)) return true;
+		for (const node of mutation.addedNodes) if (node instanceof Element && (node.matches(chromeSelector) || node.querySelector(chromeSelector))) return true;
+		for (const node of mutation.removedNodes) if (node instanceof Element && (node.matches(chromeSelector) || node.querySelector(chromeSelector))) return true;
+		return false;
+	}
+	new MutationObserver((mutations) => {
+		if (mutations.some(touchesChrome)) schedule();
+	}).observe(document.documentElement, {
+		childList: true,
+		subtree: true
+	});
+	window.addEventListener("resize", schedule);
+	if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", run);
+	run();
+})(measure);
+  (function pinInitialHash(measure) {
+	const hash = window.location.hash.slice(1);
+	if (!hash) return;
+	function isSmooth() {
+		return getComputedStyle(document.documentElement).scrollBehavior === "smooth";
+	}
+	function pin(behavior) {
+		const target = document.getElementById(hash);
+		if (!target) return false;
+		measure();
+		target.scrollIntoView(behavior ? { behavior } : void 0);
+		return true;
+	}
+	if (document.readyState === "complete") {
+		pin();
+		return;
+	}
+	const observer = new MutationObserver(() => {
+		if (!isSmooth() && pin("instant")) stop();
+	});
+	function stop() {
+		observer.disconnect();
+		window.removeEventListener("load", onLoad);
+	}
+	function settle() {
+		const inputEvents = [
+			"wheel",
+			"touchstart",
+			"keydown",
+			"pointerdown"
+		];
+		let ticks = 0;
+		let lastY = window.scrollY;
+		const interval = setInterval(() => {
+			ticks += 1;
+			const target = document.getElementById(hash);
+			if (!target || ticks >= 6) return done();
+			const scrolling = Math.abs(window.scrollY - lastY) > 1;
+			lastY = window.scrollY;
+			if (scrolling) return;
+			const margin = parseFloat(getComputedStyle(target).scrollMarginTop) || 0;
+			if (Math.abs(target.getBoundingClientRect().top - margin) > 4) pin();
+		}, 350);
+		function done() {
+			clearInterval(interval);
+			inputEvents.forEach((event) => window.removeEventListener(event, done));
+		}
+		inputEvents.forEach((event) => window.addEventListener(event, done, { passive: true }));
+	}
+	function onLoad() {
+		const smooth = isSmooth();
+		stop();
+		if (smooth) requestAnimationFrame(() => {
+			pin();
+			settle();
+		});
+	}
+	window.addEventListener("load", onLoad);
+	observer.observe(document.documentElement, {
+		childList: true,
+		subtree: true
+	});
+	if (!isSmooth() && pin("instant")) stop();
+})(measure);
+})(); Skip to main content (function assistantScriptFn(storageKey, widthKey, cssVar, hasChatPermissions) {
+  var defaultWidth = 368;
+  try {
+    var isMobile = window.matchMedia('(max-width: 1024px)').matches;
+    if (isMobile || !hasChatPermissions) {
+      document.documentElement.style.setProperty(cssVar, '0px');
+      document.documentElement.setAttribute('data-assistant-state', 'closed');
+      if (!hasChatPermissions) localStorage.setItem(storageKey, 'false');
+      return;
+    }
+    var raw = localStorage.getItem(storageKey);
+    if (raw === null) {
+      document.documentElement.style.setProperty(cssVar, '0px');
+      document.documentElement.setAttribute('data-assistant-state', 'closed');
+      return;
+    }
+    var isOpen = JSON.parse(raw);
+    var widthRaw = localStorage.getItem(widthKey);
+    var width = widthRaw !== null ? JSON.parse(widthRaw) : defaultWidth;
+    document.documentElement.style.setProperty(cssVar, isOpen ? width + 'px' : '0px');
+    document.documentElement.setAttribute('data-assistant-state', isOpen ? 'open' : 'closed');
+  } catch (e) {
+    document.documentElement.style.setProperty(cssVar, '0px');
+    document.documentElement.setAttribute('data-assistant-state', 'closed');
+  }
+})(
+    "chat-assistant-sheet-open",
+    "chat-assistant-sheet-width",
+    "--assistant-sheet-width",
+    false
+  ) html{--assistant-sheet-width:0px!important} html[data-current-path="/"] div:has(>.nav-tabs){display:none!important}html[data-current-path="/"] #navbar{border-bottom:none!important}html[data-current-path="/"] button.lg\:hidden{display:none!important}html[data-current-path="/"] [aria-label*="more"i],html[data-current-path="/"] [data-contextual],html[data-current-path="/"] button:has(>svg.lucide-chevron-down){display:none!important}#background-color{background-image:url("/docs/images/hero-bg-light.svg")!important;background-repeat:no-repeat!important;background-position:center center!important;background-size:cover!important}html.dark #background-color{background-image:url("/docs/images/hero-bg-dark.svg")!important}#navbar-transition{background-color:transparent!important}.card{background-color:#ffffff!important;border-color:rgba(15, 23, 42, 0.08)!important;border-radius:16px!important;box-shadow:0 1px 2px rgba(15, 23, 42, 0.04), 0 8px 24px rgba(15, 23, 42, 0.06);transition:transform .18s ease, border-color .18s ease, box-shadow .18s ease}.card:hover{transform:translateY(-2px);box-shadow:0 2px 4px rgba(255, 106, 31, 0.10), 0 16px 40px rgba(255, 106, 31, 0.12)}.card svg{color:#FF6A1F!important}.card [data-component-part="card-title"]{color:#141822!important}.card .prose{color:#525C70!important}html.dark .card{background-color:#171B25!important;border-color:rgba(255, 255, 255, 0.12)!important;box-shadow:inset 0 1px 0 rgba(255, 255, 255, 0.04), 0 1px 2px rgba(0, 0, 0, 0.3), 0 8px 24px rgba(0, 0, 0, 0.2)}html.dark .card [data-component-part="card-title"]{color:#EDEFF3!important}html.dark .card .prose{color:#B4BBC8!important}.sidebar-group a[aria-current="page"]{background-color:transparent!important;background-image:none!important;border-radius:0!important;box-shadow:inset 3px 0 0 #FF6A1F!important}#sidebar [class*="bg-gradient-to-b"]{background-image:none!important} Building an AI agent? See  llms.txt  and  llms-full.txt . (function(){var h=0;document.querySelectorAll("div#banner").forEach(function(b){h=Math.max(h,b.offsetHeight);});var s=document.documentElement.style;if(h>0&&s.getPropertyValue('--banner-height')!==h+'px')s.setProperty('--banner-height',h+'px');})(); Velora Docs  home page Search... ⌘ K Launch app Launch app Search... Navigation Market API Get Market price route Overview Integrate Delta API Market API AI Agents API Reference Resources :root{--topbar-tabs-height:3rem} Get started Introduction Troubleshooting Delta API Overview GET Quote GET Prices GET Bridge routes GET Bridge protocols GET Yield strategies GET Token support POST Build order POST Build cancellation POST Submit order POST Cancel orders GET List orders GET Order by ID GET Order by hash GET Fillable balance GET Solver agents Market API Overview GET Prices GET Quote POST Transactions GET Swap OTC API Overview POST Submit order GET Order by hash GET Maker orders GET Taker orders GET Fillable balance (function () {
+  try {
+    if (window.__mintlifyInitialSidebarScrollDone) return;
+
+    var items = document.querySelectorAll('#sidebar [data-active-nav-item], #sidebar-content [data-active-nav-item]');
+    var item = null;
+    for (var i = 0; i < items.length; i++) {
+      if (items[i].getClientRects().length) {
+        item = items[i];
+        break;
+      }
+    }
+    if (!item) return;
+    window.__mintlifyInitialSidebarScrollDone = true;
+
+    var parent = item.closest('[data-component-part="scroll-area-viewport"]');
+    if (!parent) {
+      parent = item.parentElement;
+      while (parent) {
+        var style = getComputedStyle(parent);
+        if (style.overflowY === 'auto' || style.overflowY === 'scroll') break;
+        parent = parent.parentElement;
+      }
+    }
+    if (!parent) return;
+
+    var parentRect = parent.getBoundingClientRect();
+    var itemRect = item.getBoundingClientRect();
+    if (itemRect.top >= parentRect.top && itemRect.bottom <= parentRect.bottom) return;
+
+    var itemTopRelative = itemRect.top - parentRect.top + parent.scrollTop;
+    parent.scrollTop = itemTopRelative - parentRect.height / 2 + itemRect.height / 2;
+  } catch (e) {}
+})(); document.documentElement.setAttribute('data-page-mode', "none"); html{background:rgb(var(--background-light))!important}html.dark{background:rgb(var(--background-dark))!important}html body{background:transparent!important} Get a Market route for a token pair cURL curl  --request  GET  \ 
+   --url  https://api.velora.xyz/prices import requests
+
+url = "https://api.velora.xyz/prices"
+
+response = requests.get(url)
+
+print(response.text) const options = {method: 'GET'};
+
+fetch('https://api.velora.xyz/prices', options)
+  .then(res => res.json())
+  .then(res => console.log(res))
+  .catch(err => console.error(err)); <?php
+
+$curl = curl_init();
+
+curl_setopt_array($curl, [
+  CURLOPT_URL => "https://api.velora.xyz/prices",
+  CURLOPT_RETURNTRANSFER => true,
+  CURLOPT_ENCODING => "",
+  CURLOPT_MAXREDIRS => 10,
+  CURLOPT_TIMEOUT => 30,
+  CURLOPT_HTTP_VERSION => CURL_HTTP_VERSION_1_1,
+  CURLOPT_CUSTOMREQUEST => "GET",
+]);
+
+$response = curl_exec($curl);
+$err = curl_error($curl);
+
+curl_close($curl);
+
+if ($err) {
+  echo "cURL Error #:" . $err;
+} else {
+  echo $response;
+} package main
+
+import (
+	"fmt"
+	"net/http"
+	"io"
+)
+
+func main() {
+
+	url := "https://api.velora.xyz/prices"
+
+	req, _ := http.NewRequest("GET", url, nil)
+
+	res, _ := http.DefaultClient.Do(req)
+
+	defer res.Body.Close()
+	body, _ := io.ReadAll(res.Body)
+
+	fmt.Println(string(body))
+
+} HttpResponse<String> response = Unirest.get("https://api.velora.xyz/prices")
+  .asString(); require 'uri'
+require 'net/http'
+
+url = URI("https://api.velora.xyz/prices")
+
+http = Net::HTTP.new(url.host, url.port)
+http.use_ssl = true
+
+request = Net::HTTP::Get.new(url)
+
+response = http.request(request)
+puts response.read_body 200 400 422 500 { 
+   "priceRoute" : { 
+     "blockNumber" :  123 , 
+     "network" :  1 , 
+     "srcToken" :  "0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045" , 
+     "srcDecimals" :  123 , 
+     "srcAmount" :  "1000000000000000000" , 
+     "destToken" :  "0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045" , 
+     "destDecimals" :  123 , 
+     "destAmount" :  "1000000000000000000" , 
+     "bestRoute" : [ 
+       {} 
+     ], 
+     "gasCostUSD" :  "<string>" , 
+     "gasCost" :  "<string>" , 
+     "side" :  "SELL" , 
+     "version" :  "<string>" , 
+     "contractAddress" :  "0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045" , 
+     "tokenTransferProxy" :  "0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045" , 
+     "contractMethod" :  "<string>" , 
+     "partnerFee" :  123 , 
+     "srcUSD" :  "<string>" , 
+     "destUSD" :  "<string>" , 
+     "partner" :  "<string>" , 
+     "maxImpactReached" :  true , 
+     "hmac" :  "<string>" 
+   } 
+ } {
+  "errorType": "PricingError",
+  "details": "Error getting price data"
+} {
+  "errorType": "PricingError",
+  "details": "Error getting price data"
+} {
+  "errorType": "PricingError",
+  "details": "Error getting price data"
+} Market API Get Market price route Copy page Copy page Get a Market route from the Velora aggregator. Copy page Copy page GET / prices Try it Get a Market route for a token pair cURL curl  --request  GET  \ 
+   --url  https://api.velora.xyz/prices import requests
+
+url = "https://api.velora.xyz/prices"
+
+response = requests.get(url)
+
+print(response.text) const options = {method: 'GET'};
+
+fetch('https://api.velora.xyz/prices', options)
+  .then(res => res.json())
+  .then(res => console.log(res))
+  .catch(err => console.error(err)); <?php
+
+$curl = curl_init();
+
+curl_setopt_array($curl, [
+  CURLOPT_URL => "https://api.velora.xyz/prices",
+  CURLOPT_RETURNTRANSFER => true,
+  CURLOPT_ENCODING => "",
+  CURLOPT_MAXREDIRS => 10,
+  CURLOPT_TIMEOUT => 30,
+  CURLOPT_HTTP_VERSION => CURL_HTTP_VERSION_1_1,
+  CURLOPT_CUSTOMREQUEST => "GET",
+]);
+
+$response = curl_exec($curl);
+$err = curl_error($curl);
+
+curl_close($curl);
+
+if ($err) {
+  echo "cURL Error #:" . $err;
+} else {
+  echo $response;
+} package main
+
+import (
+	"fmt"
+	"net/http"
+	"io"
+)
+
+func main() {
+
+	url := "https://api.velora.xyz/prices"
+
+	req, _ := http.NewRequest("GET", url, nil)
+
+	res, _ := http.DefaultClient.Do(req)
+
+	defer res.Body.Close()
+	body, _ := io.ReadAll(res.Body)
+
+	fmt.Println(string(body))
+
+} HttpResponse<String> response = Unirest.get("https://api.velora.xyz/prices")
+  .asString(); require 'uri'
+require 'net/http'
+
+url = URI("https://api.velora.xyz/prices")
+
+http = Net::HTTP.new(url.host, url.port)
+http.use_ssl = true
+
+request = Net::HTTP::Get.new(url)
+
+response = http.request(request)
+puts response.read_body 200 400 422 500 { 
+   "priceRoute" : { 
+     "blockNumber" :  123 , 
+     "network" :  1 , 
+     "srcToken" :  "0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045" , 
+     "srcDecimals" :  123 , 
+     "srcAmount" :  "1000000000000000000" , 
+     "destToken" :  "0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045" , 
+     "destDecimals" :  123 , 
+     "destAmount" :  "1000000000000000000" , 
+     "bestRoute" : [ 
+       {} 
+     ], 
+     "gasCostUSD" :  "<string>" , 
+     "gasCost" :  "<string>" , 
+     "side" :  "SELL" , 
+     "version" :  "<string>" , 
+     "contractAddress" :  "0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045" , 
+     "tokenTransferProxy" :  "0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045" , 
+     "contractMethod" :  "<string>" , 
+     "partnerFee" :  123 , 
+     "srcUSD" :  "<string>" , 
+     "destUSD" :  "<string>" , 
+     "partner" :  "<string>" , 
+     "maxImpactReached" :  true , 
+     "hmac" :  "<string>" 
+   } 
+ } {
+  "errorType": "PricingError",
+  "details": "Error getting price data"
+} {
+  "errorType": "PricingError",
+  "details": "Error getting price data"
+} {
+  "errorType": "PricingError",
+  "details": "Error getting price data"
+} Looking for a single endpoint that returns either a Market route or a Delta
+intent? Call  GET /v2/quote  with  mode=ALL ; see
+ Trading modes . Query Parameters srcToken string required Source token address. A token symbol listed in /tokens can be used instead. Example uses ETH.
+EVM address (20 bytes, hex-encoded with  0x  prefix). Use the mixed-case placeholder  0xEeeeeEeeeEeEeeEeEeEeeEEEeeeeEeeeeeeeEEeE  for native ETH. Pattern:  ^0x[a-fA-F0-9]{40}$ Example : "0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045" srcDecimals integer Source token decimals. Can be omitted if a token symbol is used in srcToken. destToken string required Destination token address. A token symbol listed in /tokens can be used instead. Example uses USDC.
+EVM address (20 bytes, hex-encoded with  0x  prefix). Use the mixed-case placeholder  0xEeeeeEeeeEeEeeEeEeEeeEEEeeeeEeeeeeeeEEeE  for native ETH. Pattern:  ^0x[a-fA-F0-9]{40}$ Example : "0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045" destDecimals integer Destination token decimals. Can be omitted if a token symbol is used in destToken. amount string required srcToken amount (SELL) or destToken amount (BUY), in WEI/raw units.
+Token amount in WEI / raw units (no decimal point). Serialized as a string to preserve precision for amounts that exceed JavaScript Number range. Example : "1000000000000000000" side enum<string> default: SELL Available options :   SELL ,   BUY   network integer EVM chain ID. Default: 1 (Mainnet). Market uses  network  for this parameter; Delta uses  chainId  — both are EVM chain IDs.
+EVM chain ID. Supported values today include 1 (Mainnet), 10 (Optimism), 56 (BSC), 137 (Polygon), 8453 (Base), 42161 (Arbitrum), 43114 (Avalanche), 100 (Gnosis). The set is open — call GET /chains for the live list. Example : 1 otherExchangePrices boolean default: false If true, the response includes price quotes from other exchanges in an  others  object. includeDEXS string Comma-separated list of DEXs to include. excludeDEXS string Comma-separated list of DEXs to exclude. excludeRFQ boolean default: false Exclude all RFQ liquidity from pricing. includeContractMethods string Comma-separated list of contract methods to include. excludeContractMethods string Comma-separated list of contract methods to exclude. userAddress string End-user wallet address.
+EVM address (20 bytes, hex-encoded with  0x  prefix). Use the mixed-case placeholder  0xEeeeeEeeeEeEeeEeEeEeeEEEeeeeEeeeeeeeEEeE  for native ETH. Pattern:  ^0x[a-fA-F0-9]{40}$ Example : "0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045" route string Dash-separated list of tokens for the price route. Max 4 tokens. partner string default: anon Partner string. Defaults to  anon  which charges 1bps fee for all swaps. maxImpact number Bypass API price-impact check (default = 15%). Value in %. receiver string Receiver wallet address. Omit when swapping from/to the same account.
+EVM address (20 bytes, hex-encoded with  0x  prefix). Use the mixed-case placeholder  0xEeeeeEeeeEeEeeEeEeEeeEEEeeeeEeeeeeeeEEeE  for native ETH. Pattern:  ^0x[a-fA-F0-9]{40}$ Example : "0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045" srcTokenTransferFee string Tax in basis points charged on srcToken transfers. destTokenTransferFee string Tax in basis points charged on destToken transfers. srcTokenDexTransferFee string Tax in BPS charged only on DEX swaps for srcToken. destTokenDexTransferFee string Tax in BPS charged only on DEX swaps for destToken. version enum<string> default: 5 Protocol version. Always pass  6.2  (Augustus v6.2, what these docs cover); when omitted the API falls back to the legacy v5 router. Available options :   5 ,   6.2   excludeContractMethodsWithoutFeeModel boolean default: false Exclude contract methods that don't support the fee model. ignoreBadUsdPrice boolean default: false Skip the USD-price availability check. Response 200 application/json Market route. Calldata-ready against Augustus v6.2 when  version=6.2 . GET /prices envelope. priceRoute object Market route block. Calldata-ready against Augustus v6.2 when  version=6.2 . Show   child attributes Last modified on   June 14, 2026 Overview Quote x github Powered by This documentation is built and hosted on Mintlify, a developer documentation platform 
+     {"docsConfig":{"theme":"mint","$schema":"https://mintlify.com/docs.json","name":"Velora Docs","colors":{"primary":"#FF6A1F","light":"#FF6A1F","dark":"#FF6A1F"},"logo":{"light":"https://mintcdn.com/velodocs/A59HRcccNJjd1azG/logo/light.svg?fit=max\u0026auto=format\u0026n=A59HRcccNJjd1azG\u0026q=85\u0026s=1353331eca9540e387a88b50d9803f01","dark":"https://mintcdn.com/velodocs/A59HRcccNJjd1azG/logo/dark.svg?fit=max\u0026auto=format\u0026n=A59HRcccNJjd1azG\u0026q=85\u0026s=52580db6f77d80bbf58437fb8ffeca00"},"favicon":"https://mintcdn.com/velodocs/A59HRcccNJjd1azG/favicon.png?fit=max\u0026auto=format\u0026n=A59HRcccNJjd1azG\u0026q=85\u0026s=8d6477ed4ce5c85c67506e084a84c55d","api":{"playground":{"display":"interactive"},"examples":{"prefill":true}},"navbar":{"primary":{"type":"button","label":"Launch app","href":"https://www.velora.xyz/app"}},"footer":{"socials":{"x":"https://x.com/veloradex","github":"https://github.com/VeloraDEX"}},"seo":{"metatags":{"og:site_name":"Velora Docs","og:type":"website","twitter:card":"summary_large_image","twitter:site":"@veloradex"},"indexing":"navigable"},"fonts":{"heading":{"family":"Geist"},"body":{"family":"Inter"}},"integrations":{"intercom":{"appId":"l8fmq3sh"}},"banner":{"content":"Building an AI agent? See [llms.txt](/docs/llms.txt) and [llms-full.txt](/docs/llms-full.txt).","dismissible":true},"errors":{"404":{"redirect":false,"title":"Page not found","description":"Try the search above, or browse: [Quickstart](/overview/quickstart) · [Delta API](/api-reference/delta/quote) · [Market API](/api-reference/market/prices)."}},"contextual":{"options":["copy","view","chatgpt","claude","perplexity","mcp","cursor","vscode"],"display":"header"},"thumbnails":{"appearance":"dark","background":"https://mintcdn.com/velodocs/A59HRcccNJjd1azG/images/hero-bg-dark.svg?fit=max\u0026auto=format\u0026n=A59HRcccNJjd1azG\u0026q=85\u0026s=a35395ddc56c8fa7e25c2f0976e3e13a"},"metadata":{"timestamp":true},"styling":{"latex":false},"navigation":{"pages":[]}},"deployment":{"deploymentMetadataValue":{"subdomain":"velodocs","hasAudioNarration":false,"actualSubdomain":"velodocs","customDomains":["www.velora.xyz"],"gitSource":{"type":"github","owner":"veloradex","repo":"docs","deployBranch":"main","contentDirectory":"","isPrivate":false,"mountPath":"","label":""},"entitlements":{},"buildId":"6ad9db11fd1ebb929e8ceac3","clientVersion":"0.0.4205","searchFilterCounts":[{"language":"default","tag":"Integrate","count":34},{"language":"default","tag":"API Reference","count":29},{"language":"default","tag":"Delta API","count":26},{"language":"default","tag":"Resources","count":19},{"language":"default","tag":"AI Agents","count":17},{"language":"default","tag":"SDK","count":14},{"language":"default","tag":"Widget","count":12},{"language":"default","tag":"Market API","count":11},{"language":"default","tag":"Examples","count":10},{"language":"default","tag":"Products","count":10}]},"assistantConfig":{"enableAskAiButton":false,"enableStarterQuestions":false,"enableContextualStarterQuestions":false,"enableAskAiSearchBar":true},"basePath":"/docs","hasChatPermissions":false,"hasWebMcpPermissions":false,"toggles":[{"name":"kill-isr","enabled":true,"variant":{"name":"disabled","enabled":false,"feature_enabled":true},"impressionData":false},{"name":"custom-rbac-roles","enabled":true,"variant":{"name":"disabled","enabled":false,"feature_enabled":true},"impressionData":false},{"name":"agent-mintlify-slack","enabled":true,"variant":{"name":"disabled","enabled":false,"feature_enabled":true},"impressionData":false},{"name":"agent-integrations-settings","enabled":true,"variant":{"name":"disabled","enabled":false,"feature_enabled":true},"impressionData":false},{"name":"rbac-expansion","enabled":true,"variant":{"name":"disabled","enabled":false,"feature_enabled":true},"impressionData":false},{"name":"automations-pr-grouping","enabled":true,"variant":{"name":"disabled","enabled":false,"feature_enabled":true},"impressionData":false},{"name":"custom-prefix","enabled":true,"variant":{"name":"disabled","enabled":false,"feature_enabled":true},"impressionData":false},{"name":"analytics-v7","enabled":true,"variant":{"name":"disabled","enabled":false,"feature_enabled":true},"impressionData":false},{"name":"user-flows-analytics","enabled":true,"variant":{"name":"disabled","enabled":false,"feature_enabled":true},"impressionData":false},{"name":"no-publish-flow","enabled":true,"variant":{"name":"disabled","enabled":false,"feature_enabled":true},"impressionData":false},{"name":"workos-onboarding","enabled":true,"variant":{"name":"disabled","enabled":false,"feature_enabled":true},"impressionData":false},{"name":"snapshot-serving-live","enabled":true,"variant":{"name":"disabled","enabled":false,"feature_enabled":true},"impressionData":false},{"name":"stripTemperatureMiddleware","enabled":true,"variant":{"name":"disabled","enabled":false,"feature_enabled":true},"impressionData":false},{"name":"support-platform-pylon-zendesk","enabled":true,"variant":{"name":"disabled","enabled":false,"feature_enabled":true},"impressionData":false},{"name":"snapshot-serving","enabled":true,"variant":{"name":"disabled","enabled":false,"feature_enabled":true},"impressionData":false},{"name":"instant-rollback","enabled":true,"variant":{"name":"disabled","enabled":false,"feature_enabled":true},"impressionData":false},{"name":"granular-notifications-server","enabled":true,"variant":{"name":"disabled","enabled":false,"feature_enabled":true},"impressionData":false},{"name":"granular-notifications","enabled":true,"variant":{"name":"disabled","enabled":false,"feature_enabled":true},"impressionData":false},{"name":"automations-fable","enabled":true,"variant":{"name":"disabled","enabled":false,"feature_enabled":true},"impressionData":false},{"name":"fixed-ai-action-pricing","enabled":true,"variant":{"name":"disabled","enabled":false,"feature_enabled":true},"impressionData":false},{"name":"automation-resolve-merge-conflict","enabled":true,"variant":{"name":"disabled","enabled":false,"feature_enabled":true},"impressionData":false},{"name":"scoped-publishing","enabled":true,"variant":{"name":"disabled","enabled":false,"feature_enabled":true},"impressionData":false},{"name":"mintql","enabled":true,"variant":{"name":"disabled","enabled":false,"feature_enabled":true},"impressionData":false},{"name":"page-level-analytics","enabled":true,"variant":{"name":"disabled","enabled":false,"feature_enabled":true},"impressionData":false},{"name":"editor-version-history-v2","enabled":true,"variant":{"name":"disabled","enabled":false,"feature_enabled":true},"impressionData":false},{"name":"billing-page-v2","enabled":true,"variant":{"name":"disabled","enabled":false,"feature_enabled":true},"impressionData":false},{"name":"full-page-search","enabled":true,"variant":{"name":"disabled","enabled":false,"feature_enabled":true},"impressionData":false},{"name":"workspace-projects","enabled":true,"variant":{"name":"disabled","enabled":false,"feature_enabled":true},"impressionData":false},{"name":"assistant-v5","enabled":true,"variant":{"name":"disabled","enabled":false,"feature_enabled":true},"impressionData":false},{"name":"fork-pr-previews","enabled":true,"variant":{"name":"disabled","enabled":false,"feature_enabled":true},"impressionData":false},{"name":"revalidation-jwt","enabled":true,"variant":{"name":"disabled","enabled":false,"feature_enabled":true},"impressionData":false},{"name":"workos-sso-scim","enabled":true,"variant":{"name":"disabled","enabled":false,"feature_enabled":true},"impressionData":false},{"name":"hobby-abuse-scan","enabled":true,"variant":{"name":"disabled","enabled":false,"feature_enabled":true},"impressionData":false},{"name":"dashboard-inbox","enabled":true,"variant":{"name":"disabled","enabled":false,"feature_enabled":true},"impressionData":false},{"name":"workos-signup","enabled":true,"variant":{"name":"disabled","enabled":false,"feature_enabled":true},"impressionData":false},{"name":"turbopuffer-dual-write","enabled":true,"variant":{"name":"disabled","enabled":false,"feature_enabled":true},"impressionData":false},{"name":"workos-enabled","enabled":true,"variant":{"name":"disabled","enabled":false,"feature_enabled":true},"impressionData":false},{"name":"approve-review-flow","enabled":true,"variant":{"name":"disabled","enabled":false,"feature_enabled":true},"impressionData":false},{"name":"editor-metadata","enabled":true,"variant":{"name":"disabled","enabled":false,"feature_enabled":true},"impressionData":false},{"name":"sso-setup-deadline-banner","enabled":true,"variant":{"name":"disabled","enabled":false,"feature_enabled":true},"impressionData":false},{"name":"turbopuffer-serve","enabled":true,"variant":{"name":"disabled","enabled":false,"feature_enabled":true},"impressionData":false},{"name":"live-agents","enabled":true,"variant":{"name":"disabled","enabled":false,"feature_enabled":true},"impressionData":false},{"name":"starter-pricing","enabled":true,"variant":{"name":"treatment","enabled":true,"payload":{"type":"string","value":"treatment"},"feature_enabled":true},"impressionData":false},{"name":"llms-txt-v2","enabled":true,"variant":{"name":"disabled","enabled":false,"feature_enabled":true},"impressionData":false},{"name":"wildcard-email-auth","enabled":true,"variant":{"name":"disabled","enabled":false,"feature_enabled":true},"impressionData":false}],"googleFontsInlined":true},"customCss":[{"filePath":"style.css","content":"html[data-current-path=\"/\"] div:has(>.nav-tabs){display:none!important}html[data-current-path=\"/\"] #navbar{border-bottom:none!important}html[data-current-path=\"/\"] button.lg\\:hidden{display:none!important}html[data-current-path=\"/\"] [aria-label*=\"more\"i],html[data-current-path=\"/\"] [data-contextual],html[data-current-path=\"/\"] button:has(>svg.lucide-chevron-down){display:none!important}#background-color{background-image:url(\"/docs/images/hero-bg-light.svg\")!important;background-repeat:no-repeat!important;background-position:center center!important;background-size:cover!important}html.dark #background-color{background-image:url(\"/docs/images/hero-bg-dark.svg\")!important}#navbar-transition{background-color:transparent!important}.card{background-color:#ffffff!important;border-color:rgba(15, 23, 42, 0.08)!important;border-radius:16px!important;box-shadow:0 1px 2px rgba(15, 23, 42, 0.04), 0 8px 24px rgba(15, 23, 42, 0.06);transition:transform .18s ease, border-color .18s ease, box-shadow .18s ease}.card:hover{transform:translateY(-2px);box-shadow:0 2px 4px rgba(255, 106, 31, 0.10), 0 16px 40px rgba(255, 106, 31, 0.12)}.card svg{color:#FF6A1F!important}.card [data-component-part=\"card-title\"]{color:#141822!important}.card .prose{color:#525C70!important}html.dark .card{background-color:#171B25!important;border-color:rgba(255, 255, 255, 0.12)!important;box-shadow:inset 0 1px 0 rgba(255, 255, 255, 0.04), 0 1px 2px rgba(0, 0, 0, 0.3), 0 8px 24px rgba(0, 0, 0, 0.2)}html.dark .card [data-component-part=\"card-title\"]{color:#EDEFF3!important}html.dark .card .prose{color:#B4BBC8!important}.sidebar-group a[aria-current=\"page\"]{background-color:transparent!important;background-image:none!important;border-radius:0!important;box-shadow:inset 3px 0 0 #FF6A1F!important}#sidebar [class*=\"bg-gradient-to-b\"]{background-image:none!important}"}],"page":{"pagePath":"api-reference/market/prices","slug":"/api-reference/market/prices","pageMetadata":{"title":"Get Market price route","sidebarTitle":"Prices","description":"Get a Market route from the Velora aggregator.","openapi":"api-reference/specs/market.json GET /prices","href":"/api-reference/market/prices"},"description":{"compiledSource":"\"use strict\";\nconst {jsx: _jsx} = arguments[0];\nconst {useMDXComponents: _provideComponents} = arguments[0];\nfunction _createMdxContent(props) {\n  const _components = {\n    p: \"p\",\n    ..._provideComponents(),\n    ...props.components\n  };\n  return _jsx(_components.p, {\n    children: \"Get a Market route from the Velora aggregator.\"\n  });\n}\nfunction MDXContent(props = {}) {\n  const {wrapper: MDXLayout} = {\n    ..._provideComponents(),\n    ...props.components\n  };\n  return MDXLayout ? _jsx(MDXLayout, {\n    ...props,\n    children: _jsx(_createMdxContent, {\n      ...props\n    })\n  }) : _createMdxContent(props);\n}\nreturn {\n  default: MDXContent\n};\n","frontmatter":{},"scope":{}},"pageType":"default","mdx":{"mdxSource":{"compiledSource":"\"use strict\";const{jsx:_jsx,jsxs:_jsxs}=arguments[0];const{useMDXComponents:_provideComponents}=arguments[0];function _createMdxContent(props){const _components={a:`a`,code:`code`,p:`p`,..._provideComponents(),...props.components},{Note}=_components;if(!Note)_missingMdxReference(`Note`,true);return _jsx(Note,{children:_jsxs(_components.p,{children:[`Looking for a single endpoint that returns either a Market route or a Delta\nintent? Call `,_jsx(_components.a,{href:`/api-reference/market/quote`,children:_jsx(_components.code,{children:`GET /v2/quote`})}),` with `,_jsx(_components.code,{children:`mode=ALL`}),`; see\n`,_jsx(_components.a,{href:`/integrate/trading-modes`,children:`Trading modes`}),`.`]})})}function MDXContent(props={}){const{wrapper:MDXLayout}={..._provideComponents(),...props.components};return MDXLayout?_jsx(MDXLayout,{...props,children:_jsx(_createMdxContent,{...props})}):_createMdxContent(props)}return{default:MDXContent};function _missingMdxReference(id,component){throw new Error(`Expected `+(component?`component`:`object`)+\" `\"+id+\"` to be defined: you likely forgot to import, pass, or provide it.\")}","frontmatter":{},"scope":{"config":{},"pageMetadata":{"title":"Get Market price route","sidebarTitle":"Prices","description":"Get a Market route from the Velora aggregator.","openapi":"api-reference/specs/market.json GET /prices","href":"/api-reference/market/prices"}}},"mdxSourceWithNoJs":null},"mdxExtracts":{"tableOfContents":[],"codeExamples":{}},"jsLinks":["/docs/_mintlify/custom/velodocs/deb703eb64c36dc9/consent.js"],"openApiReferenceData":{"operation":{"summary":"Get a Market route for a token pair","operationId":"marketPrices","parameters":["aa5dca9d-6a8c-4580-a369-0792b9c19bcb","d879ebdb-d4f0-41ef-95bc-14cfec4743e7","8ad57296-fec4-4de6-b13c-76c6516a3a0d","a80841b5-189f-4f68-b983-7469c72d39db","b8df4f8b-4d6c-48e0-8228-5a76b890013c","02f9f88e-c402-437b-8e36-b0318ca60d67","3ec57e8c-b8ed-4d0f-abec-f80da847fe06","2aae710b-2298-4d20-aeb6-77c502a2daa8","b7c3a116-b170-49eb-9bb6-bb6fe27d0f00","fd49f4c7-7752-4dca-9019-32ffbd02b49d","1d87ca44-cae7-4a80-a3e3-028f0874fa87","f7b5fc1b-7348-4b62-8346-3009fd33028a","1c8a7b61-2bde-4286-b157-155608fa86a0","d8506921-bb72-45db-b28c-74c57215c7a4","5333843e-7d5e-44a7-837e-0a6c433515f9","cbe4a50d-2fbd-4751-816a-b9ba78626572","76311ffe-fe66-4f0e-955b-68b5ef390fc3","06071051-c40a-4fdc-86cd-7dd68cc645bd","dab5258b-f127-4f72-80b8-5f1f778c5385","39fa23ba-5254-481d-a1a6-8f7bca4b6b65","117612fb-f347-4ad4-b819-0af5eeddfba1","b3b74dc7-cde4-402b-9daa-655f954c39d2","f3b5416f-c4fd-40b0-9dfd-b082567d4ad3","4b553354-2219-4ade-a4b5-05ccbd4de782","7905d0e1-6e7c-4941-b8c1-2f3fdaa17170"],"responses":{"200":"9bebf934-c126-483b-bd75-a695882a75c0","400":"7261582d-ae7a-4e55-a12e-bb09ca2f23fb","422":"6a976556-d55b-48bc-9b64-cc470f68435f","500":"c4522b43-ea9b-4669-aeb8-6bd759294ecc"},"method":"get","type":"path","servers":["44931eb8-0d09-4489-bbcf-32010a6ea57d"],"security":[],"path":"/prices","baseUrlOptions":["https://api.velora.xyz"],"title":"Get a Market route for a token pair","description":"Get a Market route from the Velora aggregator.","codeSamples":[],"requiredOnlyExamples":false,"requestExampleType":"generated","responseExampleType":"generated","prefillPlaygroundWithExample":true,"prefillPlaygroundExamples":[]},"dependencies":{"parameters":{"aa5dca9d-6a8c-4580-a369-0792b9c19bcb":{"name":"srcToken","in":"query","required":true,"schema":{"type":"string","description":"Source token address. A token symbol listed in /tokens can be used instead. Example uses ETH.\nEVM address (20 bytes, hex-encoded with `0x` prefix). Use the mixed-case placeholder `0xEeeeeEeeeEeEeeEeEeEeeEEEeeeeEeeeeeeeEEeE` for native ETH.","pattern":"^0x[a-fA-F0-9]{40}$","example":"0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045","isRequired":true,"uniqueKey":"","typeLabel":"string"},"example":"0xEeeeeEeeeEeEeeEeEeEeeEEEeeeeEeeeeeeeEEeE","description":"Source token address. A token symbol listed in /tokens can be used instead. Example uses ETH."},"d879ebdb-d4f0-41ef-95bc-14cfec4743e7":{"name":"srcDecimals","in":"query","required":false,"schema":{"type":"integer","isRequired":false,"description":"Source token decimals. Can be omitted if a token symbol is used in srcToken.","uniqueKey":"","typeLabel":"integer"},"example":18,"description":"Source token decimals. Can be omitted if a token symbol is used in srcToken."},"8ad57296-fec4-4de6-b13c-76c6516a3a0d":{"name":"destToken","in":"query","required":true,"schema":{"type":"string","description":"Destination token address. A token symbol listed in /tokens can be used instead. Example uses USDC.\nEVM address (20 bytes, hex-encoded with `0x` prefix). Use the mixed-case placeholder `0xEeeeeEeeeEeEeeEeEeEeeEEEeeeeEeeeeeeeEEeE` for native ETH.","pattern":"^0x[a-fA-F0-9]{40}$","example":"0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045","isRequired":true,"uniqueKey":"","typeLabel":"string"},"example":"0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48","description":"Destination token address. A token symbol listed in /tokens can be used instead. Example uses USDC."},"a80841b5-189f-4f68-b983-7469c72d39db":{"name":"destDecimals","in":"query","required":false,"schema":{"type":"integer","isRequired":false,"description":"Destination token decimals. Can be omitted if a token symbol is used in destToken.","uniqueKey":"","typeLabel":"integer"},"example":6,"description":"Destination token decimals. Can be omitted if a token symbol is used in destToken."},"b8df4f8b-4d6c-48e0-8228-5a76b890013c":{"name":"amount","in":"query","required":true,"schema":{"type":"string","description":"srcToken amount (SELL) or destToken amount (BUY), in WEI/raw units.\nToken amount in WEI / raw units (no decimal point). Serialized as a string to preserve precision for amounts that exceed JavaScript Number range.","example":"1000000000000000000","isRequired":true,"uniqueKey":"","typeLabel":"string"},"example":"1000000000000000000","description":"srcToken amount (SELL) or destToken amount (BUY), in WEI/raw units."},"02f9f88e-c402-437b-8e36-b0318ca60d67":{"name":"side","in":"query","required":false,"schema":{"type":"string","enum":["SELL","BUY"],"default":"SELL","isRequired":false,"uniqueKey":"","typeLabel":"enum\u003cstring>"}},"3ec57e8c-b8ed-4d0f-abec-f80da847fe06":{"name":"network","in":"query","required":false,"schema":{"type":"integer","description":"EVM chain ID. Default: 1 (Mainnet). Market uses `network` for this parameter; Delta uses `chainId` — both are EVM chain IDs.\nEVM chain ID. Supported values today include 1 (Mainnet), 10 (Optimism), 56 (BSC), 137 (Polygon), 8453 (Base), 42161 (Arbitrum), 43114 (Avalanche), 100 (Gnosis). The set is open — call GET /chains for the live list.","example":1,"isRequired":false,"uniqueKey":"","typeLabel":"integer"},"example":1,"description":"EVM chain ID. Default: 1 (Mainnet). Market uses `network` for this parameter; Delta uses `chainId` — both are EVM chain IDs."},"2aae710b-2298-4d20-aeb6-77c502a2daa8":{"name":"otherExchangePrices","in":"query","required":false,"schema":{"type":"boolean","default":false,"isRequired":false,"description":"If true, the response includes price quotes from other exchanges in an `others` object.","uniqueKey":"","typeLabel":"boolean"},"description":"If true, the response includes price quotes from other exchanges in an `others` object."},"b7c3a116-b170-49eb-9bb6-bb6fe27d0f00":{"name":"includeDEXS","in":"query","required":false,"schema":{"type":"string","isRequired":false,"description":"Comma-separated list of DEXs to include.","uniqueKey":"","typeLabel":"string"},"description":"Comma-separated list of DEXs to include."},"fd49f4c7-7752-4dca-9019-32ffbd02b49d":{"name":"excludeDEXS","in":"query","required":false,"schema":{"type":"string","isRequired":false,"description":"Comma-separated list of DEXs to exclude.","uniqueKey":"","typeLabel":"string"},"description":"Comma-separated list of DEXs to exclude."},"1d87ca44-cae7-4a80-a3e3-028f0874fa87":{"name":"excludeRFQ","in":"query","required":false,"schema":{"type":"boolean","default":false,"isRequired":false,"description":"Exclude all RFQ liquidity from pricing.","uniqueKey":"","typeLabel":"boolean"},"description":"Exclude all RFQ liquidity from pricing."},"f7b5fc1b-7348-4b62-8346-3009fd33028a":{"name":"includeContractMethods","in":"query","required":false,"schema":{"type":"string","isRequired":false,"description":"Comma-separated list of contract methods to include.","uniqueKey":"","typeLabel":"string"},"description":"Comma-separated list of contract methods to include."},"1c8a7b61-2bde-4286-b157-155608fa86a0":{"name":"excludeContractMethods","in":"query","required":false,"schema":{"type":"string","isRequired":false,"description":"Comma-separated list of contract methods to exclude.","uniqueKey":"","typeLabel":"string"},"description":"Comma-separated list of contract methods to exclude."},"d8506921-bb72-45db-b28c-74c57215c7a4":{"name":"userAddress","in":"query","required":false,"schema":{"type":"string","description":"End-user wallet address.\nEVM address (20 bytes, hex-encoded with `0x` prefix). Use the mixed-case placeholder `0xEeeeeEeeeEeEeeEeEeEeeEEEeeeeEeeeeeeeEEeE` for native ETH.","pattern":"^0x[a-fA-F0-9]{40}$","example":"0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045","isRequired":false,"uniqueKey":"","typeLabel":"string"},"example":"0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045","description":"End-user wallet address."},"5333843e-7d5e-44a7-837e-0a6c433515f9":{"name":"route","in":"query","required":false,"schema":{"type":"string","isRequired":false,"description":"Dash-separated list of tokens for the price route. Max 4 tokens.","uniqueKey":"","typeLabel":"string"},"description":"Dash-separated list of tokens for the price route. Max 4 tokens."},"cbe4a50d-2fbd-4751-816a-b9ba78626572":{"name":"partner","in":"query","required":false,"schema":{"type":"string","default":"anon","isRequired":false,"description":"Partner string. Defaults to `anon` which charges 1bps fee for all swaps.","uniqueKey":"","typeLabel":"string"},"example":"my-app-name","description":"Partner string. Defaults to `anon` which charges 1bps fee for all swaps."},"76311ffe-fe66-4f0e-955b-68b5ef390fc3":{"name":"maxImpact","in":"query","required":false,"schema":{"type":"number","isRequired":false,"description":"Bypass API price-impact check (default = 15%). Value in %.","uniqueKey":"","typeLabel":"number"},"description":"Bypass API price-impact check (default = 15%). Value in %."},"06071051-c40a-4fdc-86cd-7dd68cc645bd":{"name":"receiver","in":"query","required":false,"schema":{"type":"string","description":"Receiver wallet address. Omit when swapping from/to the same account.\nEVM address (20 bytes, hex-encoded with `0x` prefix). Use the mixed-case placeholder `0xEeeeeEeeeEeEeeEeEeEeeEEEeeeeEeeeeeeeEEeE` for native ETH.","pattern":"^0x[a-fA-F0-9]{40}$","example":"0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045","isRequired":false,"uniqueKey":"","typeLabel":"string"},"description":"Receiver wallet address. Omit when swapping from/to the same account."},"dab5258b-f127-4f72-80b8-5f1f778c5385":{"name":"srcTokenTransferFee","in":"query","required":false,"schema":{"type":"string","isRequired":false,"description":"Tax in basis points charged on srcToken transfers.","uniqueKey":"","typeLabel":"string"},"description":"Tax in basis points charged on srcToken transfers."},"39fa23ba-5254-481d-a1a6-8f7bca4b6b65":{"name":"destTokenTransferFee","in":"query","required":false,"schema":{"type":"string","isRequired":false,"description":"Tax in basis points charged on destToken transfers.","uniqueKey":"","typeLabel":"string"},"description":"Tax in basis points charged on destToken transfers."},"117612fb-f347-4ad4-b819-0af5eeddfba1":{"name":"srcTokenDexTransferFee","in":"query","required":false,"schema":{"type":"string","isRequired":false,"description":"Tax in BPS charged only on DEX swaps for srcToken.","uniqueKey":"","typeLabel":"string"},"description":"Tax in BPS charged only on DEX swaps for srcToken."},"b3b74dc7-cde4-402b-9daa-655f954c39d2":{"name":"destTokenDexTransferFee","in":"query","required":false,"schema":{"type":"string","isRequired":false,"description":"Tax in BPS charged only on DEX swaps for destToken.","uniqueKey":"","typeLabel":"string"},"description":"Tax in BPS charged only on DEX swaps for destToken."},"f3b5416f-c4fd-40b0-9dfd-b082567d4ad3":{"name":"version","in":"query","required":false,"schema":{"type":"string","enum":["5","6.2"],"default":"5","isRequired":false,"description":"Protocol version. Always pass `6.2` (Augustus v6.2, what these docs cover); when omitted the API falls back to the legacy v5 router.","uniqueKey":"","typeLabel":"enum\u003cstring>"},"example":"6.2","description":"Protocol version. Always pass `6.2` (Augustus v6.2, what these docs cover); when omitted the API falls back to the legacy v5 router."},"4b553354-2219-4ade-a4b5-05ccbd4de782":{"name":"excludeContractMethodsWithoutFeeModel","in":"query","required":false,"schema":{"type":"boolean","default":false,"isRequired":false,"description":"Exclude contract methods that don't support the fee model.","uniqueKey":"","typeLabel":"boolean"},"description":"Exclude contract methods that don't support the fee model."},"7905d0e1-6e7c-4941-b8c1-2f3fdaa17170":{"name":"ignoreBadUsdPrice","in":"query","required":false,"schema":{"type":"boolean","default":false,"isRequired":false,"description":"Skip the USD-price availability check.","uniqueKey":"","typeLabel":"boolean"},"description":"Skip the USD-price availability check."}},"responses":{"9bebf934-c126-483b-bd75-a695882a75c0":{"description":"Market route. Calldata-ready against Augustus v6.2 when `version=6.2`.","content":{"application/json":{"schema":{"type":"object","description":"GET /prices envelope.","properties":{"priceRoute":{"type":"object","description":"Market route block. Calldata-ready against Augustus v6.2 when `version=6.2`.","properties":{"blockNumber":{"type":"integer","uniqueKey":"priceRoute.blockNumber","typeLabel":"integer"},"network":{"type":"integer","description":"EVM chain ID. Supported values today include 1 (Mainnet), 10 (Optimism), 56 (BSC), 137 (Polygon), 8453 (Base), 42161 (Arbitrum), 43114 (Avalanche), 100 (Gnosis). The set is open — call GET /chains for the live list.","example":1,"uniqueKey":"priceRoute.network","typeLabel":"integer"},"srcToken":{"type":"string","description":"EVM address (20 bytes, hex-encoded with `0x` prefix). Use the mixed-case placeholder `0xEeeeeEeeeEeEeeEeEeEeeEEEeeeeEeeeeeeeEEeE` for native ETH.","pattern":"^0x[a-fA-F0-9]{40}$","example":"0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045","uniqueKey":"priceRoute.srcToken","typeLabel":"string"},"srcDecimals":{"type":"integer","uniqueKey":"priceRoute.srcDecimals","typeLabel":"integer"},"srcAmount":{"type":"string","description":"Token amount in WEI / raw units (no decimal point). Serialized as a string to preserve precision for amounts that exceed JavaScript Number range.","example":"1000000000000000000","uniqueKey":"priceRoute.srcAmount","typeLabel":"string"},"destToken":{"type":"string","description":"EVM address (20 bytes, hex-encoded with `0x` prefix). Use the mixed-case placeholder `0xEeeeeEeeeEeEeeEeEeEeeEEEeeeeEeeeeeeeEEeE` for native ETH.","pattern":"^0x[a-fA-F0-9]{40}$","example":"0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045","uniqueKey":"priceRoute.destToken","typeLabel":"string"},"destDecimals":{"type":"integer","uniqueKey":"priceRoute.destDecimals","typeLabel":"integer"},"destAmount":{"type":"string","description":"Token amount in WEI / raw units (no decimal point). Serialized as a string to preserve precision for amounts that exceed JavaScript Number range.","example":"1000000000000000000","uniqueKey":"priceRoute.destAmount","typeLabel":"string"},"bestRoute":{"type":"array","items":{"type":"object","uniqueKey":"priceRoute.bestRoute.items.[INDEX]","typeLabel":"object"},"uniqueKey":"priceRoute.bestRoute","typeLabel":"object[]"},"gasCostUSD":{"type":"string","uniqueKey":"priceRoute.gasCostUSD","typeLabel":"string"},"gasCost":{"type":"string","uniqueKey":"priceRoute.gasCost","typeLabel":"string"},"side":{"type":"string","enum":["SELL","BUY"],"uniqueKey":"priceRoute.side","typeLabel":"enum\u003cstring>"},"version":{"type":"string","uniqueKey":"priceRoute.version","typeLabel":"string"},"contractAddress":{"type":"string","description":"EVM address (20 bytes, hex-encoded with `0x` prefix). Use the mixed-case placeholder `0xEeeeeEeeeEeEeeEeEeEeeEEEeeeeEeeeeeeeEEeE` for native ETH.","pattern":"^0x[a-fA-F0-9]{40}$","example":"0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045","uniqueKey":"priceRoute.contractAddress","typeLabel":"string"},"tokenTransferProxy":{"type":"string","description":"EVM address (20 bytes, hex-encoded with `0x` prefix). Use the mixed-case placeholder `0xEeeeeEeeeEeEeeEeEeEeeEEEeeeeEeeeeeeeEEeE` for native ETH.","pattern":"^0x[a-fA-F0-9]{40}$","example":"0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045","uniqueKey":"priceRoute.tokenTransferProxy","typeLabel":"string"},"contractMethod":{"type":"string","uniqueKey":"priceRoute.contractMethod","typeLabel":"string"},"partnerFee":{"type":"number","uniqueKey":"priceRoute.partnerFee","typeLabel":"number"},"srcUSD":{"type":"string","uniqueKey":"priceRoute.srcUSD","typeLabel":"string"},"destUSD":{"type":"string","uniqueKey":"priceRoute.destUSD","typeLabel":"string"},"partner":{"type":"string","uniqueKey":"priceRoute.partner","typeLabel":"string"},"maxImpactReached":{"type":"boolean","uniqueKey":"priceRoute.maxImpactReached","typeLabel":"boolean"},"hmac":{"type":"string","uniqueKey":"priceRoute.hmac","typeLabel":"string"}},"uniqueKey":"priceRoute","typeLabel":"object"}},"uniqueKey":"","typeLabel":"object"},"examples":{"Example":{"title":"Example","value":{"priceRoute":{"blockNumber":123,"network":1,"srcToken":"0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045","srcDecimals":123,"srcAmount":"1000000000000000000","destToken":"0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045","destDecimals":123,"destAmount":"1000000000000000000","bestRoute":[{}],"gasCostUSD":"\u003cstring>","gasCost":"\u003cstring>","side":"SELL","version":"\u003cstring>","contractAddress":"0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045","tokenTransferProxy":"0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045","contractMethod":"\u003cstring>","partnerFee":123,"srcUSD":"\u003cstring>","destUSD":"\u003cstring>","partner":"\u003cstring>","maxImpactReached":true,"hmac":"\u003cstring>"}}}},"exampleType":"generated"}},"exampleType":"generated"},"7261582d-ae7a-4e55-a12e-bb09ca2f23fb":{"description":"Invalid request. Documented examples: `InvalidInput`, `PricingError`.","content":{"application/json":{"schema":{"type":"object","description":"Standard Velora error envelope.","required":["errorType"],"properties":{"errorType":{"type":"string","description":"Documented Velora error code (e.g. `PricingError`, `InvalidInput`, `UnsupportedChain`, `StalePriceRoute`, `InvalidSignature`). The set is open — handle codes you recognize and fall back to a generic error path for everything else. See /api-reference/troubleshooting for known codes.","example":"PricingError","isRequired":true,"uniqueKey":"errorType","typeLabel":"string"},"details":{"type":"string","description":"Human-readable description of the failure.","uniqueKey":"details","typeLabel":"string"}},"example":{"errorType":"PricingError","details":"Error getting price data"},"uniqueKey":"","typeLabel":"object"},"examples":{"Example":{"title":"Example","value":{"errorType":"PricingError","details":"Error getting price data"}}},"exampleType":"generated"}},"exampleType":"generated"},"6a976556-d55b-48bc-9b64-cc470f68435f":{"description":"Unsupported chain or token.","content":{"application/json":{"schema":{"type":"object","description":"Standard Velora error envelope.","required":["errorType"],"properties":{"errorType":{"type":"string","description":"Documented Velora error code (e.g. `PricingError`, `InvalidInput`, `UnsupportedChain`, `StalePriceRoute`, `InvalidSignature`). The set is open — handle codes you recognize and fall back to a generic error path for everything else. See /api-reference/troubleshooting for known codes.","example":"PricingError","isRequired":true,"uniqueKey":"errorType","typeLabel":"string"},"details":{"type":"string","description":"Human-readable description of the failure.","uniqueKey":"details","typeLabel":"string"}},"example":{"errorType":"PricingError","details":"Error getting price data"},"uniqueKey":"","typeLabel":"object"},"examples":{"Example":{"title":"Example","value":{"errorType":"PricingError","details":"Error getting price data"}}},"exampleType":"generated"}},"exampleType":"generated"},"c4522b43-ea9b-4669-aeb8-6bd759294ecc":{"description":"Internal server error.","content":{"application/json":{"schema":{"type":"object","description":"Standard Velora error envelope.","required":["errorType"],"properties":{"errorType":{"type":"string","description":"Documented Velora error code (e.g. `PricingError`, `InvalidInput`, `UnsupportedChain`, `StalePriceRoute`, `InvalidSignature`). The set is open — handle codes you recognize and fall back to a generic error path for everything else. See /api-reference/troubleshooting for known codes.","example":"PricingError","isRequired":true,"uniqueKey":"errorType","typeLabel":"string"},"details":{"type":"string","description":"Human-readable description of the failure.","uniqueKey":"details","typeLabel":"string"}},"example":{"errorType":"PricingError","details":"Error getting price data"},"uniqueKey":"","typeLabel":"object"},"examples":{"Example":{"title":"Example","value":{"errorType":"PricingError","details":"Error getting price data"}}},"exampleType":"generated"}},"exampleType":"generated"}},"security":{},"servers":{"44931eb8-0d09-4489-bbcf-32010a6ea57d":{"url":"https://api.velora.xyz","description":"Production"}}},"originalFileLocation":"api-reference/specs/market.json"},"subdomain":"velodocs","siteName":"Velora Docs","title":"Get Market price route - Velora Docs","navMaps":{"firstHrefInVersion":{},"firstHrefInLanguage":{}},"lastModified":"2026-08-07T17:22:30.656Z","gitLastModified":"2026-06-14T22:43:57.000Z","originalFileLocation":"api-reference/market/prices.mdx"},"headHtml":"\u003cscript data-mint-head>(function(){var d=document.documentElement,p=null;if(!p){try{p=localStorage.getItem(\"isDarkMode\")}catch(e){}if(p==='true')p='dark';else if(p==='false')p='light';if(p!=='light'\u0026\u0026p!=='dark'\u0026\u0026p!=='system')p=\"system\"}var r=p==='system'?(matchMedia(\"(prefers-color-scheme: dark)\").matches?'dark':'light'):p;d.classList.remove(r==='dark'?'light':'dark');d.classList.add(r);d.setAttribute(\"data-theme-preference\",p)})();\u003c/script>\u003cmeta data-mint-head name=\"description\" content=\"Get a Market route from the Velora aggregator.\">\u003cmeta data-mint-head name=\"application-name\" content=\"Velora Docs\">\u003cmeta data-mint-head name=\"generator\" content=\"Mintlify\">\u003clink data-mint-head rel=\"icon\" type=\"image/png\" sizes=\"192x192\" href=\"/docs/mintlify-assets/_mintlify/favicons/velodocs/ozs73-C-tToAS8WP/_generated/favicon/android-chrome-192x192.png\" media=\"(prefers-color-scheme: light)\">\u003clink data-mint-head rel=\"apple-touch-icon\" type=\"image/png\" sizes=\"180x180\" href=\"/docs/mintlify-assets/_mintlify/favicons/velodocs/ozs73-C-tToAS8WP/_generated/favicon/apple-touch-icon.png\">\u003clink data-mint-head rel=\"icon\" type=\"image/png\" sizes=\"16x16\" href=\"/docs/mintlify-assets/_mintlify/favicons/velodocs/ozs73-C-tToAS8WP/_generated/favicon/favicon-16x16.png\" media=\"(prefers-color-scheme: light)\">\u003clink data-mint-head rel=\"icon\" type=\"image/png\" sizes=\"32x32\" href=\"/docs/mintlify-assets/_mintlify/favicons/velodocs/ozs73-C-tToAS8WP/_generated/favicon/favicon-32x32.png\" media=\"(prefers-color-scheme: light)\">\u003clink data-mint-head rel=\"shortcut icon\" type=\"image/x-icon\" href=\"/docs/mintlify-assets/_mintlify/favicons/velodocs/ozs73-C-tToAS8WP/_generated/favicon/favicon.ico\" media=\"(prefers-color-scheme: light)\">\u003clink data-mint-head rel=\"icon\" type=\"image/png\" sizes=\"192x192\" href=\"/docs/mintlify-assets/_mintlify/favicons/velodocs/ozs73-C-tToAS8WP/_generated/favicon-dark/android-chrome-192x192.png\" media=\"(prefers-color-scheme: dark)\">\u003clink data-mint-head rel=\"icon\" type=\"image/png\" sizes=\"16x16\" href=\"/docs/mintlify-assets/_mintlify/favicons/velodocs/ozs73-C-tToAS8WP/_generated/favicon-dark/favicon-16x16.png\" media=\"(prefers-color-scheme: dark)\">\u003clink data-mint-head rel=\"icon\" type=\"image/png\" sizes=\"32x32\" href=\"/docs/mintlify-assets/_mintlify/favicons/velodocs/ozs73-C-tToAS8WP/_generated/favicon-dark/favicon-32x32.png\" media=\"(prefers-color-scheme: dark)\">\u003clink data-mint-head rel=\"shortcut icon\" type=\"image/x-icon\" href=\"/docs/mintlify-assets/_mintlify/favicons/velodocs/ozs73-C-tToAS8WP/_generated/favicon-dark/favicon.ico\" media=\"(prefers-color-scheme: dark)\">\u003cmeta data-mint-head property=\"og:title\" content=\"Get Market price route - Velora Docs\">\u003cmeta data-mint-head property=\"og:description\" content=\"Get a Market route from the Velora aggregator.\">\u003cmeta data-mint-head property=\"og:site_name\" content=\"Velora Docs\">\u003cmeta data-mint-head property=\"og:url\" content=\"https://www.velora.xyz/docs/api-reference/market/prices\">\u003cmeta data-mint-head property=\"og:type\" content=\"website\">\u003cmeta data-mint-head property=\"og:image\" content=\"https://velodocs.mintlify.site/docs/_mintlify/api/og/v2?division=Market+API\u0026amp;title=Get+Market+price+route\u0026amp;description=Get+a+Market+route+from+the+Velora+aggregator.\u0026amp;theme=d12285429da995ebef4d05ad\u0026amp;signature=f79f071dde721463b7efa2e0f5bee0761731d9c098bfe2d354907faf5f1c8007\">\u003cmeta data-mint-head property=\"og:image:width\" content=\"1200\">\u003cmeta data-mint-head property=\"og:image:height\" content=\"630\">\u003cmeta data-mint-head name=\"twitter:card\" content=\"summary_large_image\">\u003cmeta data-mint-head name=\"twitter:title\" content=\"Get Market price route - Velora Docs\">\u003cmeta data-mint-head name=\"twitter:description\" content=\"Get a Market route from the Velora aggregator.\">\u003cmeta data-mint-head name=\"twitter:image\" content=\"https://velodocs.mintlify.site/docs/_mintlify/api/og/v2?division=Market+API\u0026amp;title=Get+Market+price+route\u0026amp;description=Get+a+Market+route+from+the+Velora+aggregator.\u0026amp;theme=d12285429da995ebef4d05ad\u0026amp;signature=f79f071dde721463b7efa2e0f5bee0761731d9c098bfe2d354907faf5f1c8007\">\u003cmeta data-mint-head name=\"twitter:image:width\" content=\"1200\">\u003cmeta data-mint-head name=\"twitter:image:height\" content=\"630\">\u003cmeta data-mint-head name=\"msapplication-config\" content=\"/docs/mintlify-assets/_mintlify/favicons/velodocs/ozs73-C-tToAS8WP/_generated/favicon/browserconfig.xml\">\u003cmeta data-mint-head name=\"apple-mobile-web-app-title\" content=\"Velora Docs\">\u003cmeta data-mint-head name=\"msapplication-TileColor\" content=\"#FF6A1F\">\u003clink data-mint-head rel=\"canonical\" href=\"https://www.velora.xyz/docs/api-reference/market/prices\">\u003clink data-mint-head rel=\"alternate\" type=\"application/xml\" href=\"/docs/sitemap.xml\">\u003clink data-mint-head rel=\"alternate\" type=\"text/markdown\" href=\"/docs/api-reference/market/prices.md\">\u003cscript data-mint-head type=\"application/ld+json\">{\"@context\":\"https://schema.org\",\"@graph\":[{\"@type\":\"Organization\",\"@id\":\"https://www.velora.xyz/#organization\",\"name\":\"Velora Docs\",\"url\":\"https://www.velora.xyz\",\"logo\":{\"@type\":\"ImageObject\",\"url\":\"https://mintcdn.com/velodocs/A59HRcccNJjd1azG/logo/light.svg?fit=max\u0026auto=format\u0026n=A59HRcccNJjd1azG\u0026q=85\u0026s=1353331eca9540e387a88b50d9803f01\"}},{\"@type\":\"WebSite\",\"@id\":\"https://www.velora.xyz/docs#website\",\"name\":\"Velora Docs\",\"url\":\"https://www.velora.xyz/docs\",\"publisher\":{\"@id\":\"https://www.velora.xyz/#organization\"}},{\"@type\":\"WebPage\",\"@id\":\"https://www.velora.xyz/docs/api-reference/market/prices#webpage\",\"url\":\"https://www.velora.xyz/docs/api-reference/market/prices\",\"name\":\"Get Market price route\",\"description\":\"Get a Market route from the Velora aggregator.\",\"dateModified\":\"2026-06-14T22:43:57.000Z\",\"isPartOf\":{\"@id\":\"https://www.velora.xyz/docs#website\"},\"breadcrumb\":{\"@id\":\"https://www.velora.xyz/docs/api-reference/market/prices#breadcrumb\"}},{\"@type\":\"BreadcrumbList\",\"@id\":\"https://www.velora.xyz/docs/api-reference/market/prices#breadcrumb\",\"itemListElement\":[{\"@type\":\"ListItem\",\"position\":1,\"name\":\"Market API\",\"item\":\"https://www.velora.xyz/docs/api-reference/market/overview\"},{\"@type\":\"ListItem\",\"position\":2,\"name\":\"Get Market price route\",\"item\":\"https://www.velora.xyz/docs/api-reference/market/prices\"}]},{\"@type\":[\"TechArticle\",\"APIReference\"],\"@id\":\"https://www.velora.xyz/docs/api-reference/market/prices#apireference\",\"headline\":\"Get Market price route\",\"name\":\"Get Market price route\",\"description\":\"Get a Market route from the Velora aggregator.\",\"url\":\"https://www.velora.xyz/docs/api-reference/market/prices\",\"mainEntityOfPage\":{\"@id\":\"https://www.velora.xyz/docs/api-reference/market/prices#webpage\"},\"dateModified\":\"2026-06-14T22:43:57.000Z\",\"publisher\":{\"@id\":\"https://www.velora.xyz/#organization\"},\"isPartOf\":{\"@id\":\"https://www.velora.xyz/docs#website\"}}]}\u003c/script>\u003cscript data-mint-head type=\"application/ld+json\">{\"@context\":\"https://schema.org\",\"@type\":\"WebSite\",\"name\":\"Velora Docs\",\"publisher\":{\"@type\":\"Organization\",\"name\":\"Velora Docs\"},\"provider\":{\"@type\":\"Organization\",\"name\":\"Mintlify\",\"url\":\"https://mintlify.com\"}}\u003c/script>","agentPointerHref":"/docs/api-reference/market/prices.md","siteName":"Velora Docs","nav":{"global":null,"tabs":[{"tab":"Overview","pages":[{"title":"Overview","href":"/overview/why-velora"}]},{"tab":"Integrate","pages":[{"title":"Integrate","href":"/integrate/api"}]},{"tab":"Delta API","pages":[{"title":"Delta API","href":"/delta/overview"}]},{"tab":"Market API","pages":[{"title":"Market API","href":"/market/overview"}]},{"tab":"AI Agents","pages":[{"title":"AI Agents","href":"/for-agents/overview"}]},{"tab":"API Reference","groups":[{"group":"Get started","pages":[{"title":"Velora REST API reference","sidebarTitle":"Introduction","href":"/api-reference/introduction"},{"title":"API troubleshooting guide","sidebarTitle":"Troubleshooting","href":"/api-reference/troubleshooting"}]},{"group":"Delta API","pages":[{"title":"Delta API reference","sidebarTitle":"Overview","href":"/api-reference/delta/overview"},{"title":"Get a Delta quote","sidebarTitle":"Quote","openapi":"api-reference/specs/delta-v2.json GET /v2/quote","href":"/api-reference/delta/quote"},{"title":"Get Delta prices","sidebarTitle":"Prices","openapi":"api-reference/specs/delta-v2.json GET /v2/delta/prices","href":"/api-reference/delta/prices"},{"title":"List Crosschain Delta bridge routes","sidebarTitle":"Bridge routes","openapi":"api-reference/specs/delta-v2.json GET /v2/delta/prices/bridge-routes","href":"/api-reference/delta/bridge-routes"},{"title":"List Crosschain Delta bridge protocols","sidebarTitle":"Bridge protocols","openapi":"api-reference/specs/delta-v2.json GET /v2/delta/prices/bridge-protocols","href":"/api-reference/delta/bridge-protocols"},{"title":"List Delta yield strategies","sidebarTitle":"Yield strategies","openapi":"api-reference/specs/delta-v2.json GET /v2/delta/prices/strategies/{chainId}","href":"/api-reference/delta/strategies"},{"title":"Check Delta token support","sidebarTitle":"Token support","openapi":"api-reference/specs/delta-v2.json GET /v2/delta/prices/is-token-supported","href":"/api-reference/delta/is-token-supported"},{"title":"Build a Delta order","sidebarTitle":"Build order","openapi":"api-reference/specs/delta-v2.json POST /v2/delta/orders/build","href":"/api-reference/delta/orders-build"},{"title":"Build Delta cancellation","sidebarTitle":"Build cancellation","openapi":"api-reference/specs/delta-v2.json POST /v2/delta/orders/build/cancellation","href":"/api-reference/delta/orders-build-cancellation"},{"title":"Submit a Delta order","sidebarTitle":"Submit order","openapi":"api-reference/specs/delta-v2.json POST /v2/delta/orders","href":"/api-reference/delta/orders-submit"},{"title":"Cancel Delta orders","sidebarTitle":"Cancel orders","openapi":"api-reference/specs/delta-v2.json POST /v2/delta/orders/cancel","href":"/api-reference/delta/orders-cancel"},{"title":"List Delta orders","sidebarTitle":"List orders","openapi":"api-reference/specs/delta-v2.json GET /v2/delta/orders","href":"/api-reference/delta/orders-list"},{"title":"Get Delta order by ID","sidebarTitle":"Order by ID","openapi":"api-reference/specs/delta-v2.json GET /v2/delta/orders/{orderId}","href":"/api-reference/delta/orders-get-by-id"},{"title":"Get Delta order by hash","sidebarTitle":"Order by hash","openapi":"api-reference/specs/delta-v2.json GET /v2/delta/orders/hash/{hash}","href":"/api-reference/delta/orders-get-by-hash"},{"title":"Get Delta fillable balance","sidebarTitle":"Fillable balance","openapi":"api-reference/specs/delta-v2.json GET /v2/delta/orders/fillablebalance/{chainId}/{userAddress}/{tokenAddress}","href":"/api-reference/delta/orders-fillable-balance"},{"title":"List Delta solver agents","sidebarTitle":"Solver agents","openapi":"api-reference/specs/delta-v2.json GET /v2/delta/agents/list/{chainId}","href":"/api-reference/delta/agents-list"}]},{"group":"Market API","pages":[{"title":"Market API reference","sidebarTitle":"Overview","description":"The Market API finds the best price across major DEXs and AMMs on 10+ EVM chains and returns it as ready-to-broadcast Augustus v6.2 calldata.","href":"/api-reference/market/overview"},{"title":"Get Market price route","sidebarTitle":"Prices","openapi":"api-reference/specs/market.json GET /prices","href":"/api-reference/market/prices"},{"title":"Get a unified quote","sidebarTitle":"Quote","description":"Retrieve a Delta price, with optional fallback to Market via mode=ALL or mode=MARKET.","openapi":"api-reference/specs/delta-v2.json GET /v2/quote","href":"/api-reference/market/quote"},{"title":"Build Market swap transaction","sidebarTitle":"Transactions","openapi":"api-reference/specs/market.json POST /transactions/{chainId}","href":"/api-reference/market/transactions"},{"title":"Get Market swap price and calldata","sidebarTitle":"Swap","openapi":"api-reference/specs/market.json GET /swap","href":"/api-reference/market/swap"}]},{"group":"OTC API","pages":[{"title":"OTC API reference","sidebarTitle":"Overview","href":"/api-reference/rfq/overview"},{"title":"Submit AugustusRFQ OTC order","sidebarTitle":"Submit order","openapi":"api-reference/specs/rfq.json POST /ft/p2p/{chainId}/","href":"/api-reference/rfq/orders-submit"},{"title":"Get AugustusRFQ order by hash","sidebarTitle":"Order by hash","openapi":"api-reference/specs/rfq.json GET /ft/order/{orderHash}","href":"/api-reference/rfq/orders-get-by-hash"},{"title":"List maker OTC orders","sidebarTitle":"Maker orders","openapi":"api-reference/specs/rfq.json GET /ft/p2p/{chainId}/maker/{account}","href":"/api-reference/rfq/orders-list-maker"},{"title":"List taker OTC orders","sidebarTitle":"Taker orders","openapi":"api-reference/specs/rfq.json GET /ft/p2p/{chainId}/taker/{account}","href":"/api-reference/rfq/orders-list-taker"},{"title":"Get OTC fillable balance","sidebarTitle":"Fillable balance","openapi":"api-reference/specs/rfq.json GET /ft/fillablebalance/{chainId}/{account}","href":"/api-reference/rfq/fillable-balance"}]}]},{"tab":"Resources","pages":[{"title":"Resources","href":"/resources/chains-and-contracts"}]}]},"basePath":"","title":"Get Market price route - Velora Docs","deploymentId":"dpl_J2QdBVuN65x4CCtpqPb371YPt4xi","buildId":"dpl_J2QdBVuN65x4CCtpqPb371YPt4xi","dynamics":["10e4515597","c2aa737661","2b790eda92","b0f84f53ff","a9bb46feb3"],"chunks":["BannerMarkdown-Cm-LN0H3.js","dist-DWEsd3cZ.js","lib-DuNMoZ05.js","lib-B8HbPgcC.js","katex-YMM-FMeD.js","html-void-elements-mCSPHezU.js","marked.esm-CZWythHk.js","OpenApiReferenceProvider-tiVafkWW.js","utils-CURQcKis.js","cloneDeep-D7WNbvHt.js","_Uint8Array-BY_XlfVz.js","isObject-FP1Yky1u.js","utils-CdFTKPRO.js","addUniqueKeysToSchema-BSfwE63N.js","snippetPresets-BHyg8yZ0.js","style-to-object-BY3JEAdk.js","v4-DIgz8zy6.js","conditional-requirements-CFM0id0Q.js","ApiExamples-CQdVXSju.js","isEqual-ft5OxoSH.js","usePlaygroundInputsStore-BILH4rrw.js","shallow-DterCiSU.js","getApiPlaygroundDisplay-uFtORr6j.js","CodeSnippet-BeuhEvUS.js","CodeSnippets-laCoJsvn.js","Page-CTsmHnLF.js","getPastedJson-DOT1n5Lt.js","icon-COH-nmcZ.js","MethodPill-BbAWkCf6.js","DuplicateIcon-CpagiAFQ.js","createIcon-Bw2Dnowf.js","DynamicMarkdown-DzuINhDe.js","SectionHeading-B3H20qI6.js","axios-vUo_bRtp.js","Markdown-DBdbz5B3.js","AssistantPageLink-DuX7jTnG.js"]} 
+   
+ 

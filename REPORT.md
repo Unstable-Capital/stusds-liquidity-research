@@ -2,7 +2,7 @@
 
 **Decision memo · 16 November 2026**
 
-**Later live update, 07:21–07:22 UTC:** the purchase discount has largely disappeared. The best small route offers only about **0.23 USDS of total NAV uplift around 9,500 USDC**, approximately **0.12 USDS after estimated entry gas**. The million-USDC Kyber quote mints entirely at NAV. [Live size ladder, route checks and evidence](reports/live_discount_2026-11-16T072136Z.md). The annual analysis below retains its original snapshot.
+**Latest price update, 19 November 2026:** [Ethereum KyberSwap versus ParaSwap audit, with size tables, plots and complete-router simulations](reports/router_quote_audit_2026-11-19.md). Kyber's 2.1m USDC purchase returns **9.44% more shares** by combining Curve and direct minting, but is only **0.149% below NAV**. Current main-pool discount uplift peaks near **3,140 USDS on 649k input**, before gas and financing; primary withdrawals remain unavailable. The [16 November, 07:21–07:22 UTC live check](reports/live_discount_2026-11-16T072136Z.md) is an earlier snapshot. The annual analysis below retains its original cutoff.
 
 **Research window:** 16 November 2025–16 November 2026, with hourly observations and additional block-by-block withdrawal checks.
 
