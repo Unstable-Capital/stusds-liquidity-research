@@ -1,0 +1,71 @@
+{
+  "first_block": 23517637,
+  "last_block": 26453487,
+  "snapshot": {
+    "chain_id": 1,
+    "block": 26453487,
+    "block_hash": "0x10db4c55f1c89374cba2c93c7b7ad275297a5b09625e8af03a0163f6afca679b",
+    "timestamp": 1795143767,
+    "utc": "2026-11-20T03:02:47+00:00",
+    "selection": "finalized at collection"
+  },
+  "event_counts": {
+    "Drip": 11364,
+    "Deposit": 5500,
+    "Wipe": 299,
+    "Withdraw": 5697,
+    "Draw": 288
+  },
+  "governance_counts": {
+    "FileIlk": 21436,
+    "FileUint": 501,
+    "Set": 167,
+    "Rely": 2,
+    "Deny": 2
+  },
+  "vat_counts": {
+    "Frob": 55868,
+    "Fold": 6195
+  },
+  "auction_counts": {},
+  "raw_files": [
+    {
+      "path": "data/history/stusds-drain-lifecycle-2026-11-20/attribution/raw/boundary_states.json.gz",
+      "sha256": "7514841d90b5c04d12b727dd58c1bae9ae34dc9d4527d8c771a711744937cb41"
+    },
+    {
+      "path": "data/history/stusds-drain-lifecycle-2026-11-20/attribution/raw/clip_logs.json.gz",
+      "sha256": "8897a108f95ca1594cf9cb864427c9e6a9a5a7f38edfe3c60c8ee6e577fae5b0"
+    },
+    {
+      "path": "data/history/stusds-drain-lifecycle-2026-11-20/attribution/raw/engine_logs.json.gz",
+      "sha256": "7c6cb489bb27d0d5ecc39af540f9114b5bd1da07ee2c74eae1cdcc91cfd37142"
+    },
+    {
+      "path": "data/history/stusds-drain-lifecycle-2026-11-20/attribution/raw/jug_global_logs.json.gz",
+      "sha256": "7db33b28aa0ad75b2a67685563008dff99b81d849073311dc8256543b8f2f308"
+    },
+    {
+      "path": "data/history/stusds-drain-lifecycle-2026-11-20/attribution/raw/jug_ilk_logs.json.gz",
+      "sha256": "c23966f293f1853d2da4bf3a504e81cd7e87bf08c7eb245d5b0059b1818131bd"
+    },
+    {
+      "path": "data/history/stusds-drain-lifecycle-2026-11-20/attribution/raw/setter_logs.json.gz",
+      "sha256": "fa8147e9e5f9f648bf5ee501e6fcb316480cdc2a112b676864ea4741b6a80a80"
+    },
+    {
+      "path": "data/history/stusds-drain-lifecycle-2026-11-20/attribution/raw/stusds_logs.json.gz",
+      "sha256": "97d10ea24c28f5afee10efd032e9acbf95dda78f4ec07aa56566f288add2700b"
+    },
+    {
+      "path": "data/history/stusds-drain-lifecycle-2026-11-20/attribution/raw/vat_ilk_logs.json.gz",
+      "sha256": "0d53126850be01b7066a235a07e994475dce2219d94d352c84c6885240188a33"
+    }
+  ],
+  "schema_notes": [
+    "amount_raw is an exact integer in USDS wei when token=USDS and SKY wei when token=SKY",
+    "Drip is realized supplier yield and must not be added to virtual asset accrual a second time",
+    "OnKick is pledged SKY, not USDS principal. Auction principal is read from Clipper Due and Vat state",
+    "All timestamps and hashes are verified against canonical archive headers"
+  ]
+}

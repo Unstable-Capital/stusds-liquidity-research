@@ -2,6 +2,8 @@
 
 **Read [REPORT.md](REPORT.md)** for the decision memo, one-year plots, longest withdrawal lockups, credit analysis, DEX execution sizes and leverage scenarios.
 
+**Every stUSDS withdrawal shortage through 20 November.** The report traces what depleted and replenished the vault in each episode since first funding, how long each reopening lasted, and which SKY and stUSDS exchanges have historical depth data. [Research memo and chart](reports/stusds_liquidity_drains_2026-11-20.md) · [Transaction-by-transaction evidence for each episode](reports/stusds_liquidity_drain_episodes_2026-11-20.md)
+
 **Why stUSDS utilization hit 100%.** Suppliers redeemed a net 21.85m USDS on 29–30 October and 17.15m on 9–10 November. No new loans were drawn during either wave. [Withdrawal attribution, recovery timeline and chart](reports/stusds_utilization_spikes_2026-11-19.md)
 
 **The founder-linked Sky loans.** The rune.eth Safe owed 77.08m USDS across four vaults on 19 November, including debt that originated in 2024. Its latest draw was 1m on 26 October. [Borrowing timeline, dashboard reconciliation and chart](reports/sky_founder_loan_2026-11-19.md)

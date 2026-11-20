@@ -2,6 +2,8 @@
 
 **Decision memo · 16 November 2026**
 
+**Withdrawal history through 20 November at 03:02 UTC.** All 106 completed post-launch shortages below 100,000 USDS first reopened within 24 hours. The median reopening lasted 15 minutes 42 seconds. The ongoing shortage had lasted nearly seven days. [Causes, recovery times, venue coverage and chart](reports/stusds_liquidity_drains_2026-11-20.md) · [Every historical episode](reports/stusds_liquidity_drain_episodes_2026-11-20.md)
+
 **Utilization update, 19 November at 09:20 UTC.** Net supplier redemptions explain **98.7%** of the month’s lost withdrawal headroom. Borrowers drew zero USDS during the two largest withdrawal waves. [Flow attribution, depositor concentration and chart](reports/stusds_utilization_spikes_2026-11-19.md)
 
 **Borrower concentration, 19 November 2026.** The rune.eth Safe publicly attributed to Rune Christensen accounted for **77.08m of 161.97m USDS** in accrued debt (47.59%). Its last draw of **1m USDS** occurred on 26 October. [Lifetime loan history, interest and Sky dashboard reconciliation](reports/sky_founder_loan_2026-11-19.md)
