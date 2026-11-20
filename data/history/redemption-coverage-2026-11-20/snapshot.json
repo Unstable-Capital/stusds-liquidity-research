@@ -1,0 +1,114 @@
+{
+  "chain_id": 1,
+  "daily_observations": 795,
+  "hourly_observations": 169,
+  "first_vault_deposits": {
+    "SUSDS": 20770669,
+    "STUSDS": 23517637
+  },
+  "snapshot": {
+    "sample": "finalized_snapshot",
+    "date_utc": "2026-11-20",
+    "observed_utc": "2026-11-20T03:02:47+00:00",
+    "block": 26453487,
+    "block_hash": "0x10db4c55f1c89374cba2c93c7b7ad275297a5b09625e8af03a0163f6afca679b",
+    "usds_outstanding": "3181909213.098560081513241286",
+    "psm_par_reserves_usdc": "1080462093.299256",
+    "usds_redeemable_usdc": "1080462093.299256",
+    "usds_coverage_pct": "33.95640859",
+    "psm_reserve_to_usds_supply_pct": "33.95640859",
+    "usds_outside_two_vaults": "976079207.348499852358557687",
+    "outside_vaults_redeemable_usdc": "976079207.348499",
+    "outside_vaults_coverage_pct": "100.00000000",
+    "psm_reserve_to_outside_vaults_pct": "110.69409994",
+    "susds_wallet_usds": "2044356714.210514401698376953",
+    "susds_shares": "1830301308.169918237138196360",
+    "susds_claims_usds": "2044357004.339484579858386135",
+    "susds_redeemable_usds": "2044357004.339484579858386135",
+    "susds_coverage_pct": "100.00000000",
+    "stusds_wallet_usds": "161473291.539545827456306646",
+    "stusds_shares": "148551832.655219404637485425",
+    "stusds_claims_usds": "161515349.259874213839317303",
+    "stusds_redeemable_usds": "0.000000000000000000",
+    "stusds_coverage_pct": "0.00000000",
+    "stusds_sky_loan_debt_usds": "161515379.765425322279561218",
+    "stusds_auction_principal_usds": "0.000000000000000000"
+  },
+  "read_only_checks": {
+    "litepsm_pocket": "0x37305B1cD40574E4C5Ce33f8e8306Be057fD7341",
+    "core": "0xf6e72Db5454dd049d0788e411b06CfAF16853042",
+    "usdc_token": "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48",
+    "wrapper_tout_wad": "0",
+    "usdc_transfer_restrictions": {
+      "paused": false,
+      "pocket_blocked": false,
+      "core_blocked": false,
+      "recipient_blocked": false
+    },
+    "pocket_balance_micro_usdc": "1080462093299256",
+    "core_allowance_micro_usdc": "115792089237316195423570985008687907853269984665640564039457292584192801670227",
+    "pocket_limit_micro_usdc": "1080462093299256",
+    "at_limit": {
+      "success": true
+    },
+    "one_micro_above_limit": {
+      "success": false,
+      "revert": "execution reverted: ERC20: transfer amount exceeds balance"
+    },
+    "wrapper_one_usdc": {
+      "rpc_params": [
+        {
+          "to": "0xA188EEC8F81263234dA3622A406892F3D630f98c",
+          "data": "0x8d7ef9bb00000000000000000000000025a1f2861a6853688045eb1e956ca15cae8b0e6400000000000000000000000000000000000000000000000000000000000f4240",
+          "from": "0x25a1f2861a6853688045eb1e956ca15cae8b0e64"
+        },
+        "0x193a5ef"
+      ],
+      "returned_usds_paid_wei": "0x0000000000000000000000000000000000000000000000000de0b6b3a7640000"
+    },
+    "vault_redeems": {
+      "SUSDS": {
+        "requested_shares": "49184498.102986066737081213",
+        "max_owner_shares": "49184498.102986066737081213",
+        "preview_usds": "54936677.777005071167388025",
+        "paid_usds": "54936677.777005071167388025",
+        "rpc_params": [
+          {
+            "from": "0xBBBBBbbBBb9cC5e90e3b3Af64bdAF62C37EEFFCb",
+            "to": "0xa3931d71877C0E7a3148CB7Eb4463524FEc27fbD",
+            "data": "0xba08765200000000000000000000000000000000000000000028af38fc1b6a77a935ab7d000000000000000000000000bbbbbbbbbb9cc5e90e3b3af64bdaf62c37eeffcb000000000000000000000000bbbbbbbbbb9cc5e90e3b3af64bdaf62c37eeffcb"
+          },
+          "0x193a5ef"
+        ],
+        "response": {
+          "jsonrpc": "2.0",
+          "id": 1,
+          "result": "0x0000000000000000000000000000000000000000002d714b450e38ae720ff979"
+        }
+      },
+      "STUSDS": {
+        "requested_shares": "1.000000000000000000",
+        "max_owner_shares": "0.000000000000000000",
+        "preview_usds": "1.087265948678953122",
+        "paid_usds": null,
+        "rpc_params": [
+          {
+            "from": "0xBBBBBbbBBb9cC5e90e3b3Af64bdAF62C37EEFFCb",
+            "to": "0x99CD4Ec3f88A45940936F469E4bB72A2A701EEB9",
+            "data": "0xba0876520000000000000000000000000000000000000000000000000de0b6b3a7640000000000000000000000000000bbbbbbbbbb9cc5e90e3b3af64bdaf62c37eeffcb000000000000000000000000bbbbbbbbbb9cc5e90e3b3af64bdaf62c37eeffcb"
+          },
+          "0x193a5ef"
+        ],
+        "response": {
+          "jsonrpc": "2.0",
+          "id": 1,
+          "error": {
+            "code": 3,
+            "message": "execution reverted: StUsds/insufficient-unused-funds",
+            "data": "0x08c379a0000000000000000000000000000000000000000000000000000000000000002000000000000000000000000000000000000000000000000000000000000000205374557364732f696e73756666696369656e742d756e757365642d66756e6473"
+          }
+        }
+      }
+    }
+  }
+}
