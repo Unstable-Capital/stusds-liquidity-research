@@ -159,7 +159,8 @@ def fetch_logs():
 
 def headers_for(blocks):
     path = HERE / 'headers.json.gz'
-    headers = json.loads(gzip.decompress(path.read_bytes())) if path.exists() else {}
+    initial = path if path.exists() else PRIOR.parent / 'headers.json.gz'
+    headers = json.loads(gzip.decompress(initial.read_bytes())) if initial.exists() else {}
     missing = sorted(set(blocks) - {int(b) for b in headers})
 
     def get(batch):
