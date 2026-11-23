@@ -84,12 +84,12 @@ def get_states(rpc, blocks):
     return values
 
 
-def load_flows_and_balance_changes():
+def load_flows_and_balance_changes(data_dir=DATA):
     events = []
-    for r in read_csv(DATA / "attribution/events.csv"):
+    for r in read_csv(data_dir / "attribution/events.csv"):
         if r["event"] in {"Draw","Wipe","Deposit","Withdraw","Cut","OnKick"}:
             events.append((int(r["block"]),r["event"],D(r["amount_usds"] or "0")))
-    for r in read_csv(DATA / "attribution/balance_sheet_event_effects.csv"):
+    for r in read_csv(data_dir / "attribution/balance_sheet_event_effects.csv"):
         for field in ("asset_effect_usds","debt_effect_usds"):
             change = D(r[field])
             if change:
