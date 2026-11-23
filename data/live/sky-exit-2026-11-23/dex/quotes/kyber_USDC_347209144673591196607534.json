@@ -1,0 +1,1245 @@
+{
+  "provider": "kyber",
+  "output_symbol": "USDC",
+  "input_token": "0x56072c95faa701256059aa122697b133aded9279",
+  "output_token": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+  "input_raw": "347209144673591196607534",
+  "output_decimals": 6,
+  "url": "https://aggregator-api.kyberswap.com/ethereum/api/v1/routes",
+  "params": {
+    "tokenIn": "0x56072c95faa701256059aa122697b133aded9279",
+    "tokenOut": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+    "amountIn": "347209144673591196607534"
+  },
+  "controlled_wider_impact_guard": false,
+  "attempts": [
+    {
+      "started_at_utc": "2026-11-23T04:39:38.308776+00:00",
+      "received_at_utc": "2026-11-23T04:39:41.297848+00:00",
+      "http_status": 200,
+      "response": {
+        "code": 0,
+        "message": "successfully",
+        "data": {
+          "routeSummary": {
+            "tokenIn": "0x56072c95faa701256059aa122697b133aded9279",
+            "amountIn": "347209144673591196607534",
+            "amountInUsd": "14198.023922205555",
+            "tokenOut": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+            "amountOut": "14173261180",
+            "amountOutUsd": "14165.957596946928",
+            "gas": "3282488",
+            "gasPrice": "101204703",
+            "gasUsd": "0.5731031683617769",
+            "l1FeeUsd": "0",
+            "extraFee": {
+              "feeAmount": "",
+              "chargeFeeBy": "",
+              "isInBps": false,
+              "feeReceiver": ""
+            },
+            "route": [
+              [
+                {
+                  "pool": "0x2621cc0b3f3c079c1db0e80794aa24976f0b9e3c",
+                  "tokenIn": "0x56072c95faa701256059aa122697b133aded9279",
+                  "tokenOut": "0xdc035d45d973e3ec169d2276ddab16f1e407384f",
+                  "swapAmount": "226481145588513617986433",
+                  "amountOut": "9244774859100881639717",
+                  "exchange": "uniswap",
+                  "poolType": "uniswap-v2",
+                  "poolExtra": {
+                    "fee": 3,
+                    "feePrecision": 1000,
+                    "blockNumber": 26475485
+                  },
+                  "extra": {
+                    "_cs": "921101731810536477",
+                    "_fr": {
+                      "amountOut": "14168028638",
+                      "amountOutUsd": 14160.727751313318
+                    },
+                    "_ts": "1795408779",
+                    "ri": "5e3b83c2UGJAu4d5"
+                  },
+                  "gas": 76562
+                }
+              ],
+              [
+                {
+                  "pool": "0xf1cc73197824e2bf8d945627934e65495ebc52c8",
+                  "tokenIn": "0x56072c95faa701256059aa122697b133aded9279",
+                  "tokenOut": "0x7fc66500c84a76ad7e9c93437bfc5ac33e2ddae9",
+                  "swapAmount": "25381926873139180421604",
+                  "amountOut": "10634930991381476110",
+                  "exchange": "uniswapv3",
+                  "poolType": "uniswapv3",
+                  "poolExtra": {
+                    "swapFee": 3000,
+                    "priceLimit": "1327817025138993756499293863",
+                    "blockNumber": 26475492,
+                    "sB": 26475492
+                  },
+                  "extra": {
+                    "rAI": "0",
+                    "nSqrtRx96": "1621882107198518560931546849",
+                    "nT": -77779
+                  },
+                  "gas": 109334
+                }
+              ],
+              [
+                {
+                  "pool": "0x182c32dcc272fe9b94b1c98bf82b3696c7be6754",
+                  "tokenIn": "0x56072c95faa701256059aa122697b133aded9279",
+                  "tokenOut": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+                  "swapAmount": "34284199279802693806151",
+                  "amountOut": "810881057914334210",
+                  "exchange": "ringswap",
+                  "poolType": "ringswap",
+                  "poolExtra": {
+                    "fee": 3,
+                    "feePrecision": 1000,
+                    "approvalAddress": "0xd108c815d0d093cf54a9e24632a362e7b7ebe064",
+                    "blockNumber": 26475494
+                  },
+                  "extra": {
+                    "wTokenIn": "0xd108c815d0d093cf54a9e24632a362e7b7ebe064",
+                    "wTokenOut": "0xa250cc729bb3323e7933022a67b52200fe354767",
+                    "isToken0To1": false,
+                    "isWrapIn": true,
+                    "isUnwrapOut": true
+                  },
+                  "gas": 225000
+                }
+              ],
+              [
+                {
+                  "pool": "0xd218ab0acf68208883aad66173f721948a7436811a3e3805dad06140d257894e",
+                  "tokenIn": "0x56072c95faa701256059aa122697b133aded9279",
+                  "tokenOut": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+                  "swapAmount": "28325280143064616349699",
+                  "amountOut": "669606967749463578",
+                  "exchange": "uniswap-v4",
+                  "poolType": "uniswap-v4",
+                  "poolExtra": {
+                    "blockNumber": 26475457,
+                    "router": "0x66a9893cc07d91d95644aedd05d03f95e1dba8af",
+                    "permit2Addr": "0x000000000022d473030f116ddee9f6b43ac78ba3",
+                    "tokenIn": "0x56072c95faa701256059aa122697b133aded9279",
+                    "tokenOut": "0x0000000000000000000000000000000000000000",
+                    "fee": 3000,
+                    "tickSpacing": 60,
+                    "hookAddress": "0x0000000000000000000000000000000000000000",
+                    "hookData": "",
+                    "priceLimit": "1457652066949847389969617340386294118487833376467",
+                    "manager": "0x000000000004444c5dc75cb358380d2e3de08a90",
+                    "sB": 26475457
+                  },
+                  "extra": {
+                    "rAI": "0",
+                    "nSqrtRx96": "16285156552641578472813396933348",
+                    "nT": 106518,
+                    "HookSwapInfo": null
+                  },
+                  "gas": 129869
+                }
+              ],
+              [
+                {
+                  "pool": "0xb430025c83e20b33225d0b2ec6db4362756265ff3ea933530b119423df79e85d",
+                  "tokenIn": "0x56072c95faa701256059aa122697b133aded9279",
+                  "tokenOut": "0xdc035d45d973e3ec169d2276ddab16f1e407384f",
+                  "swapAmount": "12163908687421430327009",
+                  "amountOut": "496766475611076425036",
+                  "exchange": "uniswap-v4",
+                  "poolType": "uniswap-v4",
+                  "poolExtra": {
+                    "blockNumber": 26475445,
+                    "router": "0x66a9893cc07d91d95644aedd05d03f95e1dba8af",
+                    "permit2Addr": "0x000000000022d473030f116ddee9f6b43ac78ba3",
+                    "tokenIn": "0x56072c95faa701256059aa122697b133aded9279",
+                    "tokenOut": "0xdc035d45d973e3ec169d2276ddab16f1e407384f",
+                    "fee": 2500,
+                    "tickSpacing": 25,
+                    "hookAddress": "0x0000000000000000000000000000000000000000",
+                    "hookData": "",
+                    "priceLimit": "15877645753937302177552175849",
+                    "manager": "0x000000000004444c5dc75cb358380d2e3de08a90",
+                    "sB": 26475445
+                  },
+                  "extra": {
+                    "HookSwapInfo": null,
+                    "_ce": {
+                      "prCnt": 1,
+                      "tgtAmtOut": "496766475611076425036",
+                      "ces": [
+                        {
+                          "pool": "0x2621cc0b3f3c079c1db0e80794aa24976f0b9e3c",
+                          "tokenIn": "0x56072c95faa701256059aa122697b133aded9279",
+                          "tokenOut": "0xdc035d45d973e3ec169d2276ddab16f1e407384f",
+                          "swapAmount": "12163908687421430327009",
+                          "amountOut": "495147814089943730045",
+                          "exchange": "uniswap",
+                          "poolType": "uniswap-v2",
+                          "poolExtra": {
+                            "fee": 3,
+                            "feePrecision": 1000,
+                            "blockNumber": 26475485
+                          },
+                          "extra": null,
+                          "gas": 76562
+                        }
+                      ]
+                    },
+                    "nSqrtRx96": "16009263185030598301081497391",
+                    "nT": -31985,
+                    "rAI": "0"
+                  },
+                  "gas": 129869
+                }
+              ],
+              [
+                {
+                  "pool": "0x764510ab1d39cf300e7abe8f5b8977d18f290628",
+                  "tokenIn": "0x56072c95faa701256059aa122697b133aded9279",
+                  "tokenOut": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+                  "swapAmount": "8549892883518346517278",
+                  "amountOut": "202219747752259518",
+                  "exchange": "uniswapv3",
+                  "poolType": "uniswapv3",
+                  "poolExtra": {
+                    "swapFee": 3000,
+                    "priceLimit": "4306310045",
+                    "blockNumber": 26475457,
+                    "sB": 26475457
+                  },
+                  "extra": {
+                    "_ss": {
+                      "pool": "0x182c32dcc272fe9b94b1c98bf82b3696c7be6754",
+                      "tokenIn": "0x56072c95faa701256059aa122697b133aded9279",
+                      "tokenOut": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+                      "swapAmount": "8549892883518346517278",
+                      "amountOut": "201510070442617663",
+                      "exchange": "ringswap",
+                      "poolType": "ringswap",
+                      "poolExtra": {
+                        "fee": 3,
+                        "feePrecision": 1000,
+                        "approvalAddress": "0xd108c815d0d093cf54a9e24632a362e7b7ebe064",
+                        "blockNumber": 26475494
+                      },
+                      "extra": {
+                        "wTokenIn": "0xd108c815d0d093cf54a9e24632a362e7b7ebe064",
+                        "wTokenOut": "0xa250cc729bb3323e7933022a67b52200fe354767",
+                        "isToken0To1": false,
+                        "isWrapIn": true,
+                        "isUnwrapOut": true
+                      },
+                      "gas": 225000
+                    },
+                    "nSqrtRx96": "385351047909874941697776658",
+                    "nT": -106524,
+                    "rAI": "0"
+                  },
+                  "gas": 109334
+                }
+              ],
+              [
+                {
+                  "pool": "0x949cddfee3b676c528c9c79ccce04f9062ef8527098dd871a27bc423856443a3",
+                  "tokenIn": "0x56072c95faa701256059aa122697b133aded9279",
+                  "tokenOut": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+                  "swapAmount": "7941467725622728608835",
+                  "amountOut": "323958840",
+                  "exchange": "uniswap-v4",
+                  "poolType": "uniswap-v4",
+                  "poolExtra": {
+                    "blockNumber": 26475421,
+                    "router": "0x66a9893cc07d91d95644aedd05d03f95e1dba8af",
+                    "permit2Addr": "0x000000000022d473030f116ddee9f6b43ac78ba3",
+                    "tokenIn": "0x56072c95faa701256059aa122697b133aded9279",
+                    "tokenOut": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+                    "fee": 3000,
+                    "tickSpacing": 60,
+                    "hookAddress": "0x0000000000000000000000000000000000000000",
+                    "hookData": "",
+                    "priceLimit": "4306310045",
+                    "manager": "0x000000000004444c5dc75cb358380d2e3de08a90",
+                    "sB": 26475421
+                  },
+                  "extra": {
+                    "rAI": "0",
+                    "nSqrtRx96": "16014179576286275702139",
+                    "nT": -308303,
+                    "HookSwapInfo": null
+                  },
+                  "gas": 129869
+                }
+              ],
+              [
+                {
+                  "pool": "0xdebfbe846255a0397bd54ce93d365604f57f3d98",
+                  "tokenIn": "0x56072c95faa701256059aa122697b133aded9279",
+                  "tokenOut": "0x6b175474e89094c44da98b954eedeac495271d0f",
+                  "swapAmount": "4081323492508582590525",
+                  "amountOut": "166668133154632173308",
+                  "exchange": "uniswapv3",
+                  "poolType": "uniswapv3",
+                  "poolExtra": {
+                    "swapFee": 10000,
+                    "priceLimit": "15997169775832125276871100970",
+                    "blockNumber": 26475427,
+                    "sB": 26475427
+                  },
+                  "extra": {
+                    "_ss": {
+                      "pool": "0xd3e8107d3a9a0fc777f5cf09d9e61174e7c0107a",
+                      "tokenIn": "0x56072c95faa701256059aa122697b133aded9279",
+                      "tokenOut": "0x6b175474e89094c44da98b954eedeac495271d0f",
+                      "swapAmount": "4081323492508582590525",
+                      "amountOut": "107089669745275",
+                      "exchange": "uniswap",
+                      "poolType": "uniswap-v2",
+                      "poolExtra": {
+                        "fee": 3,
+                        "feePrecision": 1000,
+                        "blockNumber": 26111971
+                      },
+                      "extra": null,
+                      "gas": 76562
+                    },
+                    "nSqrtRx96": "16069266300621646553282150992",
+                    "nT": -31911,
+                    "rAI": "0"
+                  },
+                  "gas": 109334
+                }
+              ],
+              [
+                {
+                  "pool": "0xa188eec8f81263234da3622a406892f3d630f98c",
+                  "tokenIn": "0xdc035d45d973e3ec169d2276ddab16f1e407384f",
+                  "tokenOut": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+                  "swapAmount": "9741541334711958064753",
+                  "amountOut": "9741541334",
+                  "exchange": "lite-psm",
+                  "poolType": "lite-psm",
+                  "poolExtra": {
+                    "bG": true,
+                    "tDD": 12,
+                    "pD": 18,
+                    "approvalAddress": "0xa188eec8f81263234da3622a406892f3d630f98c",
+                    "blockNumber": 26475496
+                  },
+                  "extra": null,
+                  "gas": 77665
+                }
+              ],
+              [
+                {
+                  "pool": "0xbb23f46cd5e25ade4843850eed2bb698a52fcda0",
+                  "tokenIn": "0x7fc66500c84a76ad7e9c93437bfc5ac33e2ddae9",
+                  "tokenOut": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+                  "swapAmount": "10634930991381476110",
+                  "amountOut": "1036518543",
+                  "exchange": "metric-propamm/uniswap-v4",
+                  "poolType": "metric-propamm",
+                  "poolExtra": {
+                    "swapDir": true,
+                    "priceProvider": "",
+                    "blockNumber": 26443456
+                  },
+                  "extra": {
+                    "_ce": {
+                      "prCnt": 2,
+                      "tgtAmtOut": "1036518543",
+                      "ces": [
+                        {
+                          "pool": "0xb983153f242aed756ba7b6f03536a6fbab31779a",
+                          "tokenIn": "0x7fc66500c84a76ad7e9c93437bfc5ac33e2ddae9",
+                          "tokenOut": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+                          "swapAmount": "10634930991381476110",
+                          "amountOut": "1035575454",
+                          "exchange": "metric-propamm",
+                          "poolType": "metric-propamm",
+                          "poolExtra": {
+                            "swapDir": true,
+                            "priceProvider": "",
+                            "blockNumber": 26203479
+                          },
+                          "extra": null,
+                          "gas": 215383
+                        },
+                        {
+                          "pool": "0x2187d779d9b173dd7202b38b54dca6eb04d1b32ca261980869195b5b9fa97ef8",
+                          "tokenIn": "0x7fc66500c84a76ad7e9c93437bfc5ac33e2ddae9",
+                          "tokenOut": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+                          "swapAmount": "10634930991381476110",
+                          "amountOut": "1031428071",
+                          "exchange": "uniswap-v4",
+                          "poolType": "uniswap-v4",
+                          "poolExtra": {
+                            "blockNumber": 26475386,
+                            "router": "0x66a9893cc07d91d95644aedd05d03f95e1dba8af",
+                            "permit2Addr": "0x000000000022d473030f116ddee9f6b43ac78ba3",
+                            "tokenIn": "0x7fc66500c84a76ad7e9c93437bfc5ac33e2ddae9",
+                            "tokenOut": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+                            "fee": 3000,
+                            "tickSpacing": 60,
+                            "hookAddress": "0x0000000000000000000000000000000000000000",
+                            "hookData": "",
+                            "priceLimit": "536162636419814603080773",
+                            "manager": "0x000000000004444c5dc75cb358380d2e3de08a90",
+                            "sB": 26475386
+                          },
+                          "extra": {
+                            "rAI": "0",
+                            "nSqrtRx96": "781537288792626759743757",
+                            "nT": -230544,
+                            "HookSwapInfo": null
+                          },
+                          "gas": 129869
+                        },
+                        {
+                          "pool": "0x5d059911b0fe3f9f72c701772cb7826f32fad07a0fccbf0c90d899b6bb407710",
+                          "tokenIn": "0x7fc66500c84a76ad7e9c93437bfc5ac33e2ddae9",
+                          "tokenOut": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+                          "swapAmount": "10634930991381476110",
+                          "amountOut": "1029649617",
+                          "exchange": "uniswap-v4",
+                          "poolType": "uniswap-v4",
+                          "poolExtra": {
+                            "blockNumber": 26475413,
+                            "router": "0x66a9893cc07d91d95644aedd05d03f95e1dba8af",
+                            "permit2Addr": "0x000000000022d473030f116ddee9f6b43ac78ba3",
+                            "tokenIn": "0x7fc66500c84a76ad7e9c93437bfc5ac33e2ddae9",
+                            "tokenOut": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+                            "fee": 2500,
+                            "tickSpacing": 50,
+                            "hookAddress": "0x0000000000000000000000000000000000000000",
+                            "hookData": "",
+                            "priceLimit": "4299855744",
+                            "manager": "0x000000000004444c5dc75cb358380d2e3de08a90",
+                            "sB": 26475413
+                          },
+                          "extra": {
+                            "rAI": "0",
+                            "nSqrtRx96": "779620845585094782958507",
+                            "nT": -230593,
+                            "HookSwapInfo": null
+                          },
+                          "gas": 129869
+                        }
+                      ]
+                    },
+                    "_fs": {
+                      "pool": "0x2187d779d9b173dd7202b38b54dca6eb04d1b32ca261980869195b5b9fa97ef8",
+                      "tokenIn": "0x7fc66500c84a76ad7e9c93437bfc5ac33e2ddae9",
+                      "tokenOut": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+                      "swapAmount": "10634930991381476110",
+                      "amountOut": "1031428071",
+                      "exchange": "uniswap-v4",
+                      "poolType": "uniswap-v4",
+                      "poolExtra": {
+                        "blockNumber": 26475386,
+                        "router": "0x66a9893cc07d91d95644aedd05d03f95e1dba8af",
+                        "permit2Addr": "0x000000000022d473030f116ddee9f6b43ac78ba3",
+                        "tokenIn": "0x7fc66500c84a76ad7e9c93437bfc5ac33e2ddae9",
+                        "tokenOut": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+                        "fee": 3000,
+                        "tickSpacing": 60,
+                        "hookAddress": "0x0000000000000000000000000000000000000000",
+                        "hookData": "",
+                        "priceLimit": "536162636419814603080773",
+                        "manager": "0x000000000004444c5dc75cb358380d2e3de08a90",
+                        "sB": 26475386
+                      },
+                      "extra": {
+                        "rAI": "0",
+                        "nSqrtRx96": "781537288792626759743757",
+                        "nT": -230544,
+                        "HookSwapInfo": null
+                      },
+                      "gas": 129869
+                    }
+                  },
+                  "gas": 196733
+                }
+              ],
+              [
+                {
+                  "pool": "0xe9c19e5bd10e5096519fe1d2a9d783f79b8211da",
+                  "tokenIn": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+                  "tokenOut": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+                  "swapAmount": "1682707773416057306",
+                  "amountOut": "2904613175",
+                  "exchange": "metric-propamm/goliath-prop",
+                  "poolType": "metric-propamm",
+                  "poolExtra": {
+                    "swapDir": true,
+                    "priceProvider": "",
+                    "blockNumber": 26204052
+                  },
+                  "extra": {
+                    "_ce": {
+                      "prCnt": 2,
+                      "tgtAmtOut": "2904613175",
+                      "ces": [
+                        {
+                          "pool": "0x4367985a63063fc970b009c6e599e9225181f551_0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48_0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+                          "tokenIn": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+                          "tokenOut": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+                          "swapAmount": "1682707773416057306",
+                          "amountOut": "2904471105",
+                          "exchange": "goliath-prop",
+                          "poolType": "titan-prop",
+                          "poolExtra": {
+                            "blockNumber": 26475497,
+                            "venue": "0x4367985a63063fc970b009c6e599e9225181f551"
+                          },
+                          "extra": null,
+                          "gas": 300000
+                        },
+                        {
+                          "pool": "0xe0554a476a092703abdb3ef35c80e0d76d32939f",
+                          "tokenIn": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+                          "tokenOut": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+                          "swapAmount": "1682707773416057306",
+                          "amountOut": "2903128241",
+                          "exchange": "uniswapv3",
+                          "poolType": "uniswapv3",
+                          "poolExtra": {
+                            "swapFee": 100,
+                            "priceLimit": "1461446703485210103287273052203988822378723970341",
+                            "blockNumber": 26475496,
+                            "sB": 26475496
+                          },
+                          "extra": {
+                            "rAI": "0",
+                            "nSqrtRx96": "1907655524991336414151034250901708",
+                            "nT": 201791
+                          },
+                          "gas": 130826
+                        },
+                        {
+                          "pool": "0xcf211b4dd0d2be5c173ea57bcf938fc61d1d3bd3_0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48_0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+                          "tokenIn": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+                          "tokenOut": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+                          "swapAmount": "1682707773416057306",
+                          "amountOut": "2904414329",
+                          "exchange": "elzorro-prop",
+                          "poolType": "titan-prop",
+                          "poolExtra": {
+                            "blockNumber": 26475497,
+                            "venue": "0xcf211b4dd0d2be5c173ea57bcf938fc61d1d3bd3"
+                          },
+                          "extra": null,
+                          "gas": 300000
+                        }
+                      ]
+                    },
+                    "_fs": {
+                      "pool": "0x4367985a63063fc970b009c6e599e9225181f551_0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48_0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+                      "tokenIn": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+                      "tokenOut": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+                      "swapAmount": "1682707773416057306",
+                      "amountOut": "2904471105",
+                      "exchange": "goliath-prop",
+                      "poolType": "titan-prop",
+                      "poolExtra": {
+                        "blockNumber": 26475497,
+                        "venue": "0x4367985a63063fc970b009c6e599e9225181f551"
+                      },
+                      "extra": null,
+                      "gas": 300000
+                    }
+                  },
+                  "gas": 215383
+                }
+              ],
+              [
+                {
+                  "pool": "0x31ac258b911af9a0d2669ebdfc4e39d92e96b772",
+                  "tokenIn": "0x6b175474e89094c44da98b954eedeac495271d0f",
+                  "tokenOut": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+                  "swapAmount": "166668133154632173308",
+                  "amountOut": "166629288",
+                  "exchange": "sushiswap-v3",
+                  "poolType": "uniswapv3",
+                  "poolExtra": {
+                    "swapFee": 100,
+                    "priceLimit": "4295128740",
+                    "blockNumber": 26474945,
+                    "sB": 26474945
+                  },
+                  "extra": {
+                    "_ss": {
+                      "pool": "0xf6e72db5454dd049d0788e411b06cfaf16853042",
+                      "tokenIn": "0x6b175474e89094c44da98b954eedeac495271d0f",
+                      "tokenOut": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+                      "swapAmount": "166668133154632173308",
+                      "amountOut": "166668133",
+                      "exchange": "lite-psm",
+                      "poolType": "lite-psm",
+                      "poolExtra": {
+                        "bG": true,
+                        "tDD": 12,
+                        "pD": 18,
+                        "approvalAddress": "0xf6e72db5454dd049d0788e411b06cfaf16853042",
+                        "blockNumber": 26475496
+                      },
+                      "extra": null,
+                      "gas": 49634
+                    },
+                    "nSqrtRx96": "79220047954034926442187",
+                    "nT": -276327,
+                    "rAI": "0"
+                  },
+                  "gas": 109334
+                }
+              ]
+            ],
+            "routerAddress": "0x6131B5fae19EA4f9D964eAc0408E4408b66337b5",
+            "routeID": "5e3b83c2UGJAu4d5",
+            "checksum": "921101731810536477",
+            "timestamp": 1795408779
+          },
+          "routerAddress": "0x6131B5fae19EA4f9D964eAc0408E4408b66337b5"
+        },
+        "requestId": "5e3b83c2-5062-40bb-8779-355028013169"
+      },
+      "response_headers": {
+        "Date": "Mon, 23 Nov 2026 04:39:39 GMT",
+        "Content-Type": "application/json; charset=utf-8",
+        "Transfer-Encoding": "chunked",
+        "Connection": "keep-alive",
+        "x-request-id": "5e3b83c2-5062-40bb-8779-355028013169",
+        "x-envoy-upstream-service-time": "288",
+        "vary": "Accept-Encoding",
+        "Strict-Transport-Security": "max-age=15552000; includeSubDomains; preload",
+        "server": "cloudflare",
+        "x-ratelimit-limit": "10, 10",
+        "x-ratelimit-remaining": "6",
+        "x-ratelimit-reset-after": "10",
+        "link": "https://kyberswap.com/files/KyberSwap%20-%20Terms%20of%20Use%20-%2001%20September%202026.pdf",
+        "cf-cache-status": "DYNAMIC",
+        "content-encoding": "gzip",
+        "CF-RAY": "a5ed7dc63ba606e1-IAD"
+      }
+    }
+  ],
+  "started_at_utc": "2026-11-23T04:39:38.308776+00:00",
+  "received_at_utc": "2026-11-23T04:39:41.297848+00:00",
+  "http_status": 200,
+  "response": {
+    "code": 0,
+    "message": "successfully",
+    "data": {
+      "routeSummary": {
+        "tokenIn": "0x56072c95faa701256059aa122697b133aded9279",
+        "amountIn": "347209144673591196607534",
+        "amountInUsd": "14198.023922205555",
+        "tokenOut": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+        "amountOut": "14173261180",
+        "amountOutUsd": "14165.957596946928",
+        "gas": "3282488",
+        "gasPrice": "101204703",
+        "gasUsd": "0.5731031683617769",
+        "l1FeeUsd": "0",
+        "extraFee": {
+          "feeAmount": "",
+          "chargeFeeBy": "",
+          "isInBps": false,
+          "feeReceiver": ""
+        },
+        "route": [
+          [
+            {
+              "pool": "0x2621cc0b3f3c079c1db0e80794aa24976f0b9e3c",
+              "tokenIn": "0x56072c95faa701256059aa122697b133aded9279",
+              "tokenOut": "0xdc035d45d973e3ec169d2276ddab16f1e407384f",
+              "swapAmount": "226481145588513617986433",
+              "amountOut": "9244774859100881639717",
+              "exchange": "uniswap",
+              "poolType": "uniswap-v2",
+              "poolExtra": {
+                "fee": 3,
+                "feePrecision": 1000,
+                "blockNumber": 26475485
+              },
+              "extra": {
+                "_cs": "921101731810536477",
+                "_fr": {
+                  "amountOut": "14168028638",
+                  "amountOutUsd": 14160.727751313318
+                },
+                "_ts": "1795408779",
+                "ri": "5e3b83c2UGJAu4d5"
+              },
+              "gas": 76562
+            }
+          ],
+          [
+            {
+              "pool": "0xf1cc73197824e2bf8d945627934e65495ebc52c8",
+              "tokenIn": "0x56072c95faa701256059aa122697b133aded9279",
+              "tokenOut": "0x7fc66500c84a76ad7e9c93437bfc5ac33e2ddae9",
+              "swapAmount": "25381926873139180421604",
+              "amountOut": "10634930991381476110",
+              "exchange": "uniswapv3",
+              "poolType": "uniswapv3",
+              "poolExtra": {
+                "swapFee": 3000,
+                "priceLimit": "1327817025138993756499293863",
+                "blockNumber": 26475492,
+                "sB": 26475492
+              },
+              "extra": {
+                "rAI": "0",
+                "nSqrtRx96": "1621882107198518560931546849",
+                "nT": -77779
+              },
+              "gas": 109334
+            }
+          ],
+          [
+            {
+              "pool": "0x182c32dcc272fe9b94b1c98bf82b3696c7be6754",
+              "tokenIn": "0x56072c95faa701256059aa122697b133aded9279",
+              "tokenOut": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+              "swapAmount": "34284199279802693806151",
+              "amountOut": "810881057914334210",
+              "exchange": "ringswap",
+              "poolType": "ringswap",
+              "poolExtra": {
+                "fee": 3,
+                "feePrecision": 1000,
+                "approvalAddress": "0xd108c815d0d093cf54a9e24632a362e7b7ebe064",
+                "blockNumber": 26475494
+              },
+              "extra": {
+                "wTokenIn": "0xd108c815d0d093cf54a9e24632a362e7b7ebe064",
+                "wTokenOut": "0xa250cc729bb3323e7933022a67b52200fe354767",
+                "isToken0To1": false,
+                "isWrapIn": true,
+                "isUnwrapOut": true
+              },
+              "gas": 225000
+            }
+          ],
+          [
+            {
+              "pool": "0xd218ab0acf68208883aad66173f721948a7436811a3e3805dad06140d257894e",
+              "tokenIn": "0x56072c95faa701256059aa122697b133aded9279",
+              "tokenOut": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+              "swapAmount": "28325280143064616349699",
+              "amountOut": "669606967749463578",
+              "exchange": "uniswap-v4",
+              "poolType": "uniswap-v4",
+              "poolExtra": {
+                "blockNumber": 26475457,
+                "router": "0x66a9893cc07d91d95644aedd05d03f95e1dba8af",
+                "permit2Addr": "0x000000000022d473030f116ddee9f6b43ac78ba3",
+                "tokenIn": "0x56072c95faa701256059aa122697b133aded9279",
+                "tokenOut": "0x0000000000000000000000000000000000000000",
+                "fee": 3000,
+                "tickSpacing": 60,
+                "hookAddress": "0x0000000000000000000000000000000000000000",
+                "hookData": "",
+                "priceLimit": "1457652066949847389969617340386294118487833376467",
+                "manager": "0x000000000004444c5dc75cb358380d2e3de08a90",
+                "sB": 26475457
+              },
+              "extra": {
+                "rAI": "0",
+                "nSqrtRx96": "16285156552641578472813396933348",
+                "nT": 106518,
+                "HookSwapInfo": null
+              },
+              "gas": 129869
+            }
+          ],
+          [
+            {
+              "pool": "0xb430025c83e20b33225d0b2ec6db4362756265ff3ea933530b119423df79e85d",
+              "tokenIn": "0x56072c95faa701256059aa122697b133aded9279",
+              "tokenOut": "0xdc035d45d973e3ec169d2276ddab16f1e407384f",
+              "swapAmount": "12163908687421430327009",
+              "amountOut": "496766475611076425036",
+              "exchange": "uniswap-v4",
+              "poolType": "uniswap-v4",
+              "poolExtra": {
+                "blockNumber": 26475445,
+                "router": "0x66a9893cc07d91d95644aedd05d03f95e1dba8af",
+                "permit2Addr": "0x000000000022d473030f116ddee9f6b43ac78ba3",
+                "tokenIn": "0x56072c95faa701256059aa122697b133aded9279",
+                "tokenOut": "0xdc035d45d973e3ec169d2276ddab16f1e407384f",
+                "fee": 2500,
+                "tickSpacing": 25,
+                "hookAddress": "0x0000000000000000000000000000000000000000",
+                "hookData": "",
+                "priceLimit": "15877645753937302177552175849",
+                "manager": "0x000000000004444c5dc75cb358380d2e3de08a90",
+                "sB": 26475445
+              },
+              "extra": {
+                "HookSwapInfo": null,
+                "_ce": {
+                  "prCnt": 1,
+                  "tgtAmtOut": "496766475611076425036",
+                  "ces": [
+                    {
+                      "pool": "0x2621cc0b3f3c079c1db0e80794aa24976f0b9e3c",
+                      "tokenIn": "0x56072c95faa701256059aa122697b133aded9279",
+                      "tokenOut": "0xdc035d45d973e3ec169d2276ddab16f1e407384f",
+                      "swapAmount": "12163908687421430327009",
+                      "amountOut": "495147814089943730045",
+                      "exchange": "uniswap",
+                      "poolType": "uniswap-v2",
+                      "poolExtra": {
+                        "fee": 3,
+                        "feePrecision": 1000,
+                        "blockNumber": 26475485
+                      },
+                      "extra": null,
+                      "gas": 76562
+                    }
+                  ]
+                },
+                "nSqrtRx96": "16009263185030598301081497391",
+                "nT": -31985,
+                "rAI": "0"
+              },
+              "gas": 129869
+            }
+          ],
+          [
+            {
+              "pool": "0x764510ab1d39cf300e7abe8f5b8977d18f290628",
+              "tokenIn": "0x56072c95faa701256059aa122697b133aded9279",
+              "tokenOut": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+              "swapAmount": "8549892883518346517278",
+              "amountOut": "202219747752259518",
+              "exchange": "uniswapv3",
+              "poolType": "uniswapv3",
+              "poolExtra": {
+                "swapFee": 3000,
+                "priceLimit": "4306310045",
+                "blockNumber": 26475457,
+                "sB": 26475457
+              },
+              "extra": {
+                "_ss": {
+                  "pool": "0x182c32dcc272fe9b94b1c98bf82b3696c7be6754",
+                  "tokenIn": "0x56072c95faa701256059aa122697b133aded9279",
+                  "tokenOut": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+                  "swapAmount": "8549892883518346517278",
+                  "amountOut": "201510070442617663",
+                  "exchange": "ringswap",
+                  "poolType": "ringswap",
+                  "poolExtra": {
+                    "fee": 3,
+                    "feePrecision": 1000,
+                    "approvalAddress": "0xd108c815d0d093cf54a9e24632a362e7b7ebe064",
+                    "blockNumber": 26475494
+                  },
+                  "extra": {
+                    "wTokenIn": "0xd108c815d0d093cf54a9e24632a362e7b7ebe064",
+                    "wTokenOut": "0xa250cc729bb3323e7933022a67b52200fe354767",
+                    "isToken0To1": false,
+                    "isWrapIn": true,
+                    "isUnwrapOut": true
+                  },
+                  "gas": 225000
+                },
+                "nSqrtRx96": "385351047909874941697776658",
+                "nT": -106524,
+                "rAI": "0"
+              },
+              "gas": 109334
+            }
+          ],
+          [
+            {
+              "pool": "0x949cddfee3b676c528c9c79ccce04f9062ef8527098dd871a27bc423856443a3",
+              "tokenIn": "0x56072c95faa701256059aa122697b133aded9279",
+              "tokenOut": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+              "swapAmount": "7941467725622728608835",
+              "amountOut": "323958840",
+              "exchange": "uniswap-v4",
+              "poolType": "uniswap-v4",
+              "poolExtra": {
+                "blockNumber": 26475421,
+                "router": "0x66a9893cc07d91d95644aedd05d03f95e1dba8af",
+                "permit2Addr": "0x000000000022d473030f116ddee9f6b43ac78ba3",
+                "tokenIn": "0x56072c95faa701256059aa122697b133aded9279",
+                "tokenOut": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+                "fee": 3000,
+                "tickSpacing": 60,
+                "hookAddress": "0x0000000000000000000000000000000000000000",
+                "hookData": "",
+                "priceLimit": "4306310045",
+                "manager": "0x000000000004444c5dc75cb358380d2e3de08a90",
+                "sB": 26475421
+              },
+              "extra": {
+                "rAI": "0",
+                "nSqrtRx96": "16014179576286275702139",
+                "nT": -308303,
+                "HookSwapInfo": null
+              },
+              "gas": 129869
+            }
+          ],
+          [
+            {
+              "pool": "0xdebfbe846255a0397bd54ce93d365604f57f3d98",
+              "tokenIn": "0x56072c95faa701256059aa122697b133aded9279",
+              "tokenOut": "0x6b175474e89094c44da98b954eedeac495271d0f",
+              "swapAmount": "4081323492508582590525",
+              "amountOut": "166668133154632173308",
+              "exchange": "uniswapv3",
+              "poolType": "uniswapv3",
+              "poolExtra": {
+                "swapFee": 10000,
+                "priceLimit": "15997169775832125276871100970",
+                "blockNumber": 26475427,
+                "sB": 26475427
+              },
+              "extra": {
+                "_ss": {
+                  "pool": "0xd3e8107d3a9a0fc777f5cf09d9e61174e7c0107a",
+                  "tokenIn": "0x56072c95faa701256059aa122697b133aded9279",
+                  "tokenOut": "0x6b175474e89094c44da98b954eedeac495271d0f",
+                  "swapAmount": "4081323492508582590525",
+                  "amountOut": "107089669745275",
+                  "exchange": "uniswap",
+                  "poolType": "uniswap-v2",
+                  "poolExtra": {
+                    "fee": 3,
+                    "feePrecision": 1000,
+                    "blockNumber": 26111971
+                  },
+                  "extra": null,
+                  "gas": 76562
+                },
+                "nSqrtRx96": "16069266300621646553282150992",
+                "nT": -31911,
+                "rAI": "0"
+              },
+              "gas": 109334
+            }
+          ],
+          [
+            {
+              "pool": "0xa188eec8f81263234da3622a406892f3d630f98c",
+              "tokenIn": "0xdc035d45d973e3ec169d2276ddab16f1e407384f",
+              "tokenOut": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+              "swapAmount": "9741541334711958064753",
+              "amountOut": "9741541334",
+              "exchange": "lite-psm",
+              "poolType": "lite-psm",
+              "poolExtra": {
+                "bG": true,
+                "tDD": 12,
+                "pD": 18,
+                "approvalAddress": "0xa188eec8f81263234da3622a406892f3d630f98c",
+                "blockNumber": 26475496
+              },
+              "extra": null,
+              "gas": 77665
+            }
+          ],
+          [
+            {
+              "pool": "0xbb23f46cd5e25ade4843850eed2bb698a52fcda0",
+              "tokenIn": "0x7fc66500c84a76ad7e9c93437bfc5ac33e2ddae9",
+              "tokenOut": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+              "swapAmount": "10634930991381476110",
+              "amountOut": "1036518543",
+              "exchange": "metric-propamm/uniswap-v4",
+              "poolType": "metric-propamm",
+              "poolExtra": {
+                "swapDir": true,
+                "priceProvider": "",
+                "blockNumber": 26443456
+              },
+              "extra": {
+                "_ce": {
+                  "prCnt": 2,
+                  "tgtAmtOut": "1036518543",
+                  "ces": [
+                    {
+                      "pool": "0xb983153f242aed756ba7b6f03536a6fbab31779a",
+                      "tokenIn": "0x7fc66500c84a76ad7e9c93437bfc5ac33e2ddae9",
+                      "tokenOut": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+                      "swapAmount": "10634930991381476110",
+                      "amountOut": "1035575454",
+                      "exchange": "metric-propamm",
+                      "poolType": "metric-propamm",
+                      "poolExtra": {
+                        "swapDir": true,
+                        "priceProvider": "",
+                        "blockNumber": 26203479
+                      },
+                      "extra": null,
+                      "gas": 215383
+                    },
+                    {
+                      "pool": "0x2187d779d9b173dd7202b38b54dca6eb04d1b32ca261980869195b5b9fa97ef8",
+                      "tokenIn": "0x7fc66500c84a76ad7e9c93437bfc5ac33e2ddae9",
+                      "tokenOut": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+                      "swapAmount": "10634930991381476110",
+                      "amountOut": "1031428071",
+                      "exchange": "uniswap-v4",
+                      "poolType": "uniswap-v4",
+                      "poolExtra": {
+                        "blockNumber": 26475386,
+                        "router": "0x66a9893cc07d91d95644aedd05d03f95e1dba8af",
+                        "permit2Addr": "0x000000000022d473030f116ddee9f6b43ac78ba3",
+                        "tokenIn": "0x7fc66500c84a76ad7e9c93437bfc5ac33e2ddae9",
+                        "tokenOut": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+                        "fee": 3000,
+                        "tickSpacing": 60,
+                        "hookAddress": "0x0000000000000000000000000000000000000000",
+                        "hookData": "",
+                        "priceLimit": "536162636419814603080773",
+                        "manager": "0x000000000004444c5dc75cb358380d2e3de08a90",
+                        "sB": 26475386
+                      },
+                      "extra": {
+                        "rAI": "0",
+                        "nSqrtRx96": "781537288792626759743757",
+                        "nT": -230544,
+                        "HookSwapInfo": null
+                      },
+                      "gas": 129869
+                    },
+                    {
+                      "pool": "0x5d059911b0fe3f9f72c701772cb7826f32fad07a0fccbf0c90d899b6bb407710",
+                      "tokenIn": "0x7fc66500c84a76ad7e9c93437bfc5ac33e2ddae9",
+                      "tokenOut": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+                      "swapAmount": "10634930991381476110",
+                      "amountOut": "1029649617",
+                      "exchange": "uniswap-v4",
+                      "poolType": "uniswap-v4",
+                      "poolExtra": {
+                        "blockNumber": 26475413,
+                        "router": "0x66a9893cc07d91d95644aedd05d03f95e1dba8af",
+                        "permit2Addr": "0x000000000022d473030f116ddee9f6b43ac78ba3",
+                        "tokenIn": "0x7fc66500c84a76ad7e9c93437bfc5ac33e2ddae9",
+                        "tokenOut": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+                        "fee": 2500,
+                        "tickSpacing": 50,
+                        "hookAddress": "0x0000000000000000000000000000000000000000",
+                        "hookData": "",
+                        "priceLimit": "4299855744",
+                        "manager": "0x000000000004444c5dc75cb358380d2e3de08a90",
+                        "sB": 26475413
+                      },
+                      "extra": {
+                        "rAI": "0",
+                        "nSqrtRx96": "779620845585094782958507",
+                        "nT": -230593,
+                        "HookSwapInfo": null
+                      },
+                      "gas": 129869
+                    }
+                  ]
+                },
+                "_fs": {
+                  "pool": "0x2187d779d9b173dd7202b38b54dca6eb04d1b32ca261980869195b5b9fa97ef8",
+                  "tokenIn": "0x7fc66500c84a76ad7e9c93437bfc5ac33e2ddae9",
+                  "tokenOut": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+                  "swapAmount": "10634930991381476110",
+                  "amountOut": "1031428071",
+                  "exchange": "uniswap-v4",
+                  "poolType": "uniswap-v4",
+                  "poolExtra": {
+                    "blockNumber": 26475386,
+                    "router": "0x66a9893cc07d91d95644aedd05d03f95e1dba8af",
+                    "permit2Addr": "0x000000000022d473030f116ddee9f6b43ac78ba3",
+                    "tokenIn": "0x7fc66500c84a76ad7e9c93437bfc5ac33e2ddae9",
+                    "tokenOut": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+                    "fee": 3000,
+                    "tickSpacing": 60,
+                    "hookAddress": "0x0000000000000000000000000000000000000000",
+                    "hookData": "",
+                    "priceLimit": "536162636419814603080773",
+                    "manager": "0x000000000004444c5dc75cb358380d2e3de08a90",
+                    "sB": 26475386
+                  },
+                  "extra": {
+                    "rAI": "0",
+                    "nSqrtRx96": "781537288792626759743757",
+                    "nT": -230544,
+                    "HookSwapInfo": null
+                  },
+                  "gas": 129869
+                }
+              },
+              "gas": 196733
+            }
+          ],
+          [
+            {
+              "pool": "0xe9c19e5bd10e5096519fe1d2a9d783f79b8211da",
+              "tokenIn": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+              "tokenOut": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+              "swapAmount": "1682707773416057306",
+              "amountOut": "2904613175",
+              "exchange": "metric-propamm/goliath-prop",
+              "poolType": "metric-propamm",
+              "poolExtra": {
+                "swapDir": true,
+                "priceProvider": "",
+                "blockNumber": 26204052
+              },
+              "extra": {
+                "_ce": {
+                  "prCnt": 2,
+                  "tgtAmtOut": "2904613175",
+                  "ces": [
+                    {
+                      "pool": "0x4367985a63063fc970b009c6e599e9225181f551_0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48_0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+                      "tokenIn": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+                      "tokenOut": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+                      "swapAmount": "1682707773416057306",
+                      "amountOut": "2904471105",
+                      "exchange": "goliath-prop",
+                      "poolType": "titan-prop",
+                      "poolExtra": {
+                        "blockNumber": 26475497,
+                        "venue": "0x4367985a63063fc970b009c6e599e9225181f551"
+                      },
+                      "extra": null,
+                      "gas": 300000
+                    },
+                    {
+                      "pool": "0xe0554a476a092703abdb3ef35c80e0d76d32939f",
+                      "tokenIn": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+                      "tokenOut": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+                      "swapAmount": "1682707773416057306",
+                      "amountOut": "2903128241",
+                      "exchange": "uniswapv3",
+                      "poolType": "uniswapv3",
+                      "poolExtra": {
+                        "swapFee": 100,
+                        "priceLimit": "1461446703485210103287273052203988822378723970341",
+                        "blockNumber": 26475496,
+                        "sB": 26475496
+                      },
+                      "extra": {
+                        "rAI": "0",
+                        "nSqrtRx96": "1907655524991336414151034250901708",
+                        "nT": 201791
+                      },
+                      "gas": 130826
+                    },
+                    {
+                      "pool": "0xcf211b4dd0d2be5c173ea57bcf938fc61d1d3bd3_0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48_0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+                      "tokenIn": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+                      "tokenOut": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+                      "swapAmount": "1682707773416057306",
+                      "amountOut": "2904414329",
+                      "exchange": "elzorro-prop",
+                      "poolType": "titan-prop",
+                      "poolExtra": {
+                        "blockNumber": 26475497,
+                        "venue": "0xcf211b4dd0d2be5c173ea57bcf938fc61d1d3bd3"
+                      },
+                      "extra": null,
+                      "gas": 300000
+                    }
+                  ]
+                },
+                "_fs": {
+                  "pool": "0x4367985a63063fc970b009c6e599e9225181f551_0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48_0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+                  "tokenIn": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+                  "tokenOut": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+                  "swapAmount": "1682707773416057306",
+                  "amountOut": "2904471105",
+                  "exchange": "goliath-prop",
+                  "poolType": "titan-prop",
+                  "poolExtra": {
+                    "blockNumber": 26475497,
+                    "venue": "0x4367985a63063fc970b009c6e599e9225181f551"
+                  },
+                  "extra": null,
+                  "gas": 300000
+                }
+              },
+              "gas": 215383
+            }
+          ],
+          [
+            {
+              "pool": "0x31ac258b911af9a0d2669ebdfc4e39d92e96b772",
+              "tokenIn": "0x6b175474e89094c44da98b954eedeac495271d0f",
+              "tokenOut": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+              "swapAmount": "166668133154632173308",
+              "amountOut": "166629288",
+              "exchange": "sushiswap-v3",
+              "poolType": "uniswapv3",
+              "poolExtra": {
+                "swapFee": 100,
+                "priceLimit": "4295128740",
+                "blockNumber": 26474945,
+                "sB": 26474945
+              },
+              "extra": {
+                "_ss": {
+                  "pool": "0xf6e72db5454dd049d0788e411b06cfaf16853042",
+                  "tokenIn": "0x6b175474e89094c44da98b954eedeac495271d0f",
+                  "tokenOut": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+                  "swapAmount": "166668133154632173308",
+                  "amountOut": "166668133",
+                  "exchange": "lite-psm",
+                  "poolType": "lite-psm",
+                  "poolExtra": {
+                    "bG": true,
+                    "tDD": 12,
+                    "pD": 18,
+                    "approvalAddress": "0xf6e72db5454dd049d0788e411b06cfaf16853042",
+                    "blockNumber": 26475496
+                  },
+                  "extra": null,
+                  "gas": 49634
+                },
+                "nSqrtRx96": "79220047954034926442187",
+                "nT": -276327,
+                "rAI": "0"
+              },
+              "gas": 109334
+            }
+          ]
+        ],
+        "routerAddress": "0x6131B5fae19EA4f9D964eAc0408E4408b66337b5",
+        "routeID": "5e3b83c2UGJAu4d5",
+        "checksum": "921101731810536477",
+        "timestamp": 1795408779
+      },
+      "routerAddress": "0x6131B5fae19EA4f9D964eAc0408E4408b66337b5"
+    },
+    "requestId": "5e3b83c2-5062-40bb-8779-355028013169"
+  },
+  "response_headers": {
+    "Date": "Mon, 23 Nov 2026 04:39:39 GMT",
+    "Content-Type": "application/json; charset=utf-8",
+    "Transfer-Encoding": "chunked",
+    "Connection": "keep-alive",
+    "x-request-id": "5e3b83c2-5062-40bb-8779-355028013169",
+    "x-envoy-upstream-service-time": "288",
+    "vary": "Accept-Encoding",
+    "Strict-Transport-Security": "max-age=15552000; includeSubDomains; preload",
+    "server": "cloudflare",
+    "x-ratelimit-limit": "10, 10",
+    "x-ratelimit-remaining": "6",
+    "x-ratelimit-reset-after": "10",
+    "link": "https://kyberswap.com/files/KyberSwap%20-%20Terms%20of%20Use%20-%2001%20September%202026.pdf",
+    "cf-cache-status": "DYNAMIC",
+    "content-encoding": "gzip",
+    "CF-RAY": "a5ed7dc63ba606e1-IAD"
+  }
+}

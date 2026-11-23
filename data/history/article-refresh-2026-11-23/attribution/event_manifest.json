@@ -1,0 +1,72 @@
+{
+  "first_block": 23517637,
+  "last_block": 26475366,
+  "snapshot": {
+    "chain_id": 1,
+    "block": 26475366,
+    "block_hash": "0xa928738abd3bffaf2ab7a07bb8c0298ff89d7ac260d7459c5957c4e1851f8cd9",
+    "timestamp": 1795407191,
+    "utc": "2026-11-23T04:13:11+00:00",
+    "tag": "finalized",
+    "finalized_verified_at_block": 26475366
+  },
+  "event_counts": {
+    "Drip": 11395,
+    "Deposit": 5500,
+    "Wipe": 308,
+    "Withdraw": 5723,
+    "Draw": 288
+  },
+  "governance_counts": {
+    "FileIlk": 21545,
+    "FileUint": 516,
+    "Set": 172,
+    "Rely": 2,
+    "Deny": 2
+  },
+  "vat_counts": {
+    "Frob": 56010,
+    "Fold": 6229
+  },
+  "auction_counts": {},
+  "raw_files": [
+    {
+      "path": "data/history/article-refresh-2026-11-23/attribution/raw/boundary_states.json.gz",
+      "sha256": "7514841d90b5c04d12b727dd58c1bae9ae34dc9d4527d8c771a711744937cb41"
+    },
+    {
+      "path": "data/history/article-refresh-2026-11-23/attribution/raw/clip_logs.json.gz",
+      "sha256": "349447508b2262985b8c76a94e005a575cc8c03a0ab96e53ab238594fce4bf2a"
+    },
+    {
+      "path": "data/history/article-refresh-2026-11-23/attribution/raw/engine_logs.json.gz",
+      "sha256": "ec8fee55334a1b32f0e1f67a6f1defb3e9362638dfc145e29ebe69b4632517b6"
+    },
+    {
+      "path": "data/history/article-refresh-2026-11-23/attribution/raw/jug_global_logs.json.gz",
+      "sha256": "dbc1d27f48ad1eff599f3b6089d264d065a545868a9eed06ed70d4543d1c379b"
+    },
+    {
+      "path": "data/history/article-refresh-2026-11-23/attribution/raw/jug_ilk_logs.json.gz",
+      "sha256": "ce6439f68e2ef527ada8ebc0ddeb145a33a2574a12f91a5ce348b15e6c110a30"
+    },
+    {
+      "path": "data/history/article-refresh-2026-11-23/attribution/raw/setter_logs.json.gz",
+      "sha256": "46ce23e30bff7f4c1861f1624fdfece415a162c438633e161949d9074f2f24f0"
+    },
+    {
+      "path": "data/history/article-refresh-2026-11-23/attribution/raw/stusds_logs.json.gz",
+      "sha256": "d243f9aa51621eceb174f84aa41ac5f8299d8b8d62de452c0c068fc1d0925e81"
+    },
+    {
+      "path": "data/history/article-refresh-2026-11-23/attribution/raw/vat_ilk_logs.json.gz",
+      "sha256": "505ecc8f42cb03ebccd003dcfefd1183a0abbbc5f668ad8240b03fc93a8036dc"
+    }
+  ],
+  "schema_notes": [
+    "amount_raw is an exact integer in USDS wei when token=USDS and SKY wei when token=SKY",
+    "Drip is realized supplier yield and must not be added to virtual asset accrual a second time",
+    "OnKick is pledged SKY, not USDS principal. Auction principal is read from Clipper Due and Vat state",
+    "All timestamps and hashes are verified against canonical archive headers"
+  ]
+}
